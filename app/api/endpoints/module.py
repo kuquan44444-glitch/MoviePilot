@@ -71,6 +71,12 @@ def modulelist(
                     default=name,
                 ),
                 "name_key": f"system.modules.{module_id}.name",
+                "description_i18n": _module_description(
+                    module_id,
+                    name,
+                    str(spec.metadata.get("type", "")),
+                ),
+                "description_key": f"system.modules.{module_id}.description",
             }
         )
     return _SchemaResponse(success=True, data={"modules": modules})

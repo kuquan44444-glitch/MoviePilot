@@ -74,12 +74,23 @@ def _translations(
             data = json.loads(path.read_text(encoding="utf-8"))
         except (OSError, json.JSONDecodeError):
             return {}
-        table = data.get(locale) if isinstance(data, dict) else None
-        translations = {
-            str(source): target
-            for source, target in table.items()
-            if isinstance(target, str)
-        } if isinstance(table, dict) else {}
+        translations: dict[str, str] = {}
+        if isinstance(data, dict):
+            # 插件可用 en、vi、en_US 等别名声明语言表，统一归一到
+            # 规范 locale；规范键的译文优先，别名只补缺失条目。
+            for declared_locale, table in data.items():
+                if not isinstance(table, dict):
+                    continue
+                if LocaleHelper.normalize_locale(str(declared_locale)) != locale:
+                    continue
+                for source, target in table.items():
+                    if isinstance(target, str):
+                        translations.setdefault(str(source), target)
+            canonical = data.get(locale)
+            if isinstance(canonical, dict):
+                for source, target in canonical.items():
+                    if isinstance(target, str):
+                        translations[str(source)] = target
         with _CACHE_LOCK:
             # 同一文件只保留最新版本，避免插件更新后缓存无限增长。
             for stale in [key for key in _CACHE if key[0] == str(path) and key != cache_key]:

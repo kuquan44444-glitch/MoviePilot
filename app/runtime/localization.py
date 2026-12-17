@@ -59,37 +59,99 @@ class LocaleHelper:
         query_params = getattr(request, "query_params", {}) or {}
         query_locale = query_params.get("locale") if hasattr(query_params, "get") else None
         if query_locale:
-            return cls.normalize_locale(query_locale)
+            matched = cls._match_locale(query_locale)
+            if matched:
+                return matched
 
         headers = getattr(request, "headers", {}) or {}
         for header_name in cls.HEADER_NAMES:
             value = headers.get(header_name)
             if value:
-                return cls.normalize_locale(value)
+                matched = cls._match_locale(value)
+                if matched:
+                    return matched
 
         accept_language = headers.get("accept-language")
         if not accept_language:
             return cls.DEFAULT_LOCALE
+        return cls._negotiate_accept_language(accept_language)
 
-        choices = []
+    @classmethod
+    def _negotiate_accept_language(cls, accept_language: str) -> str:
+        """
+        按 Accept-Language 权重协商语言，q=0 的语言范围一律排除。
+
+        每个受支持语言取与之匹配的最具体范围的权重：如
+        ``en-US;q=0, en;q=0.8`` 中 en-US 被更具体的 q=0 排除，
+        而 ``vi;q=0, vi-VN;q=0.8`` 中更具体的正权重胜出。
+        主语言范围（zh/en/vi）覆盖其全部受支持变体，``*`` 覆盖
+        其余语言。无正权重命中时回退默认语言，默认语言也被
+        q=0 排除时改选第一个未被排除的受支持语言。
+
+        :param accept_language: Accept-Language 请求头原文
+        :return: 项目支持的语言标识
+        """
+        entries: list[tuple[int, str, float]] = []
         for index, item in enumerate(accept_language.split(",")):
             parts = [part.strip() for part in item.split(";") if part.strip()]
             if not parts:
                 continue
             quality = 1.0
             for part in parts[1:]:
-                if part.startswith("q="):
+                name, separator, value = part.partition("=")
+                if separator and name.strip().lower() == "q":
                     try:
-                        quality = float(part[2:])
+                        quality = float(value.strip())
                     except ValueError:
                         quality = 0.0
-            choices.append((-quality, index, parts[0]))
+            entries.append((index, parts[0], min(1.0, max(0.0, quality))))
 
-        for _, _, candidate in sorted(choices):
-            locale = cls._match_locale(candidate)
-            if locale:
+        # 每个受支持语言的有效权重来自匹配它的最具体范围，
+        # 具体程度相同取最先出现的范围。
+        effective: dict[str, tuple[int, int, float]] = {}
+        for locale in cls.SUPPORTED_LOCALES:
+            best: Optional[tuple[int, int, float]] = None
+            for index, language_range, quality in entries:
+                specificity = cls._range_specificity(language_range, locale)
+                if specificity is None:
+                    continue
+                candidate = (specificity, -index, quality)
+                if best is None or candidate[:2] > best[:2]:
+                    best = candidate
+            if best is not None:
+                effective[locale] = (best[0], -best[1], best[2])
+
+        positive = [
+            (quality, -index, -order, locale)
+            for order, locale in enumerate(cls.SUPPORTED_LOCALES)
+            for _, index, quality in [effective.get(locale, (0, 0, 0.0))]
+            if quality > 0
+        ]
+        if positive:
+            return max(positive)[3]
+        for locale in cls.SUPPORTED_LOCALES:
+            if effective.get(locale, (0, 0, 1.0))[2] > 0:
                 return locale
         return cls.DEFAULT_LOCALE
+
+    @classmethod
+    def _range_specificity(cls, language_range: str, locale: str) -> Optional[int]:
+        """
+        计算语言范围对受支持语言的匹配具体程度，不匹配返回 None。
+
+        ``*`` 为 0，主语言范围为 1，其余按子标签数量计；范围经
+        规范化后与受支持语言相同（如 en-GB 对 en-US、zh-HK 对
+        zh-TW）也算匹配。
+        """
+        normalized = language_range.strip().replace("_", "-").lower()
+        if normalized == "*":
+            return 0
+        if not normalized:
+            return None
+        subtags = normalized.split("-")
+        if len(subtags) == 1:
+            return 1 if locale.lower().startswith(f"{subtags[0]}-") else None
+        return len(subtags) if cls._match_locale(language_range) == locale else None
 
     @classmethod
     def get_current_locale(cls) -> str:
@@ -289,13 +351,32 @@ class LocaleHelper:
     def _match_locale(cls, locale: Optional[str]) -> Optional[str]:
         """
         将原始语言标识匹配为项目支持的语言。
+
+        先查别名表，再按主语言回退：en 的任意地区变体归 en-US，
+        vi 的任意地区变体归 vi-VN，zh 带 Hant/TW/HK/MO 归 zh-TW，
+        其余 zh 变体归 zh-CN。POSIX 形式的编码与修饰后缀
+        （如 en_US.UTF-8）会被剥离。不支持的主语言返回 None。
         """
         if not locale:
             return None
         normalized = locale.strip().replace("_", "-").lower()
+        normalized = normalized.split(".", 1)[0].split("@", 1)[0]
         if not normalized:
             return None
-        return cls._LOCALE_ALIASES.get(normalized)
+        alias = cls._LOCALE_ALIASES.get(normalized)
+        if alias:
+            return alias
+        subtags = normalized.split("-")
+        primary = subtags[0]
+        if primary == "en":
+            return "en-US"
+        if primary == "vi":
+            return "vi-VN"
+        if primary == "zh":
+            if any(subtag in {"hant", "tw", "hk", "mo"} for subtag in subtags[1:]):
+                return "zh-TW"
+            return "zh-CN"
+        return None
 
     @staticmethod
     @lru_cache(maxsize=16)

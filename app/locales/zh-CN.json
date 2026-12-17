@@ -13,6 +13,10 @@
         "name": "AniList",
         "description": "媒体识别、搜索和探索页使用的 AniList 动画数据源。"
       },
+      "DingTalkModule": {
+        "name": "钉钉",
+        "description": "将系统事件和任务结果发送到钉钉。"
+      },
       "DiscordModule": {
         "name": "Discord",
         "description": "将系统事件和任务结果发送到 Discord。"
@@ -68,6 +72,10 @@
       "MusicBrainzModule": {
         "name": "MusicBrainz",
         "description": "音乐核心识别数据源：负责音乐搜索、录音、专辑和艺人识别及元数据。"
+      },
+      "NavidromeModule": {
+        "name": "Navidrome",
+        "description": "媒体服务器适配器：同步 Navidrome 音乐库并执行刷新、播放等操作。"
       },
       "PlexModule": {
         "name": "Plex",

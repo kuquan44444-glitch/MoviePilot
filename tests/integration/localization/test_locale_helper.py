@@ -1059,3 +1059,289 @@ def test_all_settings_value_schema_field_descriptions_have_en_vi():
         finally:
             LocaleHelper.reset_current_locale(token)
     assert untranslated == []
+
+
+def test_accept_language_q_zero_excludes_language():
+    """
+    Accept-Language 中 q=0 的语言不得被选中，包括只有 q=0 条目、
+    无效权重与默认语言被排除等情形。
+    """
+    cases = {
+        "vi;q=0": "zh-CN",
+        "vi;q=0, en;q=0.5": "en-US",
+        "en;q=0, vi;q=0": "zh-CN",
+        "fr;q=0.9, vi;q=0": "zh-CN",
+        "VI;q=0.000": "zh-CN",
+        "vi ; q = 0 , en;q=0.5": "en-US",
+        "vi;q=abc, en;q=0.5": "en-US",
+        "*;q=0, vi;q=0.5": "vi-VN",
+        "zh-CN;q=0": "zh-TW",
+        "zh;q=0": "en-US",
+        "zh;q=0, *;q=0.5": "en-US",
+        "*;q=0.5": "zh-CN",
+        # 更具体的范围胜出：具体 q=0 排除主语言正权重，
+        # 具体正权重覆盖主语言 q=0。
+        "en-US;q=0, en;q=0.8": "zh-CN",
+        "zh-TW;q=0, zh;q=0.8": "zh-CN",
+        "vi;q=0, vi-VN;q=0.8": "vi-VN",
+        "en;q=0, en-US;q=0.8": "en-US",
+    }
+    for header, expected in cases.items():
+        request = SimpleNamespace(headers={"accept-language": header})
+        assert LocaleHelper.get_locale_from_request(request) == expected, header
+
+
+def test_normalize_locale_region_variants():
+    """
+    地区变体与 POSIX 形式应归一到仓库规范 locale，不支持的
+    主语言回退默认语言，显式不支持语言时继续协商。
+    """
+    cases = {
+        "vi": "vi-VN",
+        "vi_VN": "vi-VN",
+        "VI-vn": "vi-VN",
+        "en_US": "en-US",
+        "en-GB": "en-US",
+        "en_AU": "en-US",
+        " en_US.UTF-8 ": "en-US",
+        "zh_CN": "zh-CN",
+        "zh_TW": "zh-TW",
+        "zh-HK": "zh-TW",
+        "zh-MO": "zh-TW",
+        "zh-Hans-CN": "zh-CN",
+        "zh-Hant-HK": "zh-TW",
+        "fr-FR": "zh-CN",
+    }
+    for raw, expected in cases.items():
+        assert LocaleHelper.normalize_locale(raw) == expected, raw
+    request = SimpleNamespace(headers={
+        "x-moviepilot-locale": "fr-FR",
+        "accept-language": "vi",
+    })
+    assert LocaleHelper.get_locale_from_request(request) == "vi-VN"
+
+
+def test_plugin_i18n_locale_alias_keys(tmp_path):
+    """
+    插件 i18n.json 可用 en/vi/en_US 等别名声明语言表，规范键
+    译文优先，别名只补缺失条目。
+    """
+    from app.runtime.extensions.plugin.i18n import translate_plugin_text
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(json.dumps({
+        "en": {"演示插件": "Demo Plugin (alias)", "启用": "Enable"},
+        "en-US": {"演示插件": "Demo Plugin"},
+        "vi": {"演示插件": "Plugin demo", "启用": "Bật"},
+    }, ensure_ascii=False), encoding="utf-8")
+    assert translate_plugin_text(
+        "DemoPlugin", "演示插件", locale="en-US", plugins_root=tmp_path,
+    ) == "Demo Plugin"
+    assert translate_plugin_text(
+        "DemoPlugin", "启用", locale="en-US", plugins_root=tmp_path,
+    ) == "Enable"
+    assert translate_plugin_text(
+        "DemoPlugin", "演示插件", locale="vi-VN", plugins_root=tmp_path,
+    ) == "Plugin demo"
+    assert translate_plugin_text(
+        "DemoPlugin", "启用", locale="vi", plugins_root=tmp_path,
+    ) == "Bật"
+
+
+def test_plugin_endpoints_translate_display_fields(tmp_path, monkeypatch):
+    """
+    插件目录、表单 conf、页面、仪表板、侧栏及小组件等入口应按
+    当前语言翻译展示文案，配置键与值保持不变。
+    """
+    from unittest.mock import patch
+
+    from app.api.endpoints import plugin as plugin_endpoint
+    from app.runtime.extensions.plugin import i18n as plugin_i18n
+    from app.schemas.plugin import Plugin as PluginSchema
+    from app.schemas.plugin import PluginDashboard
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(json.dumps({
+        "vi-VN": {
+            "演示插件": "Plugin demo",
+            "演示说明": "Mô tả demo",
+            "启用": "Bật",
+            "侧栏标题": "Tiêu đề thanh bên",
+            "仪表板": "Bảng điều khiển",
+            "小组件": "Tiện ích",
+        },
+    }, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(plugin_i18n, "_DEFAULT_PLUGINS_ROOT", tmp_path)
+
+    class _FakeInstance:
+        """
+        提供插件表单与页面所需的最小实例。
+        """
+
+        @staticmethod
+        def get_render_mode():
+            """
+            返回渲染模式。
+            """
+            return "vuetify", ""
+
+        @staticmethod
+        def get_form():
+            """
+            返回含展示键与配置键的表单。
+            """
+            conf = [{"component": "VSwitch", "props": {"label": "启用", "model": "启用"}}]
+            return conf, {"启用": True}
+
+        @staticmethod
+        def get_page():
+            """
+            返回含展示键的页面。
+            """
+            return [{"component": "VCard", "props": {"title": "演示插件"}}]
+
+    class _FakeManager:
+        """
+        提供插件入口测试所需的最小管理器。
+        """
+
+        running_plugins = {"DemoPlugin": _FakeInstance()}
+
+        @staticmethod
+        def get_plugin_config(plugin_id):
+            """
+            返回已保存配置。
+            """
+            return {}
+
+        @staticmethod
+        def get_plugin_sidebar_nav():
+            """
+            返回侧栏导航项。
+            """
+            return [{"plugin_id": "DemoPlugin", "nav_key": "main", "title": "侧栏标题"}]
+
+        @staticmethod
+        def get_plugin_dashboard_meta():
+            """
+            返回仪表板元信息。
+            """
+            return [{"id": "DemoPlugin", "name": "仪表板", "key": ""}]
+
+        @staticmethod
+        def get_plugin_dashboard(plugin_id, key, user_agent=None):
+            """
+            返回仪表板配置。
+            """
+            return PluginDashboard(
+                id=plugin_id,
+                name="仪表板",
+                elements=[{"component": "VCard", "props": {"title": "演示插件"}}],
+            )
+
+        @staticmethod
+        def get_plugin_widget_meta():
+            """
+            返回小组件元信息。
+            """
+            return [{
+                "plugin_id": "DemoPlugin",
+                "plugin_name": "演示插件",
+                "key": "",
+                "name": "小组件",
+                "description": "演示说明",
+            }]
+
+        @staticmethod
+        def get_plugin_agent_pets():
+            """
+            返回 Agent 形象声明。
+            """
+            return [{
+                "plugin_id": "DemoPlugin",
+                "source_plugin_id": "DemoPlugin",
+                "plugin_name": "演示插件",
+                "key": "pet",
+                "name": "小组件",
+                "description": "演示说明",
+            }]
+
+        @staticmethod
+        def get_plugin_remotes():
+            """
+            返回联邦远程入口。
+            """
+            return [{"id": "DemoPlugin", "name": "演示插件", "url": "/remoteEntry.js"}]
+
+    class _FakeCatalogQuery:
+        """
+        提供插件目录查询的最小实现。
+        """
+
+        @staticmethod
+        async def query(state, force):
+            """
+            返回已安装与市场插件各一个。
+            """
+            return [
+                PluginSchema(
+                    id="DemoPlugin", plugin_name="演示插件",
+                    plugin_desc="演示说明", installed=True,
+                ),
+                PluginSchema(
+                    id="MarketPlugin", plugin_name="演示插件",
+                    plugin_desc="演示说明", installed=False,
+                ),
+            ]
+
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        with (
+            patch.object(plugin_endpoint, "get_plugin_manager", return_value=_FakeManager()),
+            patch.object(
+                plugin_endpoint, "get_plugin_catalog_query",
+                return_value=_FakeCatalogQuery(),
+            ),
+        ):
+            catalog = asyncio.run(plugin_endpoint.all_plugins(_="admin"))
+            assert catalog[0].plugin_name == "Plugin demo"
+            assert catalog[0].plugin_desc == "Mô tả demo"
+            # 市场条目无本地 i18n.json，保持原文供检索。
+            assert catalog[1].plugin_name == "演示插件"
+
+            form = plugin_endpoint.plugin_form("DemoPlugin", _="admin")
+            assert form["conf"][0]["props"] == {"label": "Bật", "model": "启用"}
+            assert form["model"] == {"启用": True}
+
+            page = plugin_endpoint.plugin_page("DemoPlugin", _="admin")
+            assert page["page"][0]["props"]["title"] == "Plugin demo"
+
+            sidebar = plugin_endpoint.plugin_sidebar_nav(_="token")
+            assert sidebar[0]["title"] == "Tiêu đề thanh bên"
+            assert sidebar[0]["nav_key"] == "main"
+
+            meta = plugin_endpoint.plugin_dashboard_meta(_="admin")
+            assert meta[0]["name"] == "Bảng điều khiển"
+
+            dashboard = plugin_endpoint.plugin_dashboard_by_key(
+                "DemoPlugin", "", _="admin",
+            )
+            assert dashboard.name == "Bảng điều khiển"
+            assert dashboard.elements[0]["props"]["title"] == "Plugin demo"
+
+            widgets = plugin_endpoint.plugin_widgets_meta(_="admin")
+            assert widgets[0]["plugin_name"] == "Plugin demo"
+            assert widgets[0]["name"] == "Tiện ích"
+            assert widgets[0]["description"] == "Mô tả demo"
+
+            pets = plugin_endpoint.plugin_agent_pets(_="token")
+            assert pets[0]["plugin_name"] == "Plugin demo"
+            assert pets[0]["name"] == "Tiện ích"
+
+            remotes = asyncio.run(plugin_endpoint.remotes(token="moviepilot"))
+            assert remotes[0]["name"] == "Plugin demo"
+            assert remotes[0]["url"] == "/remoteEntry.js"
+    finally:
+        LocaleHelper.reset_current_locale(token)

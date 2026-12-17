@@ -13,6 +13,10 @@
         "name": "AniList",
         "description": "Nguồn dữ liệu anime AniList dùng để nhận diện, tìm kiếm và khám phá media."
       },
+      "DingTalkModule": {
+        "name": "DingTalk",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới DingTalk."
+      },
       "DiscordModule": {
         "name": "Discord",
         "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới Discord."
@@ -68,6 +72,10 @@
       "MusicBrainzModule": {
         "name": "MusicBrainz",
         "description": "Nguồn dữ liệu nhận diện nhạc cốt lõi cho tìm kiếm nhạc, bản ghi, bản phát hành, nghệ sĩ và metadata."
+      },
+      "NavidromeModule": {
+        "name": "Navidrome",
+        "description": "Kết nối máy chủ media Navidrome: đồng bộ thư viện nhạc, làm mới và điều khiển phát."
       },
       "PlexModule": {
         "name": "Plex",

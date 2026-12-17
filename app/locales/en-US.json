@@ -13,6 +13,10 @@
         "name": "AniList",
         "description": "AniList anime data source for media identification, search, and discovery."
       },
+      "DingTalkModule": {
+        "name": "DingTalk",
+        "description": "Sends system events and task results to DingTalk."
+      },
       "DiscordModule": {
         "name": "Discord",
         "description": "Sends system events and task results to Discord."
@@ -68,6 +72,10 @@
       "MusicBrainzModule": {
         "name": "MusicBrainz",
         "description": "Core music identification data source for music search, recordings, releases, artists, and metadata."
+      },
+      "NavidromeModule": {
+        "name": "Navidrome",
+        "description": "Media-server adapter that synchronizes Navidrome music libraries and runs refresh or playback actions."
       },
       "PlexModule": {
         "name": "Plex",

@@ -112,3 +112,54 @@ def test_system_module_settings_uses_backend_catalog_and_persisted_switch():
             "enabled": False,
         }
     ]
+
+
+def test_system_modulelist_adds_description_i18n_in_vietnamese():
+    """
+    模块列表应同时提供 name_i18n 与 description_i18n，越南语下
+    不得回退中文，旧中文字段保持不变。
+    """
+    token = LocaleHelper.set_current_locale("vi-VN")
+    with patch.object(system_endpoint, "get_module_manager", return_value=_FakeModuleManager()):
+        try:
+            response = system_endpoint.modulelist(_="token")
+        finally:
+            LocaleHelper.reset_current_locale(token)
+
+    module = response.data["modules"][0]
+    assert module["name"] == "豆瓣"
+    assert module["name_i18n"] == "Douban"
+    assert module["description_key"] == "system.modules.DoubanModule.description"
+    assert module["description_i18n"]
+    assert not any("\u4e00" <= char <= "\u9fff" for char in module["description_i18n"])
+
+
+def test_module_catalog_covers_all_host_modules_en_vi():
+    """
+    全部宿主模块在英文与越南语目录中都应有名称与说明，
+    且不得残留中文，避免新增模块在前端回退中文兜底。
+    """
+    import json
+    import tomllib
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[3]
+    module_ids = sorted(
+        tomllib.loads(path.read_text(encoding="utf-8"))["id"]
+        for path in (root / "app" / "modules").glob("*/capability.toml")
+    )
+    assert module_ids
+    for locale in ("en-US", "vi-VN"):
+        catalog = json.loads(
+            (root / "app" / "locales" / f"{locale}.json").read_text(encoding="utf-8")
+        )
+        modules = catalog["system"]["modules"]
+        for module_id in module_ids:
+            entry = modules.get(module_id)
+            assert entry, f"{locale} missing {module_id}"
+            assert entry.get("name"), f"{locale} {module_id} name"
+            assert entry.get("description"), f"{locale} {module_id} description"
+            assert not any(
+                "\u4e00" <= char <= "\u9fff"
+                for char in entry["name"] + entry["description"]
+            ), f"{locale} {module_id} still Chinese"

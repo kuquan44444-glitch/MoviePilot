@@ -352,6 +352,8 @@ class SystemModuleInfo(BaseModel):
     name: str = Field(description="显示名称")
     name_i18n: str = Field(description="多语言名称")
     name_key: str = Field(description="显示名称的本地化键")
+    description_i18n: str = Field(description="按语言组织的描述文本")
+    description_key: str = Field(description="描述文本的本地化键")
 
 
 class SystemModuleListData(BaseModel):

@@ -13,6 +13,10 @@
         "name": "AniList",
         "description": "媒體識別、搜尋和探索頁使用的 AniList 動畫資料源。"
       },
+      "DingTalkModule": {
+        "name": "釘釘",
+        "description": "將系統事件和任務結果傳送到釘釘。"
+      },
       "DiscordModule": {
         "name": "Discord",
         "description": "將系統事件和任務結果傳送到 Discord。"
@@ -68,6 +72,10 @@
       "MusicBrainzModule": {
         "name": "MusicBrainz",
         "description": "音樂核心識別資料源：負責音樂搜尋、錄音、專輯和藝人識別及元資料。"
+      },
+      "NavidromeModule": {
+        "name": "Navidrome",
+        "description": "媒體伺服器適配器：同步 Navidrome 音樂庫並執行重新整理、播放等操作。"
       },
       "PlexModule": {
         "name": "Plex",

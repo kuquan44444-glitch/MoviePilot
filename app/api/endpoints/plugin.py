@@ -101,6 +101,27 @@ router.routes.extend(plugin_folders_router.routes)
 _plugin_release_refresh_tasks: set[asyncio.Task[Any]] = set()
 
 
+def _translate_plugin_fields(
+        item: dict[str, Any],
+        plugin_id: str,
+        fields: tuple[str, ...],
+) -> dict[str, Any]:
+    """
+    按插件目录 i18n.json 精确匹配翻译条目的展示字段副本。
+
+    只替换指定展示字段，标识、键与配置值保持不变；未命中或
+    中文语言时保留原文。
+    """
+    return {
+        **item,
+        **{
+            field: translate_plugin_text(plugin_id, item.get(field))
+            for field in fields
+            if isinstance(item.get(field), str)
+        },
+    }
+
+
 def _plugin_source_identity_schema(identity: Any) -> _SchemaPluginSourceIdentity:
     """
     把持久化身份映射为公共来源确认 DTO。
@@ -648,7 +669,14 @@ async def remotes(token: str, page: CompatiblePageParam = None, count: Compatibl
     """
     if token != "moviepilot":
         raise HTTPException(status_code=403, detail="Forbidden")
-    return get_plugin_manager().get_plugin_remotes()
+    return [
+        _translate_plugin_fields(
+            item,
+            item.get("source_plugin_id") or item.get("id") or "",
+            ("name",),
+        )
+        for item in get_plugin_manager().get_plugin_remotes()
+    ]
 
 
 @router.get("/sidebar_nav", summary="获取插件侧栏导航项", response_model=List[_SchemaPluginSidebarNavItem])
@@ -673,7 +701,14 @@ def plugin_agent_pets(
     """
     聚合已启用 Vue 插件声明的 Agent 助手形象（get_agent_pets），供前端助手入口选择与挂载。
     """
-    return get_plugin_manager().get_plugin_agent_pets()
+    return [
+        _translate_plugin_fields(
+            item,
+            item.get("source_plugin_id") or item.get("plugin_id") or "",
+            ("plugin_name", "name", "description"),
+        )
+        for item in get_plugin_manager().get_plugin_agent_pets()
+    ]
 
 
 @router.get(
@@ -813,7 +848,14 @@ def plugin_widgets_meta(
     :return: 已启用插件的小组件元信息列表
     """
     del page, count
-    return cast(List[dict[str, Any]], get_plugin_manager().get_plugin_widget_meta())
+    return cast(List[dict[str, Any]], [
+        _translate_plugin_fields(
+            item,
+            item.get("plugin_id") or "",
+            ("plugin_name", "name", "description"),
+        )
+        for item in get_plugin_manager().get_plugin_widget_meta()
+    ])
 
 
 @router.get(
