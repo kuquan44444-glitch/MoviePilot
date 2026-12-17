@@ -54,6 +54,7 @@ _AGENT_OUTPUT_LANGUAGE_NAMES = {
     "zh-CN": "Simplified Chinese",
     "zh-TW": "Traditional Chinese",
     "en-US": "English",
+    "vi-VN": "Vietnamese",
     "ja-JP": "Japanese",
     "ko-KR": "Korean",
 }
@@ -63,6 +64,8 @@ _AGENT_OUTPUT_LANGUAGE_ALIASES = {
     "zh-tw": "zh-TW",
     "en": "en-US",
     "en-us": "en-US",
+    "vi": "vi-VN",
+    "vi-vn": "vi-VN",
     "ja": "ja-JP",
     "ja-jp": "ja-JP",
     "ko": "ko-KR",

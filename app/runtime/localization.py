@@ -18,7 +18,7 @@ class LocaleHelper:
     """
 
     DEFAULT_LOCALE = "zh-CN"
-    SUPPORTED_LOCALES = ("zh-CN", "zh-TW", "en-US")
+    SUPPORTED_LOCALES = ("zh-CN", "zh-TW", "en-US", "vi-VN")
     HEADER_NAMES = ("x-moviepilot-locale", "x-locale")
     _PATTERN_FIELD = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
     _CURRENT_LOCALE: ContextVar[str] = ContextVar("moviepilot_locale", default=DEFAULT_LOCALE)
@@ -33,6 +33,8 @@ class LocaleHelper:
         "zh-hant-tw": "zh-TW",
         "en": "en-US",
         "en-us": "en-US",
+        "vi": "vi-VN",
+        "vi-vn": "vi-VN",
     }
 
     @classmethod
