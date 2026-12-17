@@ -22,7 +22,8 @@ class LocaleHelper:
     SUPPORTED_LOCALES = ("zh-CN", "zh-TW", "en-US", "vi-VN")
     HEADER_NAMES = ("x-moviepilot-locale", "x-locale")
     _PATTERN_FIELD = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
-    _CURRENT_LOCALE: ContextVar[str] = ContextVar("moviepilot_locale", default=DEFAULT_LOCALE)
+    # None 表示不在请求上下文内（后台任务/通知），此时回退系统语言设置。
+    _CURRENT_LOCALE: ContextVar[Optional[str]] = ContextVar("moviepilot_locale", default=None)
     _LOCALES_DIR = Path(__file__).resolve().parents[1] / "locales"
     _LOCALE_ALIASES = {
         "zh": "zh-CN",
@@ -154,16 +155,34 @@ class LocaleHelper:
         return len(subtags) if cls._match_locale(language_range) == locale else None
 
     @classmethod
-    def get_current_locale(cls) -> str:
+    def get_system_locale(cls) -> str:
         """
-        获取当前请求上下文中的语言标识。
+        获取系统语言设置，供无请求上下文的后台通知与系统文案使用。
+
+        读取 ``SYSTEM_LOCALE`` 运行配置（可在系统设置或环境变量中
+        修改），未配置或无法识别时回退简体中文，保持存量行为。
 
         :return: 项目支持的语言标识
         """
-        return cls._CURRENT_LOCALE.get()
+        try:
+            from app.runtime.settings import get_runtime_setting
+
+            configured = get_runtime_setting("SYSTEM_LOCALE", None)
+        except Exception:
+            configured = None
+        return (cls._match_locale(str(configured)) if configured else None) or cls.DEFAULT_LOCALE
 
     @classmethod
-    def set_current_locale(cls, locale: Optional[str]) -> Token[str]:
+    def get_current_locale(cls) -> str:
+        """
+        获取当前语言标识：请求上下文优先，后台场景回退系统语言。
+
+        :return: 项目支持的语言标识
+        """
+        return cls._CURRENT_LOCALE.get() or cls.get_system_locale()
+
+    @classmethod
+    def set_current_locale(cls, locale: Optional[str]) -> Token[Optional[str]]:
         """
         设置当前请求上下文中的语言标识。
 
@@ -173,7 +192,7 @@ class LocaleHelper:
         return cls._CURRENT_LOCALE.set(cls.normalize_locale(locale))
 
     @classmethod
-    def reset_current_locale(cls, token: Token[str]) -> None:
+    def reset_current_locale(cls, token: Token[Optional[str]]) -> None:
         """
         恢复当前请求上下文中的语言标识。
 

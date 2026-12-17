@@ -3564,6 +3564,9 @@
     "TMDB_IMAGE_DOMAIN": {
       "description": "Địa chỉ hình ảnh TMDB"
     },
+    "SYSTEM_LOCALE": {
+      "description": "Ngôn ngữ hệ thống (zh-CN/zh-TW/en-US/vi-VN): thông báo nền và chữ hệ thống khi không có ngữ cảnh yêu cầu dùng ngôn ngữ này; ngôn ngữ giao diện web vẫn theo trình duyệt/lựa chọn của người dùng"
+    },
     "TMDB_LOCALE": {
       "description": "Ngôn ngữ metadata TMDB"
     },

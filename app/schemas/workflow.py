@@ -268,7 +268,8 @@ class PluginWorkflowActionGroup(BaseModel):
     """
 
     plugin_id: str = Field(description="插件标识")
-    plugin_name: str = Field(description="插件显示名称")
+    plugin_name: str = Field(description="插件显示名称（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的插件显示名称；无译文时与原文相同")
     actions: list[dict[str, JsonData]] = Field(default_factory=list, description="可用动作列表")
 
 

@@ -1316,6 +1316,11 @@
       "group": "authentication",
       "source_file": "app/runtime/config.py"
     },
+    "SYSTEM_LOCALE": {
+      "description": "系统语言（zh-CN/zh-TW/en-US/vi-VN）：无请求上下文的后台通知与系统文案按此语言发送，前端界面语言仍按浏览器/用户选择",
+      "group": "application",
+      "source_file": "app/runtime/config.py"
+    },
     "TEMP_FILE_DAYS": {
       "description": "临时文件保留天数",
       "group": "cache",

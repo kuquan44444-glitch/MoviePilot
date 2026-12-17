@@ -227,7 +227,8 @@ class PluginNotificationTypesItem(BaseModel):
     """
 
     plugin_id: str = Field(description="源插件 ID，覆盖键为 pluginMessage:<插件ID>")
-    plugin_name: str = Field(description="源插件展示名")
+    plugin_name: str = Field(description="源插件展示名（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的源插件展示名；无译文时与原文相同")
     plugin_icon: Optional[str] = Field(default=None, description="插件图标引用")
     types: list[PluginNotificationTypeInfo] = Field(description="插件声明的通知类型")
     configured: bool = Field(description="是否已保存该插件的模板覆盖")

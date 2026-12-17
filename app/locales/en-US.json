@@ -3564,6 +3564,9 @@
     "TMDB_IMAGE_DOMAIN": {
       "description": "TMDB image address"
     },
+    "SYSTEM_LOCALE": {
+      "description": "System language (zh-CN/zh-TW/en-US/vi-VN): background notifications and system text without a request context use this language; the web UI language still follows the browser/user choice"
+    },
     "TMDB_LOCALE": {
       "description": "TMDB metadata language"
     },

@@ -32,6 +32,7 @@ from app.application.workflow import (
     get_workflow_manager,
 )
 from app.chain.workflow import WorkflowChain
+from app.runtime.extensions.plugin.i18n import translate_plugin_text
 from app.schemas.common import JsonObject as _SchemaJsonObject
 from app.schemas.response import Response as _SchemaResponse
 from app.schemas.types import EVENT_TYPE_NAMES, EventType
@@ -152,8 +153,36 @@ def list_plugin_actions(
 ) -> Any:
     """
     获取所有动作
+
+    插件名与动作名原文保留，译文写入并行 ``*_i18n`` 字段供前端展示。
     """
-    return get_plugin_manager().get_plugin_actions(plugin_id)
+    groups = []
+    for group in get_plugin_manager().get_plugin_actions(plugin_id) or []:
+        if not isinstance(group, dict):
+            continue
+        plugin_key = str(group.get("plugin_id") or "")
+        actions = []
+        for action in group.get("actions") or []:
+            if isinstance(action, dict):
+                action = {
+                    **action,
+                    **(
+                        {"name_i18n": translate_plugin_text(plugin_key, str(action["name"]))}
+                        if action.get("name")
+                        else {}
+                    ),
+                }
+            actions.append(action)
+        groups.append({
+            **group,
+            "actions": actions,
+            **(
+                {"plugin_name_i18n": translate_plugin_text(plugin_key, str(group["plugin_name"]))}
+                if group.get("plugin_name")
+                else {}
+            ),
+        })
+    return groups
 
 
 @router.get(

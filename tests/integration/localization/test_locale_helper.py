@@ -833,7 +833,7 @@ def test_settings_and_notification_catalogs_match_between_english_and_vietnamese
         assert set(_flatten_catalog(catalogs["zh-CN"][section])) == set(
             _flatten_catalog(catalogs["en-US"][section])
         )
-    assert len(catalogs["en-US"]["settings"]) == 345
+    assert len(catalogs["en-US"]["settings"]) == 346
 
     def jinja_vars(text: str) -> set:
         """
@@ -1306,10 +1306,14 @@ def test_plugin_endpoints_translate_display_fields(tmp_path, monkeypatch):
             ),
         ):
             catalog = asyncio.run(plugin_endpoint.all_plugins(_="admin"))
-            assert catalog[0].plugin_name == "Plugin demo"
-            assert catalog[0].plugin_desc == "Mô tả demo"
-            # 市场条目无本地 i18n.json，保持原文供检索。
+            # 原字段保留原文，译文走并行 *_i18n 字段。
+            assert catalog[0].plugin_name == "演示插件"
+            assert catalog[0].plugin_name_i18n == "Plugin demo"
+            assert catalog[0].plugin_desc == "演示说明"
+            assert catalog[0].plugin_desc_i18n == "Mô tả demo"
+            # 市场条目无本地 i18n.json，_i18n 与原文相同供检索回退。
             assert catalog[1].plugin_name == "演示插件"
+            assert catalog[1].plugin_name_i18n == "演示插件"
 
             form = plugin_endpoint.plugin_form("DemoPlugin", _="admin")
             assert form["conf"][0]["props"] == {"label": "Bật", "model": "启用"}
@@ -1319,29 +1323,33 @@ def test_plugin_endpoints_translate_display_fields(tmp_path, monkeypatch):
             assert page["page"][0]["props"]["title"] == "Plugin demo"
 
             sidebar = plugin_endpoint.plugin_sidebar_nav(_="token")
-            assert sidebar[0]["title"] == "Tiêu đề thanh bên"
+            assert sidebar[0]["title"] != "Tiêu đề thanh bên"
+            assert sidebar[0]["title_i18n"] == "Tiêu đề thanh bên"
             assert sidebar[0]["nav_key"] == "main"
 
             meta = plugin_endpoint.plugin_dashboard_meta(_="admin")
-            assert meta[0]["name"] == "Bảng điều khiển"
+            assert meta[0]["name_i18n"] == "Bảng điều khiển"
 
             dashboard = plugin_endpoint.plugin_dashboard_by_key(
                 "DemoPlugin", "", _="admin",
             )
-            assert dashboard.name == "Bảng điều khiển"
+            assert dashboard.name_i18n == "Bảng điều khiển"
             assert dashboard.elements[0]["props"]["title"] == "Plugin demo"
 
             widgets = plugin_endpoint.plugin_widgets_meta(_="admin")
-            assert widgets[0]["plugin_name"] == "Plugin demo"
-            assert widgets[0]["name"] == "Tiện ích"
-            assert widgets[0]["description"] == "Mô tả demo"
+            assert widgets[0]["plugin_name"] == "演示插件"
+            assert widgets[0]["plugin_name_i18n"] == "Plugin demo"
+            assert widgets[0]["name_i18n"] == "Tiện ích"
+            assert widgets[0]["description_i18n"] == "Mô tả demo"
 
             pets = plugin_endpoint.plugin_agent_pets(_="token")
-            assert pets[0]["plugin_name"] == "Plugin demo"
-            assert pets[0]["name"] == "Tiện ích"
+            assert pets[0]["plugin_name"] == "演示插件"
+            assert pets[0]["plugin_name_i18n"] == "Plugin demo"
+            assert pets[0]["name_i18n"] == "Tiện ích"
 
             remotes = asyncio.run(plugin_endpoint.remotes(token="moviepilot"))
-            assert remotes[0]["name"] == "Plugin demo"
+            assert remotes[0]["name"] == "演示插件"
+            assert remotes[0]["name_i18n"] == "Plugin demo"
             assert remotes[0]["url"] == "/remoteEntry.js"
     finally:
         LocaleHelper.reset_current_locale(token)
@@ -1419,10 +1427,15 @@ def test_plugin_market_i18n_localizes_catalog_and_changelog():
         localized = _localize_plugin_display(market)
     finally:
         LocaleHelper.reset_current_locale(token)
-    assert localized.plugin_name == "Plugin chợ"
-    assert localized.plugin_desc == "Mô tả chợ"
+    # 原字段保留原文，译文走并行 *_i18n 字段供前端展示。
+    assert localized.plugin_name == "演示插件"
+    assert localized.plugin_name_i18n == "Plugin chợ"
+    assert localized.plugin_desc == "演示说明"
+    assert localized.plugin_desc_i18n == "Mô tả chợ"
     assert localized.plugin_label == "工具"
-    assert localized.history == {"1.0": "Đã sửa lỗi", "1.1": "Thêm tính năng"}
+    assert localized.plugin_label_i18n == "工具"
+    assert localized.history == {"1.0": "修复问题", "1.1": "新增功能"}
+    assert localized.history_i18n == {"1.0": "Đã sửa lỗi", "1.1": "Thêm tính năng"}
     # 原条目不被修改，检索仍用中文原文。
     assert market.plugin_name == "演示插件"
     assert market.history["1.0"] == "修复问题"
@@ -1431,7 +1444,9 @@ def test_plugin_market_i18n_localizes_catalog_and_changelog():
 
     token = LocaleHelper.set_current_locale("zh-CN")
     try:
-        assert _localize_plugin_display(market).plugin_name == "演示插件"
+        zh = _localize_plugin_display(market)
+        assert zh.plugin_name == "演示插件"
+        assert zh.plugin_name_i18n == "演示插件"
     finally:
         LocaleHelper.reset_current_locale(token)
 
@@ -1562,3 +1577,58 @@ def test_message_history_i18n_fields(tmp_path, monkeypatch):
     assert items[0].text_i18n == "Tổng 5 mục"
     assert items[1].title_i18n is None
     assert items[1].text_i18n is None
+
+
+def test_background_locale_falls_back_to_system_locale(monkeypatch):
+    """
+    无请求上下文（后台通知）时当前语言应回退 SYSTEM_LOCALE 设置，
+    请求上下文显式设置时仍以请求语言为准，非法设置回退简体中文。
+    """
+    from app.runtime import settings as runtime_settings
+
+    monkeypatch.setattr(
+        runtime_settings, "_provider",
+        lambda key: "vi-VN" if key == "SYSTEM_LOCALE" else None,
+    )
+    assert LocaleHelper.get_system_locale() == "vi-VN"
+    assert LocaleHelper.get_current_locale() == "vi-VN"
+    # 后台通知默认模板按系统语言取译文。
+    assert LocaleHelper.notification_template("organizeSuccess", "title")
+    token = LocaleHelper.set_current_locale("en-US")
+    try:
+        assert LocaleHelper.get_current_locale() == "en-US"
+    finally:
+        LocaleHelper.reset_current_locale(token)
+    assert LocaleHelper.get_current_locale() == "vi-VN"
+    monkeypatch.setattr(
+        runtime_settings, "_provider",
+        lambda key: "xx-YY" if key == "SYSTEM_LOCALE" else None,
+    )
+    assert LocaleHelper.get_system_locale() == "zh-CN"
+
+
+def test_translate_plugin_fields_keeps_original_and_adds_i18n(tmp_path, monkeypatch):
+    """
+    插件展示字段翻译应保留原字段、译文写入并行 *_i18n 字段。
+    """
+    from app.api.endpoints.plugin import _translate_plugin_fields
+    from app.runtime.extensions.plugin import i18n as plugin_i18n
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(
+        json.dumps({"vi-VN": {"演示插件": "Plugin demo"}}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(plugin_i18n, "_DEFAULT_PLUGINS_ROOT", tmp_path)
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        item = _translate_plugin_fields(
+            {"plugin_name": "演示插件", "id": "DemoPlugin"},
+            "DemoPlugin",
+            ("plugin_name",),
+        )
+    finally:
+        LocaleHelper.reset_current_locale(token)
+    assert item["plugin_name"] == "演示插件"
+    assert item["plugin_name_i18n"] == "Plugin demo"

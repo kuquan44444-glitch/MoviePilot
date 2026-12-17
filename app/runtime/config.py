@@ -252,6 +252,10 @@ class ConfigModel(BaseModel):
     model_config = ConfigDict(extra="ignore")
 
     # 基础应用配置
+    SYSTEM_LOCALE: str = Field(
+        default="zh-CN",
+        description='系统语言（zh-CN/zh-TW/en-US/vi-VN）：无请求上下文的后台通知与系统文案按此语言发送，前端界面语言仍按浏览器/用户选择',
+    )
     PROJECT_NAME: str = Field(default="MoviePilot", description='项目名称')
     APP_DOMAIN: str = Field(default="", description='域名 格式；https://movie-pilot.org')
     API_V1_STR: str = Field(default="/api/v1", description='API路径')

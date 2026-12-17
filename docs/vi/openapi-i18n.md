@@ -19,3 +19,9 @@ Tài liệu này ghi rõ phạm vi dịch của mô tả OpenAPI trong máy ch�
 - Mô tả lập trình viên ở trên: cố ý loại trừ, không tính là thiếu dịch.
 - Tóm tắt thao tác mới thêm trong tương lai: hiển thị tiếng Trung cho tới khi bổ sung khóa vào mục `openapi` của hai catalog; kiểm thử hồi quy trong `tests/integration/localization/test_locale_helper.py` chốt độ phủ hiện tại.
 - Tài liệu hướng dẫn người dùng đầy đủ nằm ở Wiki chính thức: https://wiki.movie-pilot.org
+
+## Trường hiển thị plugin và ngôn ngữ nền (checkpoint 7)
+
+- **Trường `*_i18n` của plugin**: API plugin giữ nguyên trường gốc (`plugin_name`, `plugin_desc`, `plugin_label`, `history`, cùng `name`/`title`/`description`/`desc` ở các DTO phụ) và bổ sung trường song song `plugin_name_i18n`, `plugin_desc_i18n`, `plugin_label_i18n`, `history_i18n` (tương ứng `*_i18n` cho DTO phụ) chứa bản dịch theo ngôn ngữ yêu cầu; chưa có bản dịch thì bằng nguyên văn. Giao diện hiển thị ưu tiên `*_i18n`, tìm kiếm/lọc vẫn khớp cả nguyên văn lẫn bản dịch. Đây là thay đổi cộng thêm, không phá hợp đồng cũ; client cũ đọc trường gốc vẫn chạy nhưng thấy nguyên văn thay vì bản dịch như trước checkpoint 7, nên client hiển thị cần chuyển sang `*_i18n`.
+- **Ngôn ngữ hệ thống cho thông báo nền**: cấu hình `SYSTEM_LOCALE` (`zh-CN`/`zh-TW`/`en-US`/`vi-VN`, mặc định `zh-CN`, sửa trong Cài đặt hệ thống hoặc biến môi trường) quyết định ngôn ngữ thông báo nền và chữ hệ thống khi không có ngữ cảnh yêu cầu; trong yêu cầu HTTP vẫn theo ngôn ngữ yêu cầu. Mẫu thông báo do người dùng tự định luôn được ưu tiên, không bị dịch đè.
+- **Còn sót**: catalog `zh-TW` phía máy chủ chưa có mục `settings`/`notifications`/`openapi` đầy đủ như en/vi nên tóm tắt OpenAPI và một phần chữ máy chủ khi chọn zh-TW vẫn fallback tiếng Trung giản thể (đọc được, chưa phải phồn thể); bổ sung cần dịch riêng, không chuyển đổi cơ học.

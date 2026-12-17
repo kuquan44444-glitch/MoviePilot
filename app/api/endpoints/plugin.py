@@ -116,13 +116,14 @@ def _translate_plugin_fields(
     """
     按插件目录 i18n.json 精确匹配翻译条目的展示字段副本。
 
-    只替换指定展示字段，标识、键与配置值保持不变；未命中或
-    中文语言时保留原文。
+    原字段保留原文，译文写入并行的 ``<field>_i18n`` 字段，前端
+    展示优先取 ``_i18n``、缺失时回退原字段；标识、键与配置值
+    保持不变，未命中或中文语言时 ``_i18n`` 与原文相同。
     """
     return {
         **item,
         **{
-            field: translate_plugin_text(plugin_id, item.get(field))
+            f"{field}_i18n": translate_plugin_text(plugin_id, item.get(field))
             for field in fields
             if isinstance(item.get(field), str)
         },
@@ -135,8 +136,9 @@ def _localize_plugin_display(plugin: _SchemaPlugin) -> _SchemaPlugin:
 
     已安装插件读其目录 ``i18n.json``，市场条目读索引声明的
     ``i18n``（结构化字段优先，其次原文表）；名称、描述、标签与
-    更新记录（changelog）一并处理。检索与合并已在原文上完成，
-    这里只改响应副本，未命中保留原文。
+    更新记录（changelog）的译文写入并行 ``*_i18n`` 字段，原
+    字段保留原文供检索、合并与旧客户端使用，前端展示优先取
+    ``*_i18n``。未命中时 ``*_i18n`` 与原文相同。
     """
     plugin_id = plugin.id or plugin.source_plugin_id or ""
     market_i18n = plugin.market_i18n or {}
@@ -179,10 +181,10 @@ def _localize_plugin_display(plugin: _SchemaPlugin) -> _SchemaPlugin:
                 for version, note in history.items()
             }
     return plugin.model_copy(update={
-        "plugin_name": localize("name", plugin.plugin_name),
-        "plugin_desc": localize("description", plugin.plugin_desc),
-        "plugin_label": localize("label", plugin.plugin_label),
-        "history": history,
+        "plugin_name_i18n": localize("name", plugin.plugin_name),
+        "plugin_desc_i18n": localize("description", plugin.plugin_desc),
+        "plugin_label_i18n": localize("label", plugin.plugin_label),
+        "history_i18n": history,
     })
 
 
@@ -877,7 +879,7 @@ def plugin_dashboard_by_key(
         return cast(
             Optional[_SchemaPluginDashboard],
             dashboard.model_copy(update={
-                "name": translate_plugin_text(plugin_id, dashboard.name),
+                "name_i18n": translate_plugin_text(plugin_id, dashboard.name),
                 "elements": translate_plugin_payload(plugin_id, dashboard.elements or []),
             }),
         )
@@ -1072,7 +1074,8 @@ async def plugin_capabilities(
     commands = [
         _SchemaPluginRuntimeCommandCapability(
             cmd=str(command["cmd"]),
-            desc=translate_plugin_text(
+            desc=str(command["desc"]) if command.get("desc") else None,
+            desc_i18n=translate_plugin_text(
                 str(command["pid"]) if command.get("pid") else "",
                 str(command["desc"]),
             ) if command.get("desc") else None,
@@ -1088,7 +1091,8 @@ async def plugin_capabilities(
         actions = [
             _SchemaPluginRuntimeActionCapability(
                 id=str(item["id"]),
-                name=translate_plugin_text(
+                name=str(item["name"]) if item.get("name") else None,
+                name_i18n=translate_plugin_text(
                     str(group["plugin_id"]) if group.get("plugin_id") else "",
                     str(item["name"]),
                 ) if item.get("name") else None,
@@ -1100,7 +1104,8 @@ async def plugin_capabilities(
             action_groups.append(
                 _SchemaPluginRuntimeActionGroup(
                     plugin_id=str(group["plugin_id"]) if group.get("plugin_id") else None,
-                    plugin_name=translate_plugin_text(
+                    plugin_name=str(group["plugin_name"]) if group.get("plugin_name") else None,
+                    plugin_name_i18n=translate_plugin_text(
                         str(group["plugin_id"]) if group.get("plugin_id") else "",
                         str(group["plugin_name"]),
                     ) if group.get("plugin_name") else None,
@@ -1110,7 +1115,8 @@ async def plugin_capabilities(
     services = [
         _SchemaPluginRuntimeServiceCapability(
             id=str(service["id"]),
-            name=translate_plugin_text(
+            name=str(service["name"]) if service.get("name") else None,
+            name_i18n=translate_plugin_text(
                 str(service["plugin_id"]) if service.get("plugin_id") else plugin_id or "",
                 str(service["name"]),
             ) if service.get("name") else None,
@@ -1174,7 +1180,10 @@ async def plugin_data_summary(
         ).summarize(plugin_id)
     except ValueError as error:
         return _SchemaResponse(success=False, message=str(error))
-    return _SchemaResponse(success=True, data=_SchemaPluginDataSummary.model_validate(data))
+    summary = _SchemaPluginDataSummary.model_validate(data)
+    if summary.plugin_name:
+        summary.plugin_name_i18n = translate_plugin_text(plugin_id, summary.plugin_name)
+    return _SchemaResponse(success=True, data=summary)
 
 
 @router.get(

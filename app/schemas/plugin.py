@@ -213,11 +213,20 @@ class Plugin(BaseModel):
     _market_i18n: dict = _PrivateAttr(default_factory=dict)
 
     id: Optional[str] = Field(default=None, description="记录标识")
-    plugin_name: Optional[str] = Field(default=None, description="插件名称")
-    plugin_desc: Optional[str] = Field(default=None, description="插件描述")
+    plugin_name: Optional[str] = Field(default=None, description="插件名称（原文，检索与合并以此为准）")
+    plugin_name_i18n: Optional[str] = Field(
+        default=None, description="当前语言的插件名称；无译文时与原文相同，前端展示优先使用"
+    )
+    plugin_desc: Optional[str] = Field(default=None, description="插件描述（原文）")
+    plugin_desc_i18n: Optional[str] = Field(
+        default=None, description="当前语言的插件描述；无译文时与原文相同，前端展示优先使用"
+    )
     plugin_icon: Optional[str] = Field(default=None, description="插件图标")
     plugin_version: Optional[str] = Field(default=None, description="插件版本")
-    plugin_label: Optional[str] = Field(default=None, description="插件标签")
+    plugin_label: Optional[str] = Field(default=None, description="插件标签（原文）")
+    plugin_label_i18n: Optional[str] = Field(
+        default=None, description="当前语言的插件标签；无译文时与原文相同，前端展示优先使用"
+    )
     plugin_author: Optional[str] = Field(default=None, description="插件作者")
     author_url: Optional[str] = Field(default=None, description="作者主页")
     plugin_readme: Optional[str] = Field(default=None, description="插件使用说明的 HTTP(S) 外链；未声明时为空")
@@ -246,7 +255,10 @@ class Plugin(BaseModel):
     is_local: Optional[bool] = Field(default=False, description="是否本地")
     repo_url: Optional[str] = Field(default=None, description="仓库地址")
     install_count: Optional[int] = Field(default=0, description="安装次数")
-    history: Optional[dict[str, str]] = Field(default_factory=dict, description="更新记录")
+    history: Optional[dict[str, str]] = Field(default_factory=dict, description="更新记录（原文）")
+    history_i18n: Optional[dict[str, str]] = Field(
+        default_factory=dict, description="当前语言的更新记录；无译文的版本与原文相同，前端展示优先使用"
+    )
     add_time: Optional[int] = Field(default=0, description="添加时间，值越小表示越靠后发布")
     plugin_public_key: Optional[str] = Field(default=None, description="插件公钥")
     source_plugin_id: Optional[str] = Field(default=None, description="共享代码与前端资源的源插件 ID；普通插件为空")
@@ -342,7 +354,8 @@ class PluginRuntimeCommandCapability(BaseModel):
     """
 
     cmd: str = Field(description="命令标识")
-    desc: Optional[str] = Field(default=None, description="命令说明")
+    desc: Optional[str] = Field(default=None, description="命令说明（原文）")
+    desc_i18n: Optional[str] = Field(default=None, description="当前语言的命令说明；无译文时与原文相同")
     plugin_id: Optional[str] = Field(default=None, description="注册命令的插件 ID")
 
 
@@ -352,7 +365,8 @@ class PluginRuntimeActionCapability(BaseModel):
     """
 
     id: str = Field(description="动作标识")
-    name: Optional[str] = Field(default=None, description="动作名称")
+    name: Optional[str] = Field(default=None, description="动作名称（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的动作名称；无译文时与原文相同")
 
 
 class PluginRuntimeActionGroup(BaseModel):
@@ -361,7 +375,8 @@ class PluginRuntimeActionGroup(BaseModel):
     """
 
     plugin_id: Optional[str] = Field(default=None, description="注册动作的插件 ID")
-    plugin_name: Optional[str] = Field(default=None, description="插件名称")
+    plugin_name: Optional[str] = Field(default=None, description="插件名称（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的插件名称；无译文时与原文相同")
     actions: List[PluginRuntimeActionCapability] = Field(default_factory=list, description="可用动作列表")
 
 
@@ -371,7 +386,8 @@ class PluginRuntimeServiceCapability(BaseModel):
     """
 
     id: str = Field(description="服务标识")
-    name: Optional[str] = Field(default=None, description="服务名称")
+    name: Optional[str] = Field(default=None, description="服务名称（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的服务名称；无译文时与原文相同")
     trigger: Optional[str] = Field(default=None, description="定时触发器说明")
 
 
@@ -408,7 +424,8 @@ class PluginDataSummary(BaseModel):
     """
 
     plugin_id: str = Field(description="插件 ID")
-    plugin_name: Optional[str] = Field(default=None, description="插件名称")
+    plugin_name: Optional[str] = Field(default=None, description="插件名称（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的插件名称；无译文时与原文相同")
     plugin_version: Optional[str] = Field(default=None, description="插件版本")
     state: Optional[bool] = Field(default=None, description="插件是否启用")
     count: int = Field(ge=0, description="持久化数据项总数")
@@ -620,7 +637,8 @@ class PluginDashboard(Plugin):
     """
 
     id: Optional[str] = Field(default=None, description="记录标识")
-    name: Optional[str] = Field(default=None, description="名称")
+    name: Optional[str] = Field(default=None, description="名称（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的名称；无译文时与原文相同")
     key: Optional[str] = Field(default=None, description="仪表板key")
     render_mode: Optional[str] = Field(default="vuetify", description="演染模式")
     attrs: Optional[dict[str, JsonData]] = Field(default_factory=dict, description="全局配置")
@@ -635,7 +653,12 @@ class PluginSidebarNavItem(BaseModel):
 
     plugin_id: str = Field(description="插件 ID")
     nav_key: str = Field(description="导航键，对应 URL 段")
-    title: str = Field(description="侧栏标题")
+    title: str = Field(description="侧栏标题（原文）")
+    title_i18n: Optional[str] = Field(default=None, description="当前语言的侧栏标题；无译文时与原文相同")
+    description: Optional[str] = Field(default=None, description="侧栏入口说明（原文）")
+    description_i18n: Optional[str] = Field(default=None, description="当前语言的侧栏入口说明；无译文时与原文相同")
+    subtitle: Optional[str] = Field(default=None, description="侧栏入口副标题（原文）")
+    subtitle_i18n: Optional[str] = Field(default=None, description="当前语言的侧栏入口副标题；无译文时与原文相同")
     icon: str = Field(default="mdi-puzzle", description="MDI 图标名")
     section: str = Field(
         description="分组：start / discovery / subscribe / organize / system",
@@ -654,10 +677,13 @@ class PluginAgentPet(BaseModel):
 
     plugin_id: str = Field(description="插件实例 ID，分身为分身自身 ID")
     source_plugin_id: str = Field(description="提供前端产物的源插件 ID，非分身时等于 plugin_id")
-    plugin_name: str = Field(description="插件展示名")
+    plugin_name: str = Field(description="插件展示名（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的插件展示名；无译文时与原文相同")
     key: str = Field(description="形象 key，插件内唯一，匹配 [a-z0-9_-]{1,32}")
-    name: str = Field(description="形象展示名")
-    description: Optional[str] = Field(default=None, description="形象一句话说明")
+    name: str = Field(description="形象展示名（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的形象展示名；无译文时与原文相同")
+    description: Optional[str] = Field(default=None, description="形象一句话说明（原文）")
+    description_i18n: Optional[str] = Field(default=None, description="当前语言的形象说明；无译文时与原文相同")
     mode: Literal["stage", "renderer"] = Field(
         description="渲染模式：stage（插件拥有角色与视口图层）/ renderer（宿主负责入口行为，插件只绘制）",
     )
@@ -742,7 +768,8 @@ class PluginRemoteInfo(BaseModel):
 
     id: str = Field(description="记录标识")
     url: str = Field(description="访问地址")
-    name: str = Field(description="显示名称")
+    name: str = Field(description="显示名称（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的显示名称；无译文时与原文相同")
     source_plugin_id: Optional[str] = Field(default=None, description="静默丢弃，投影层写进去也到不了前端")
     version: Optional[str] = Field(default=None, description="插件版本号，便于移动端联邦产物缓存失效")
     bundle_hash: Optional[str] = Field(default=None, description="remoteEntry.js 产物内容摘要")
@@ -859,7 +886,12 @@ class PluginDashboardMetaItem(BaseModel):
     """
 
     id: str = Field(description="记录标识")
-    name: Optional[str] = Field(default=None, description="显示名称")
+    name: Optional[str] = Field(default=None, description="显示名称（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的显示名称；无译文时与原文相同")
+    description: Optional[str] = Field(default=None, description="仪表板说明（原文）")
+    description_i18n: Optional[str] = Field(default=None, description="当前语言的仪表板说明；无译文时与原文相同")
+    subtitle: Optional[str] = Field(default=None, description="仪表板副标题（原文）")
+    subtitle_i18n: Optional[str] = Field(default=None, description="当前语言的仪表板副标题；无译文时与原文相同")
     key: Optional[str] = Field(default=None, description="缓存条目的键")
 
 
@@ -869,10 +901,13 @@ class PluginWidgetMetaItem(BaseModel):
     """
 
     plugin_id: str = Field(description="运行态插件标识")
-    plugin_name: str = Field(description="插件显示名称")
+    plugin_name: str = Field(description="插件显示名称（原文）")
+    plugin_name_i18n: Optional[str] = Field(default=None, description="当前语言的插件显示名称；无译文时与原文相同")
     key: str = Field(default="", description="插件内唯一的小组件键名，默认单卡片为空字符串")
-    name: str = Field(description="小组件展示标题")
-    description: Optional[str] = Field(default=None, description="小组件用途简述")
+    name: str = Field(description="小组件展示标题（原文）")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的小组件展示标题；无译文时与原文相同")
+    description: Optional[str] = Field(default=None, description="小组件用途简述（原文）")
+    description_i18n: Optional[str] = Field(default=None, description="当前语言的小组件用途简述；无译文时与原文相同")
     kind: Literal["metrics", "list", "poster", "nowPlaying", "custom"] = Field(
         default="metrics",
         description="小组件形态类别，支持预设指标、列表、海报、正在播放与声明式自定义树",

@@ -69,6 +69,7 @@ from app.domain.metainfo import MetaInfo
 from app.foundation.crypto import HashUtils
 from app.foundation.environment import is_free_threaded_runtime, is_gil_enabled
 from app.runtime.execution import run_in_threadpool_to_completion
+from app.runtime.extensions.plugin.i18n import translate_plugin_text
 from app.runtime.localization import LocaleHelper
 from app.runtime.log import logger
 from app.runtime.progress import AsyncProgressHelper
@@ -1274,7 +1275,11 @@ async def notification_template_plugin_types(
     列出插件声明的通知类型、是否已有覆盖，以及插件未加载或未声明通知类型的覆盖，仅管理员可用。
     """
     value = get_configured_system_config().get(SystemConfigKey.NotificationTemplates)
-    return _SchemaResponse(success=True, data=service.plugin_types(value))
+    data = service.plugin_types(value)
+    # 插件名原文保留，译文走并行字段供前端展示（与插件目录接口一致）。
+    for item in data.plugins:
+        item.plugin_name_i18n = translate_plugin_text(item.plugin_id, item.plugin_name)
+    return _SchemaResponse(success=True, data=data)
 
 
 @router.get(
