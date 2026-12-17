@@ -89,6 +89,8 @@ class NotificationTemplateDefaults(BaseModel):
     title: Optional[str] = Field(default=None, description="代码维护的默认标题模板；无来源时为空")
     text: Optional[str] = Field(default=None, description="代码维护的默认普通正文模板；无来源时为空")
     rich_message: Optional[str] = Field(default=None, description="代码维护的默认富文本模板；无来源时为空")
+    title_i18n: Optional[str] = Field(default=None, description="当前语言的默认标题模板；无译文时与中文默认模板相同")
+    text_i18n: Optional[str] = Field(default=None, description="当前语言的默认普通正文模板；无译文时与中文默认模板相同")
 
 
 class TemplateContextSelection(BaseModel):
@@ -196,6 +198,7 @@ class TemplateContextDescription(BaseModel):
     template_type: NotificationTemplateKey = Field(description="通知场景或 pluginMessage:<插件ID> 插件覆盖")
     defaults: NotificationTemplateDefaults = Field(description="代码维护的默认内容模板，与自定义 HTML 模板独立")
     source_label: str = Field(description="当前通知场景固定使用的业务来源名称")
+    source_label_i18n: Optional[str] = Field(default=None, description="当前语言的业务来源名称；无译文时与中文名称相同")
     variables: list[str] = Field(description="初始化时为空的变量路径目录，选择记录或手填变量后由预览响应生成")
     configuration: dict[str, JsonData] = Field(
         default_factory=dict,
@@ -213,7 +216,9 @@ class PluginNotificationTypeInfo(BaseModel):
 
     type: str = Field(description="模板中 notice.type 的取值")
     name: str = Field(description="类型名称")
+    name_i18n: Optional[str] = Field(default=None, description="当前语言的类型名称；无译文时与原名称相同")
     description: Optional[str] = Field(default=None, description="类型说明")
+    description_i18n: Optional[str] = Field(default=None, description="当前语言的类型说明；无译文时与原说明相同")
 
 
 class PluginNotificationTypesItem(BaseModel):

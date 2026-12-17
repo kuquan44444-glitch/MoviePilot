@@ -17,6 +17,7 @@ from typing_extensions import TypedDict
 
 from app.application.security.secrets import is_secret_setting_key
 from app.runtime.config import Settings
+from app.runtime.localization import LocaleHelper
 from app.schemas.agent import AgentMcpServerConfig
 from app.schemas.category import ClassificationPolicyState
 from app.schemas.channel import ChannelSettings
@@ -745,6 +746,10 @@ def build_value_schema(spec: SettingSpec) -> dict[str, Any]:
     else:
         schema = TypeAdapter(spec.value_annotation).json_schema()
     schema["description"] = spec.description
+    schema = LocaleHelper.localize_schema(
+        schema,
+        key_prefix=f"settings.{spec.key}",
+    )
     if spec.sensitive:
         schema.pop("default", None)
     if spec.unit:

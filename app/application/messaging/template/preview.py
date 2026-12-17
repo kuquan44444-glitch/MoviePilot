@@ -42,6 +42,7 @@ from app.domain.meta.metabase import MetaBase
 from app.domain.meta.metamusic import MetaMusic
 from app.domain.meta.metavideo import MetaVideo
 from app.domain.plugin import plugin_notification_icon_reference
+from app.runtime.localization import LocaleHelper
 from app.runtime.log import logger
 from app.schemas.file import FileItem
 from app.schemas.history import DownloadHistory, TransferHistory
@@ -562,12 +563,22 @@ class NotificationTemplatePreviewService:
         :raises ValueError: 模板键无效
         """
         scene, _plugin_id = parse_notification_template_key(template_key)
+        defaults = {
+            key: value for key, value in DEFAULT_TEMPLATES[scene.value].items()
+            if key in {"title", "text", "rich_message"}
+        }
+        for field in ("title", "text"):
+            if field in defaults:
+                defaults[f"{field}_i18n"] = (
+                    LocaleHelper.notification_template(scene.value, field)
+                    or defaults[field]
+                )
         return TemplateContextDescription(
-            template_type=template_key, defaults=NotificationTemplateDefaults.model_validate({
-                key: value for key, value in DEFAULT_TEMPLATES[scene.value].items()
-                if key in {"title", "text", "rich_message"}
-            }),
-            source_label=_SOURCE_LABELS[scene], variables=[],
+            template_type=template_key,
+            defaults=NotificationTemplateDefaults.model_validate(defaults),
+            source_label=_SOURCE_LABELS[scene],
+            source_label_i18n=LocaleHelper.translate_text(_SOURCE_LABELS[scene]),
+            variables=[],
         )
 
     async def describe_with_default(self, template_key: str) -> TemplateContextDescription:
@@ -609,7 +620,16 @@ class NotificationTemplatePreviewService:
                 PluginNotificationTypesItem(
                     plugin_id=entry.plugin_id, plugin_name=entry.plugin_name, plugin_icon=entry.plugin_icon,
                     types=[
-                        PluginNotificationTypeInfo(type=item.type, name=item.name, description=item.description)
+                        PluginNotificationTypeInfo(
+                            type=item.type,
+                            name=item.name,
+                            name_i18n=LocaleHelper.translate_text(item.name),
+                            description=item.description,
+                            description_i18n=(
+                                LocaleHelper.translate_text(item.description)
+                                if item.description else None
+                            ),
+                        )
                         for item in entry.types
                     ],
                     configured=entry.plugin_id in configured,

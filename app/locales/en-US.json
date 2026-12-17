@@ -152,6 +152,14 @@
       "ZSpaceModule": {
         "name": "Zspace",
         "description": "Media-server adapter that connects to Zspace and synchronizes its library."
+      },
+      "AcoustIdModule": {
+        "name": "AcoustID",
+        "description": "Identifies music by looking up Chromaprint fingerprints of local audio via AcoustID."
+      },
+      "AppPushModule": {
+        "name": "AppPush",
+        "description": "Pushes system events and task results to the app and home-screen web app via the MoviePilot-Server relay."
       }
     },
     "module_test": {
@@ -928,7 +936,210 @@
     "插件决定不覆盖已有文件": "The plugin decided not to overwrite the existing file",
     "媒体库存在同名文件，且质量更好": "A file with the same name and better quality exists in the media library",
     "无法确认源文件或目标文件大小，已跳过覆盖": "The source or target file size cannot be confirmed; overwriting was skipped",
-    "轮询响应未明确成功": "The polling response does not clearly indicate success"
+    "轮询响应未明确成功": "The polling response does not clearly indicate success",
+    "Wiki 插件文档 Markdown 原始文件地址": "Raw Markdown file address of the Wiki plugin documentation",
+    "replace 整体替换；merge_dict 浅层合并对象；upsert_list_item 插入或替换匹配项；remove_list_item 删除匹配项": "replace replaces the whole value; merge_dict shallow-merges objects; upsert_list_item inserts or replaces the matching item; remove_list_item deletes the matching item",
+    "下载目录": "Download directory",
+    "下载类别子目录": "Download category subdirectory",
+    "下载类型子目录": "Download type subdirectory",
+    "不可变存储实例 ID；旧配置允许缺省，本地固定为 local": "Immutable storage instance ID; legacy configuration may omit it, local is fixed as local",
+    "与匹配字段比较的值；省略时使用 value 中对应字段，标量列表直接使用 value": "Value compared with the match field; when omitted the corresponding field in value is used, scalar lists use value directly",
+    "优先级": "Priority",
+    "列表项匹配字段；下载器、媒体服务器、通知、目录和存储默认用 name，通知场景开关默认用 type，其他对象列表需显式指定": "List-item match field; downloaders, media servers, notifications, directories and storages default to name, notification scene switches default to type, other object lists must specify it explicitly",
+    "创建时间": "Creation time",
+    "刮削": "Scraping",
+    "前端选项使用的实际值": "Actual value used by the frontend option",
+    "副标题": "Subtitle",
+    "匹配的规则组信息": "Matched rule group information",
+    "匹配的规则组名称": "Matched rule group name",
+    "升级目标：application 为后端及配套前端，resources 为站点资源，all 为合并升级": "Upgrade target: application is the backend and bundled frontend, resources is site resources, all is a combined upgrade",
+    "发布包中的前端版本": "Frontend version in the release package",
+    "发布包中的站点索引资源版本": "Site indexer resource version in the release package",
+    "发布包中的站点认证资源版本": "Site authentication resource version in the release package",
+    "可用的更新项列表": "List of available update items",
+    "同步后的仓库总数": "Total repositories after sync",
+    "同步后的插件市场配置值": "Plugin market configuration value after sync",
+    "同步媒体体库列表": "Sync media library list",
+    "名称": "Name",
+    "场景名称": "Scene name",
+    "场景开关名称列表；NotificationSwitchConf 属于全局通知范围配置，不是渠道字段": "Scene switch name list; NotificationSwitchConf is global notification-scope configuration, not a channel field",
+    "处理方式": "Handling method",
+    "备份对应的数据库类型": "Database type corresponding to the backup",
+    "多语言名称": "Multilingual name",
+    "媒体信息": "Media information",
+    "媒体库目录存储": "Media library directory storage",
+    "媒体库类别子目录": "Media library category subdirectory",
+    "媒体库类型子目录": "Media library type subdirectory",
+    "存储": "Storage",
+    "存储提供方类型，如 local/alipan/u115/rclone/alist/alistgo/smb 或插件类型": "Storage provider type, e.g. local/alipan/u115/rclone/alist/alistgo/smb or a plugin type",
+    "完成 merge_dict 合并后需要删除的对象键": "Object keys to delete after the merge_dict merge completes",
+    "宿主已确认的渠道连接身份空间": "Channel connection identity space confirmed by the host",
+    "宿主按连接检查的事件规则": "Event rules the host checks per connection",
+    "宿主用于核对凭据范围的交互策略": "Interaction policy the host uses to verify credential scope",
+    "已下载的更新包字节数": "Downloaded update package bytes",
+    "当前业务状态": "Current business state",
+    "当前完成百分比": "Current completion percentage",
+    "当前已安装版本": "Currently installed version",
+    "当前已安装的索引资源版本": "Currently installed indexer resource version",
+    "当前已安装的认证资源版本": "Currently installed authentication resource version",
+    "当前模块是否处于活动状态": "Whether the module is currently active",
+    "当前版本是否可以安装": "Whether the current version can be installed",
+    "待安装的目标版本": "Target version to install",
+    "按语言组织的描述文本": "Description text organized by language",
+    "按顺序排列的完整自定义识别词规则列表": "Complete custom recognition-word rule list in order",
+    "描述文本的本地化键": "Localization key of the description text",
+    "插件仓库地址列表": "Plugin repository address list",
+    "插件市场来源地址": "Plugin market source address",
+    "整理到媒体库目录": "Organize into the media library directory",
+    "整理方式 move/copy/link/softlink/reflink": "Organization method: move/copy/link/softlink/reflink",
+    "文件大小，单位为字节": "File size, in bytes",
+    "文件覆盖模式 always/size/never/latest": "File overwrite mode: always/size/never/latest",
+    "新值或列表项；replace 提交完整值，merge_dict 提交待合并的对象片段，列表增删操作提交单个对象或标量": "New value or list item; replace submits the complete value, merge_dict submits the object fragment to merge, list add/remove operations submit a single object or scalar",
+    "无法确定操作用户时回退管理员或跳过个人通知；不取消显式管理员通知": "When the operating user cannot be determined, fall back to administrators or skip personal notifications; explicit administrator notifications are not cancelled",
+    "既有模块目录声明的 provider 标识，不代表传输类型或入口信任": "Provider identifier declared by the existing module catalog; does not represent transport type or entry trust",
+    "是否允许下载或重试更新；失败阶段以 state 和 error 为准": "Whether downloading or retrying the update is allowed; the failure stage follows state and error",
+    "是否发送通知": "Whether to send notifications",
+    "是否启用": "Whether enabled",
+    "是否启用主程序自动检查及升级提醒": "Whether to enable automatic main-program update checks and upgrade reminders",
+    "是否启用站点资源自动检查及升级提醒": "Whether to enable automatic site-resource update checks and upgrade reminders",
+    "是否支持全部下载和一次重启合并安装": "Whether downloading everything and combined installation on one restart is supported",
+    "是否默认": "Whether it is the default",
+    "显示名称": "Display name",
+    "显示名称的本地化键": "Localization key of the display name",
+    "智能重命名": "Smart renaming",
+    "更新包总字节数": "Total update package bytes",
+    "更新失败的环境项": "Environment items that failed to update",
+    "更新成功的环境项": "Environment items updated successfully",
+    "最近一次校验是否有效": "Whether the most recent verification was valid",
+    "最近检查更新的时间": "Time of the most recent update check",
+    "最近检查此类更新的时间": "Time of the most recent check for this kind of update",
+    "最近读取的完整有序列表；提供时若现有列表已变化则拒绝替换": "Complete ordered list most recently read; when provided, replacement is rejected if the existing list has changed",
+    "本次新增的仓库数量": "Number of repositories added this time",
+    "条件是否匹配": "Whether the condition matches",
+    "标题": "Title",
+    "模块列表": "Module list",
+    "模块能力的子类型": "Module capability subtype",
+    "此设置最近读取的版本；提供时若期间有其他写入则拒绝更新，新 Agent 客户端应始终提供": "Version of this setting most recently read; when provided, updates are rejected if another write happened meanwhile, and new Agent clients should always provide it",
+    "版本发布名称": "Version release name",
+    "版本发布时间": "Version release time",
+    "版本更新说明": "Version update notes",
+    "用于执行受控网络测试的稳定标识": "Stable identifier used to run controlled network tests",
+    "监控方式 downloader/monitor，None为不监控": "Monitoring method: downloader/monitor; None means no monitoring",
+    "监控模式 fast / compatibility": "Monitoring mode: fast / compatibility",
+    "种子信息": "Torrent information",
+    "稳定渠道身份；名称变化时保持不变，用于运行态凭据和跨页面引用": "Stable channel identity; unchanged when the name changes, used for runtime credentials and cross-page references",
+    "类型 emby/zspace/jellyfin/plex/trimemedia/ugreen/navidrome": "Type: emby/zspace/jellyfin/plex/trimemedia/ugreen/navidrome",
+    "类型 qbittorrent/transmission/rtorrent": "Type: qbittorrent/transmission/rtorrent",
+    "类型标识": "Type identifier",
+    "精确的设置键，可使用 Settings 字段名、SystemConfigKey 值或枚举名，以及能唯一解析的别名；未知时先调用 config.system.get 按组或关键词查询": "Exact setting key; may use a Settings field name, a SystemConfigKey value or enum name, or a uniquely resolvable alias; when unknown, first call config.system.get to query by group or keyword",
+    "维基提供的插件仓库列表": "Plugin repository list provided by the Wiki",
+    "脱敏后的目标源站，不包含路径、查询参数或凭据": "Masked target origin site, without path, query parameters or credentials",
+    "自动同步间隔（小时），未设置时使用旧全局配置": "Automatic sync interval in hours; uses the legacy global configuration when unset",
+    "被测功能或服务的简短名称": "Short name of the feature or service under test",
+    "被测服务的前端图标键": "Frontend icon key of the service under test",
+    "记录标识": "Record identifier",
+    "识别元数据": "Recognition metadata",
+    "路径映射": "Path mapping",
+    "运行时事件通知开关，旧配置使用总开关": "Runtime event notification switch; legacy configuration uses the master switch",
+    "运行时机器人交互开关，旧配置使用总开关": "Runtime bot interaction switch; legacy configuration uses the master switch",
+    "适用媒体类别": "Applicable media category",
+    "适用媒体类别稳定 ID；media_category 在兼容期保存路径快照": "Stable ID of the applicable media category; media_category stores a path snapshot during the compatibility period",
+    "适用媒体类型": "Applicable media type",
+    "通知范围 all/user/admin 或 user,admin": "Notification scope: all/user/admin or user,admin",
+    "配置": "Configuration",
+    "错误摘要": "Error summary",
+    "HTML 富文本模板；缺省遵循正文选择规则，空字符串清空继承富文本": "HTML rich-text template; when omitted it follows the body selection rules, an empty string clears inherited rich text",
+    "业务记录主键；插件通知为 <插件ID>:<通知类型> 示例标识": "Business record primary key; for plugin notifications it is the <pluginID>:<notificationType> sample identifier",
+    "临时上下文选择": "Temporary context selection",
+    "从富文本生成的可读纯文本回退，不包含标签源码": "Readable plain-text fallback generated from rich text, without tag source",
+    "代码维护的默认内容模板，与自定义 HTML 模板独立": "Code-maintained default content template, independent of custom HTML templates",
+    "代码维护的默认富文本模板；无来源时为空": "Code-maintained default rich-text template; empty when there is no source",
+    "代码维护的默认普通正文模板；无来源时为空": "Code-maintained default plain-body template; empty when there is no source",
+    "代码维护的默认标题模板；无来源时为空": "Code-maintained default title template; empty when there is no source",
+    "全部符合既有规则的已配置渠道": "All configured channels matching the existing rules",
+    "初始化时为空的变量路径目录，选择记录或手填变量后由预览响应生成": "Variable path catalog, empty at initialization and generated by the preview response after selecting a record or entering variables manually",
+    "原始模板的 Unicode 字符列号，从 1 开始": "Unicode character column in the original template, starting at 1",
+    "原始模板的行号，从 1 开始。仅有渲染或转换后位置时为空": "Line number in the original template, starting at 1. Empty when only a rendered or converted position exists",
+    "可展示的错误原因": "Displayable error reason",
+    "合并覆盖值后的展示快照，保留实际 Jinja 根变量名和嵌套结构。目录可省略超限根变量并裁剪媒体来源数据，渲染按字段独立校验": "Display snapshot after merging override values, keeping actual Jinja root variable names and nested structure. The catalog may omit over-limit root variables and trim media source data; rendering validates per field",
+    "同一筛选范围内的记录总数": "Total records in the same filter scope",
+    "完整草稿是否通过校验": "Whether the complete draft passed validation",
+    "实际输出是否没有可发送内容": "Whether the actual output has no sendable content",
+    "实际采用的内容格式": "Content format actually used",
+    "尚未保存的三字段定制": "Unsaved three-field customization",
+    "已保存覆盖、但对应插件未加载或未声明通知类型的插件 ID": "Plugin IDs with saved overrides whose plugin is not loaded or declares no notification types",
+    "已加载且声明了通知类型的源插件，按插件 ID 排序": "Loaded source plugins that declare notification types, sorted by plugin ID",
+    "已知的消息发送目标": "Known message sending targets",
+    "当前格式的实际内容；校验失败时为空，不返回未通过校验的草稿": "Actual content in the current format; empty when validation fails, unvalidated drafts are not returned",
+    "当前语言的业务来源名称；无译文时与中文名称相同": "Business source name in the current language; same as the Chinese name when untranslated",
+    "当前语言的类型名称；无译文时与原名称相同": "Type name in the current language; same as the original when untranslated",
+    "当前语言的类型说明；无译文时与原说明相同": "Type description in the current language; same as the original when untranslated",
+    "当前语言的默认普通正文模板；无译文时与中文默认模板相同": "Default plain-body template in the current language; same as the Chinese default when untranslated",
+    "当前语言的默认标题模板；无译文时与中文默认模板相同": "Default title template in the current language; same as the Chinese default when untranslated",
+    "当前通知场景固定使用的业务来源名称": "Business source name fixed for the current notification scene",
+    "当前通知场景对应来源中的业务记录主键；插件通知为示例标识": "Business record primary key in the source for the current notification scene; sample identifier for plugin notifications",
+    "当前通知场景对应来源中的本页可选记录": "Selectable records on this page from the source for the current notification scene",
+    "当前预览格式": "Current preview format",
+    "微信机器人账号标识": "WeChat bot account identifier",
+    "微信消息目标的显示名称": "Display name of the WeChat message target",
+    "插件图标引用": "Plugin icon reference",
+    "插件声明的通知类型": "Notification types declared by the plugin",
+    "是否已保存该插件的模板覆盖": "Whether a template override is saved for this plugin",
+    "是否已受理实际试发": "Whether the actual test send was accepted",
+    "是否已建立有效授权或连接": "Whether valid authorization or connection is established",
+    "普通标题": "Plain title",
+    "普通正文": "Plain body",
+    "普通正文模板；缺省继承默认": "Plain body template; inherits the default when omitted",
+    "最近可用真实记录的主键、标签及媒体类型；无记录时省略，与列表选项共用结构": "Primary key, label and media type of the most recent usable real record; omitted when there is no record, sharing the list-option structure",
+    "服务接口的基础地址": "Base address of the service API",
+    "本期预览渠道": "Preview channel for this round",
+    "本次微信渠道操作是否成功": "Whether this WeChat channel operation succeeded",
+    "标题与年份组成的显示名称；插件通知为插件名与类型名称": "Display name composed of title and year; for plugin notifications, plugin name and type name",
+    "标题模板；缺省继承默认": "Title template; inherits the default when omitted",
+    "根据本次安全上下文生成的实际变量路径目录，值为 null 时不列出；当前值由 variable_values 提供": "Actual variable path catalog generated from this safe context; null values are not listed and current values come from variable_values",
+    "模板中 notice.type 的取值": "Value of notice.type in the template",
+    "正式 Telegram 编码和分段结果": "Formal Telegram encoding and segmentation result",
+    "每页上限": "Per-page limit",
+    "消息目标最近活跃时间": "Most recent activity time of the message target",
+    "源插件 ID，覆盖键为 pluginMessage:<插件ID>": "Source plugin ID; the override key is pluginMessage:<pluginID>",
+    "源插件展示名": "Source plugin display name",
+    "用户 ID": "User ID",
+    "登录二维码内容": "Login QR code content",
+    "登录二维码图片地址": "Login QR code image address",
+    "登录二维码当前状态": "Current login QR code state",
+    "登录二维码更新时间": "Login QR code update time",
+    "类型名称": "Type name",
+    "类型说明": "Type description",
+    "系统提供的图片": "Image provided by the system",
+    "经过后端受限校验的 Telegram Rich HTML；不作为通用浏览器 HTML 信任源": "Telegram Rich HTML validated under backend restrictions; not a trusted source of general browser HTML",
+    "编辑初始化配置，包含全部通知模板配置 value（未配置时为空）及由同次读取计算的 revision": "Editor initialization configuration, containing the full notification template configuration value (empty when unconfigured) and the revision computed from the same read",
+    "记录的真实媒体类型；未知时省略或保留原值": "Real media type of the record; omitted or kept as-is when unknown",
+    "试发草稿的完整校验结果": "Complete validation result of the test-send draft",
+    "请求富文本但实际采用普通正文的原因": "Reason rich text was requested but plain body was actually used",
+    "逐字段诊断": "Per-field diagnostics",
+    "通知场景或 pluginMessage:<插件ID> 插件覆盖": "Notification scene or pluginMessage:<pluginID> plugin override",
+    "错误所属文字字段": "Text field the error belongs to",
+    "面向调用方的结果说明": "Result description for the caller",
+    "页码，从一开始": "Page number, starting at 1",
+    "预览和试发的顶层展示变量，支持自定义名称，不改变投递身份": "Top-level display variables for preview and test send; custom names supported, delivery identity unchanged",
+    "默认消息发送目标": "Default message sending target",
+    "资源下载": "Resource download",
+    "整理入库": "Organize into library",
+    "订阅": "Subscription",
+    "站点": "Site",
+    "媒体服务器": "Media server",
+    "手动处理": "Manual handling",
+    "插件": "Plugin",
+    "智能体": "AI agent",
+    "其它": "Other",
+    "当前订阅": "Current subscriptions",
+    "已完成订阅": "Completed subscriptions",
+    "下载历史": "Download history",
+    "成功整理历史": "Successful organization history",
+    "插件通知示例": "Plugin notification samples",
+    "微信": "WeChat",
+    "飞书": "Feishu",
+    "钉钉": "DingTalk"
   },
   "message_patterns": [
     {
@@ -2294,6 +2505,1105 @@
     {
       "source": "实例 {instance_id} 不存在或已处于停用状态",
       "target": "Instance {instance_id} does not exist or is already disabled"
+    },
+    {
+      "source": "{title} 已入库",
+      "target": "{title} added to library"
+    },
+    {
+      "source": "{title} 开始下载",
+      "target": "{title} download started"
+    },
+    {
+      "source": "{title} 已添加订阅",
+      "target": "{title} subscription added"
+    },
+    {
+      "source": "{title} 已完成{detail}",
+      "target": "{title} completed{detail}"
+    },
+    {
+      "source": "{title} 下载完成",
+      "target": "{title} download completed"
+    },
+    {
+      "source": "{title} 整理失败",
+      "target": "{title} organization failed"
+    },
+    {
+      "source": "{title} 下载失败",
+      "target": "{title} download failed"
     }
-  ]
+  ],
+  "settings": {
+    "ACCESS_TOKEN_EXPIRE_MINUTES": {
+      "description": "Access token expiry time"
+    },
+    "ACOUSTID_API_KEY": {
+      "description": "AcoustID application API key, used to look up Chromaprint fingerprints of local audio"
+    },
+    "AGENT_BACKGROUND_DEFER_SECONDS": {
+      "description": "Maximum seconds non-critical background services yield while interaction is active; 0 disables yielding and running tasks are not paused"
+    },
+    "AGENT_INTERACTIVE_PRIORITY": {
+      "description": "Reserve isolated execution capacity for the interactive assistant and let newly started non-critical background services yield within limits"
+    },
+    "AGENT_LLM_TIMEOUT": {
+      "description": "Total timeout in seconds for a single Agent model request, including provider retries; 0 means no limit"
+    },
+    "AI_AGENT_ENABLE": {
+      "description": "AI agent switch"
+    },
+    "AI_AGENT_GLOBAL": {
+      "description": "Global AI agent"
+    },
+    "AI_AGENT_HIDE_ENTRY": {
+      "description": "Whether to hide the global assistant entry in the frontend"
+    },
+    "AI_AGENT_JOB_INTERVAL": {
+      "description": "AI agent scheduled-task check interval in hours; 0 disables it, default 24 hours"
+    },
+    "AI_AGENT_KNOWLEDGE_ENABLE": {
+      "description": "Whether the Agent may use the MoviePilot Server central knowledge tools"
+    },
+    "AI_AGENT_OUTPUT_LANGUAGE": {
+      "description": "Output language of the built-in assistant; Simplified Chinese by default"
+    },
+    "AI_AGENT_PET": {
+      "description": "Default assistant avatar in pluginID:avatarKey format; leave empty for the built-in robot; the user's own choice takes priority"
+    },
+    "AI_AGENT_RETRY_TRANSFER": {
+      "description": "Switch for the AI agent to automatically retry failed organization records"
+    },
+    "AI_AGENT_VERBOSE": {
+      "description": "AI agent verbose mode; when on, it also replies with the tool-call process"
+    },
+    "AI_RECOMMEND_ENABLED": {
+      "description": "Whether to enable AI recommendations"
+    },
+    "AI_RECOMMEND_MAX_ITEMS": {
+      "description": "Maximum number of AI recommendation items"
+    },
+    "AI_RECOMMEND_USER_PREFERENCE": {
+      "description": "User preferences for AI recommendations"
+    },
+    "ALIPAN_APP_ID": {
+      "description": "Aliyun Drive open-platform application ID"
+    },
+    "ALIPAN_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Whether to check folder modification times when comparing Aliyun Drive snapshots (off by default, because Aliyun Drive folder times do not update when child files change)"
+    },
+    "ALLOWED_HOSTS": {
+      "description": "Allowed cross-origin sources; with \"*\" browser cross-origin requests carry no credentials, list explicit origins if cookies must be sent cross-origin"
+    },
+    "AMLL_BASE_URL": {
+      "description": "AMLL TTML lyrics API address; may point to a self-hosted instance compatible with the native API"
+    },
+    "ANIME_GENREIDS": {
+      "description": "Genre IDs for TV anime"
+    },
+    "API_DOCS_ENABLE": {
+      "description": "Whether to expose the API docs; opens /docs, /redoc and /api/v1/openapi.json, keeps about 20–30MB resident after first generation, and takes effect immediately"
+    },
+    "API_TOKEN": {
+      "description": "API key; should be changed"
+    },
+    "API_TOKEN_LABEL": {
+      "description": "Optional label for the global API_TOKEN, used for MCP caller attribution and audit logs"
+    },
+    "API_V1_STR": {
+      "description": "API path"
+    },
+    "API_WORKERS": {
+      "description": "Number of API service worker processes. Connection pools are per-process, each worker holds its own, and database connection quota checks scale by this value. Note: the main program currently starts as a single process (uvicorn.Config workers only applies on the multi-process supervisor path); before raising this, the scheduler running repeatedly inside every worker must be resolved"
+    },
+    "APP_DOMAIN": {
+      "description": "Domain in the format https://movie-pilot.org"
+    },
+    "APP_RESOURCE_SEARCH_ENABLE": {
+      "description": "Whether the app enables resource search and site features; when off, clients hide sites, resource search, search settings and the download entry on the More page"
+    },
+    "ASYNC_FILE_QUEUE_SIZE": {
+      "description": "Async file log queue capacity"
+    },
+    "ASYNC_FILE_WORKERS": {
+      "description": "Kept for legacy config parsing compatibility; file logging in the coroutine environment is now handled by a single bounded queue writer."
+    },
+    "AUDIO_INPUT_API_KEY": {
+      "description": "Audio input API key"
+    },
+    "AUDIO_INPUT_BASE_URL": {
+      "description": "Audio input base URL"
+    },
+    "AUDIO_INPUT_LANGUAGE": {
+      "description": "Audio input recognition language"
+    },
+    "AUDIO_INPUT_MODEL": {
+      "description": "Audio input model"
+    },
+    "AUDIO_INPUT_PROVIDER": {
+      "description": "Audio input provider: openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_API_KEY": {
+      "description": "Audio output API key"
+    },
+    "AUDIO_OUTPUT_BASE_URL": {
+      "description": "Audio output base URL"
+    },
+    "AUDIO_OUTPUT_INCLUDE_TEXT": {
+      "description": "Whether to include the text along with voice replies"
+    },
+    "AUDIO_OUTPUT_MODEL": {
+      "description": "Audio output model"
+    },
+    "AUDIO_OUTPUT_PROVIDER": {
+      "description": "Audio output provider: openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_VOICE": {
+      "description": "Audio output voice/speaker"
+    },
+    "AUTH_SITE": {
+      "description": "User authentication site"
+    },
+    "AUTO_UPDATE_RESOURCE": {
+      "description": "Check site resource packages in the background; once confirmed, the launcher applies them before starting the process"
+    },
+    "AUXILIARY_AUTH_ENABLE": {
+      "description": "Auxiliary authentication, allowing authentication via external services, single sign-on and automatic user creation"
+    },
+    "BANGUMI_API_DOMAIN": {
+      "description": "Bangumi API proxy address; leave empty to use the official address"
+    },
+    "BANGUMI_IMAGE_DOMAIN": {
+      "description": "Bangumi image proxy address; when set, official image domains in responses are replaced with this address, when empty the backend proxy endpoint fetches original images directly"
+    },
+    "BANGUMI_PROXY_ENABLE": {
+      "description": "Whether to enable the Bangumi data and image proxy"
+    },
+    "BATCH_WRITE_SIZE": {
+      "description": "Maximum log entries per file-log batch write"
+    },
+    "BIG_MEMORY_MODE": {
+      "description": "Large memory mode"
+    },
+    "BROWSER_EMULATION": {
+      "description": "Emulation type: cloakbrowser or flaresolverr; other values are treated as cloakbrowser"
+    },
+    "BTRFS_FSID_DEDUP": {
+      "description": "Whether to enable Btrfs FSID subvolume capacity deduplication (Linux amd64/arm64 only)"
+    },
+    "CACHE_BACKEND_TYPE": {
+      "description": "Cache type; supports cachetools and redis, cachetools by default"
+    },
+    "CACHE_BACKEND_URL": {
+      "description": "Cache connection string; only needed for external caches (e.g. Redis, Memcached), supports Redis Unix Socket URLs"
+    },
+    "CACHE_REDIS_MAXMEMORY": {
+      "description": "Redis cache maximum memory limit; when unset, \"1024mb\" with large memory mode on and \"256mb\" when off"
+    },
+    "CACHE_REDIS_MAX_CONNECTIONS": {
+      "description": "Maximum connections per Redis pool; async pools apply this limit per event loop"
+    },
+    "CACHE_REDIS_POOL_TIMEOUT": {
+      "description": "Seconds to wait for an available connection when the Redis pool is exhausted"
+    },
+    "CLOAKBROWSER_CLOSE_TIMEOUT": {
+      "description": "CloakBrowser close grace period in seconds; the process tree is force-reclaimed on timeout, default 5 seconds"
+    },
+    "CLOAKBROWSER_HUMANIZE": {
+      "description": "Whether CloakBrowser enables humanized input"
+    },
+    "CLOAKBROWSER_HUMAN_PRESET": {
+      "description": "CloakBrowser humanized input preset: default or careful"
+    },
+    "CLOAKBROWSER_MAX_CONCURRENCY": {
+      "description": "Maximum concurrently alive CloakBrowser instances, default 3; confirm the licensed concurrency quota before raising it"
+    },
+    "CLOAKBROWSER_OPERATION_TIMEOUT": {
+      "description": "Maximum seconds for CloakBrowser startup and a single native operation; the instance is reclaimed on timeout, default 120 seconds"
+    },
+    "CLOAKBROWSER_QUEUE_TIMEOUT": {
+      "description": "Maximum seconds to wait for a CloakBrowser instance slot, default 60 seconds"
+    },
+    "COMMUNITY_MEDALS_ENABLE": {
+      "description": "Community medals: when off, the server switch is not queried and the medal list is not fetched; when on, the MoviePilot server must still have the feature open"
+    },
+    "CONFIG_DIR": {
+      "description": "Configuration file directory"
+    },
+    "COOKIECLOUD_AUTH_HEADER": {
+      "description": "Expected X-CookieCloud-Auth value for the CookieCloud local upload endpoint; empty means no check"
+    },
+    "COOKIECLOUD_BLACKLIST": {
+      "description": "CookieCloud sync blacklist; multiple domains separated by commas"
+    },
+    "COOKIECLOUD_ENABLE_LOCAL": {
+      "description": "Whether CookieCloud starts the local service"
+    },
+    "COOKIECLOUD_HOST": {
+      "description": "CookieCloud server address"
+    },
+    "COOKIECLOUD_INTERVAL": {
+      "description": "CookieCloud sync interval in minutes"
+    },
+    "COOKIECLOUD_KEY": {
+      "description": "CookieCloud user KEY"
+    },
+    "COOKIECLOUD_PASSWORD": {
+      "description": "CookieCloud end-to-end encryption password"
+    },
+    "CUSTOMIZE_WALLPAPER_API_URL": {
+      "description": "Custom wallpaper API address"
+    },
+    "DATA_CLEANUP_AGENT_CHAT_DAYS": {
+      "description": "Days to keep Agent conversation history; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_AGENT_TASK_RUN_DAYS": {
+      "description": "Days to keep Agent scheduled-task run history; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_DOWNLOAD_FAILURE_DAYS": {
+      "description": "Days to keep download-failure cooldown records; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_DOWNLOAD_HISTORY_DAYS": {
+      "description": "Days to keep the download history table; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_ENABLE": {
+      "description": "Whether to enable scheduled data-table cleanup"
+    },
+    "DATA_CLEANUP_MESSAGE_DAYS": {
+      "description": "Days to keep the message table; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_OUTBOX_COMPLETED_DAYS": {
+      "description": "Days to keep completed Outbox records; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_OUTBOX_DEAD_DAYS": {
+      "description": "Days to keep Outbox dead-letter records; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_SITE_USERDATA_DAYS": {
+      "description": "Days to keep the site user-data table; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_DAYS": {
+      "description": "Days to keep other finished subscription rounds; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_EMPTY_DAYS": {
+      "description": "Days to keep empty subscription rounds; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_HISTORY_DAYS": {
+      "description": "Days to keep subscription completion history; 0 disables cleanup"
+    },
+    "DATA_CLEANUP_TRANSFER_HISTORY_DAYS": {
+      "description": "Days to keep the organization history table; 0 disables cleanup"
+    },
+    "DB_ASYNC_FALLBACK_LIMIT": {
+      "description": "Global concurrent-connection quota shared by non-pooled event loops (temporary loops). Pooled paths are rate-limited by the pool itself; this only adds backpressure to the NullPool fallback path so bursts on temporary loops cannot grow unbounded again. In practice the resident feishu/discord loops do not access the database, so only sporadic plugin and scheduler fallback calls take this path and the value need not be large — it counts directly toward the total connection quota"
+    },
+    "DB_ASYNC_MAX_OVERFLOW": {
+      "description": "Async connection pool overflow count (per pooled event loop)"
+    },
+    "DB_ASYNC_POOL_SIZE": {
+      "description": "Async connection pool size (per pooled event loop)"
+    },
+    "DB_ASYNC_POOL_TYPE": {
+      "description": "Async connection pool type: QueuePool / NullPool. With NullPool each async session holds a physical connection with zero reuse and no cap, so bursts can directly exceed PostgreSQL max_connections (TooManyConnectionsError), or cause long stalls on SQLite from WAL write contention. Default QueuePool: only the resident main event loop is pooled and other loops fall back to NullPool automatically, avoiding cross-loop connection reuse. Set NullPool to restore the old behavior if compatibility issues arise."
+    },
+    "DB_BACKUP_CRON": {
+      "description": "Cron expression for scheduled backups; empty registers no scheduled task"
+    },
+    "DB_BACKUP_ENABLE": {
+      "description": "Whether to enable automatic backup of the main program database"
+    },
+    "DB_BACKUP_MAX_COUNT": {
+      "description": "Maximum number of local backups to keep; 0 disables count-based cleanup"
+    },
+    "DB_BACKUP_ON_UPGRADE": {
+      "description": "When an existing database needs migration, create a recovery point before schema changes"
+    },
+    "DB_BACKUP_PATH": {
+      "description": "Backup root directory; uses CONFIG_PATH/database_backup when unset"
+    },
+    "DB_BACKUP_RETENTION_DAYS": {
+      "description": "Days to keep local backups; 0 disables time-based cleanup"
+    },
+    "DB_CONNECT_ARGS": {
+      "description": "Driver-level connection parameters passed through to create_engine/create_async_engine connect_args. For example, asyncpg via PgBouncer transaction mode needs {\"statement_cache_size\": 0}"
+    },
+    "DB_ECHO": {
+      "description": "Whether to print SQL statements to the console; off by default"
+    },
+    "DB_POOL_PRE_PING": {
+      "description": "Whether to pre-ping when acquiring a connection"
+    },
+    "DB_POOL_RECYCLE": {
+      "description": "Database connection recycle time in seconds"
+    },
+    "DB_POOL_TIMEOUT": {
+      "description": "Timeout in seconds for acquiring a connection from the database pool"
+    },
+    "DB_POOL_TYPE": {
+      "description": "Database connection pool type: QueuePool, NullPool"
+    },
+    "DB_POSTGRESQL_DATABASE": {
+      "description": "PostgreSQL database name"
+    },
+    "DB_POSTGRESQL_HOST": {
+      "description": "PostgreSQL host address"
+    },
+    "DB_POSTGRESQL_MAX_OVERFLOW": {
+      "description": "PostgreSQL connection pool overflow count"
+    },
+    "DB_POSTGRESQL_PASSWORD": {
+      "description": "PostgreSQL password"
+    },
+    "DB_POSTGRESQL_POOL_SIZE": {
+      "description": "PostgreSQL connection pool size"
+    },
+    "DB_POSTGRESQL_PORT": {
+      "description": "PostgreSQL port; may be empty when using a Unix Socket"
+    },
+    "DB_POSTGRESQL_USERNAME": {
+      "description": "PostgreSQL username"
+    },
+    "DB_SQLITE_MAX_OVERFLOW": {
+      "description": "SQLite connection pool overflow count"
+    },
+    "DB_SQLITE_POOL_SIZE": {
+      "description": "SQLite connection pool size"
+    },
+    "DB_TIMEOUT": {
+      "description": "Database connection timeout in seconds, default 60 seconds"
+    },
+    "DB_TYPE": {
+      "description": "Database type; supports sqlite and postgresql, sqlite by default"
+    },
+    "DB_WAL_ENABLE": {
+      "description": "Whether to enable WAL mode; SQLite only, on by default"
+    },
+    "DEBUG": {
+      "description": "Whether debug mode is on"
+    },
+    "DEFAULT_SUB": {
+      "description": "Add the .default suffix to the specified default subtitles"
+    },
+    "DEPRECATION_ENABLED": {
+      "description": "Temporarily allowed deprecation identifiers, comma-separated; only effective for APIs already in the deprecation phase, used to observe real dependents"
+    },
+    "DEV": {
+      "description": "Whether development mode is on"
+    },
+    "DOH_DOMAINS": {
+      "description": "List of domains resolved via DOH"
+    },
+    "DOH_ENABLE": {
+      "description": "Whether to enable DOH domain resolution"
+    },
+    "DOH_RESOLVERS": {
+      "description": "DOH resolver server list"
+    },
+    "DOWNLOAD_SUBTITLE": {
+      "description": "Download site subtitles"
+    },
+    "DOWNLOAD_TMPEXT": {
+      "description": "Downloader temporary file suffix"
+    },
+    "EMPTY_RESULT_CACHE_TTL": {
+      "description": "Independent expiry in seconds for cached TMDB empty results; must be longer than the RSS subscription refresh interval so each refresh does not re-confirm the same misses, while empty responses produced during outages recover naturally within hours"
+    },
+    "ENCODING_DETECTION_MIN_CONFIDENCE": {
+      "description": "Minimum confidence threshold for encoding detection"
+    },
+    "ENCODING_DETECTION_PERFORMANCE_MODE": {
+      "description": "Whether to enable performance mode for encoding detection"
+    },
+    "FANART_API_KEY": {
+      "description": "Fanart API access key"
+    },
+    "FANART_ENABLE": {
+      "description": "Fanart switch"
+    },
+    "FANART_LANG": {
+      "description": "Fanart language"
+    },
+    "FEISHU_ADMINS": {
+      "description": "Feishu administrator Open ID list, comma-separated"
+    },
+    "FEISHU_APP_ID": {
+      "description": "Feishu app App ID"
+    },
+    "FEISHU_APP_SECRET": {
+      "description": "Feishu app App Secret"
+    },
+    "FEISHU_CHAT_ID": {
+      "description": "Feishu default receiving group Chat ID"
+    },
+    "FEISHU_ENCRYPT_KEY": {
+      "description": "Feishu event encryption Key"
+    },
+    "FEISHU_OPEN_ID": {
+      "description": "Feishu default receiving user Open ID"
+    },
+    "FEISHU_VERIFICATION_TOKEN": {
+      "description": "Feishu event verification Token"
+    },
+    "FLARESOLVERR_URL": {
+      "description": "FlareSolverr service address, e.g. http://127.0.0.1:8191"
+    },
+    "FRONTEND_PATH": {
+      "description": "Frontend resource path"
+    },
+    "FS_PROXY_ENABLED": {
+      "description": "Whether local file operations go through a killable subprocess proxy. When a FUSE/network mount enters a \"request never returns\" state, calls like stat/listdir hang forever, and Python can neither interrupt an issued system call nor kill a thread, so blocked threads cannot be reclaimed. Via a subprocess, timeouts can truly reclaim with SIGKILL, converting block-type faults into crash-type faults (OSError) that each layer already handles. Turn off to return to direct calls if compatibility issues arise."
+    },
+    "FS_PROXY_STALL_TIMEOUT": {
+      "description": "Maximum seconds between progress reports while copying a large file. The proxy reports progress every second as a heartbeat, so this threshold detects \"transfer making no progress at all\" rather than \"transfer is slow\"; copying a file for hours will not be killed by mistake"
+    },
+    "FS_PROXY_TIMEOUT": {
+      "description": "Timeout in seconds for a single fast local operation (stat/listdir/delete/rename); on timeout the mount is deemed unresponsive and the proxy process is reclaimed"
+    },
+    "GITHUB_PROXY": {
+      "description": "GitHub proxy server, format: https://mirror.ghproxy.com/"
+    },
+    "GITHUB_TOKEN": {
+      "description": "GitHub Token for the Agent to submit Issues/PRs and access the API; the original is kept only in server runtime configuration"
+    },
+    "GLOBAL_IMAGE_CACHE": {
+      "description": "Global image cache; caches media images locally"
+    },
+    "GLOBAL_IMAGE_CACHE_DAYS": {
+      "description": "Days to keep the global image cache"
+    },
+    "HOST": {
+      "description": "API listen address"
+    },
+    "IMAGE_PROXY_ALLOWED_PRIVATE_RANGES": {
+      "description": "Non-public IP/CIDR ranges the image proxy may access; by default no non-public resolution result is allowed"
+    },
+    "LLM_API_KEY": {
+      "description": "LLM API key"
+    },
+    "LLM_API_PROTOCOL": {
+      "description": "OpenAI-compatible API protocol: auto / chat_completions / responses"
+    },
+    "LLM_BASE_URL": {
+      "description": "LLM base URL (for custom API endpoints)"
+    },
+    "LLM_BASE_URL_PRESET": {
+      "description": "LLM Base URL preset identifier, distinguishing model catalogs under the same Base URL"
+    },
+    "LLM_MAX_CONTEXT_TOKENS": {
+      "description": "LLM maximum context tokens (K), used as fallback when the catalog is missing and as the user cap for unmatched compatible endpoints"
+    },
+    "LLM_MAX_ITERATIONS": {
+      "description": "LLM maximum iteration count"
+    },
+    "LLM_MAX_TOOLS": {
+      "description": "Maximum tools for the LLM tool-selection middleware; 0 disables the tool-selection middleware"
+    },
+    "LLM_MEMORY_RETENTION_DAYS": {
+      "description": "Days to keep in-memory memory"
+    },
+    "LLM_MODEL": {
+      "description": "LLM model name"
+    },
+    "LLM_PROVIDER": {
+      "description": "LLM provider (supports built-in major vendors and generic OpenAI / Anthropic compatible endpoints)"
+    },
+    "LLM_SUPPORT_AUDIO_INPUT": {
+      "description": "Whether to enable audio input; when on, user voice is transcribed to text before entering the Agent"
+    },
+    "LLM_SUPPORT_AUDIO_OUTPUT": {
+      "description": "Whether to enable audio output; when on, the Agent can send voice replies on supported channels"
+    },
+    "LLM_SUPPORT_IMAGE_INPUT": {
+      "description": "Whether the LLM supports image input; when on, message images are sent to the model as multimodal input"
+    },
+    "LLM_TEMPERATURE": {
+      "description": "LLM temperature parameter; empty does not override the provider default"
+    },
+    "LLM_THINKING_LEVEL": {
+      "description": "Thinking mode/depth: off/auto/minimal/low/medium/high/max/xhigh; OpenAI-compatible APIs keep max/xhigh and only downgrade by known model capability"
+    },
+    "LLM_TOOL_TIMEOUT": {
+      "description": "LLM tool-call timeout in seconds"
+    },
+    "LLM_USER_AGENT": {
+      "description": "User-Agent for LLM OpenAI-compatible API requests"
+    },
+    "LLM_USE_PROXY": {
+      "description": "Whether LLM calls use the system proxy"
+    },
+    "LLM_VERBOSE": {
+      "description": "Whether to enable verbose logging"
+    },
+    "LLM_WEB_SEARCH_MODE": {
+      "description": "Web search mode: local / builtin (model server) / auto / disabled"
+    },
+    "LOCAL_EXISTS_SEARCH": {
+      "description": "Switch to check whether resources already exist in the local media library"
+    },
+    "LOG_BACKUP_COUNT": {
+      "description": "Number of rolling backup files kept per log type"
+    },
+    "LOG_CONSOLE_FORMAT": {
+      "description": "Console log format"
+    },
+    "LOG_FILE_FORMAT": {
+      "description": "File log format"
+    },
+    "LOG_LEVEL": {
+      "description": "Global log level"
+    },
+    "LOG_MAX_FILE_SIZE": {
+      "description": "Maximum size of a single log file, in MB"
+    },
+    "LRCLIB_BASE_URL": {
+      "description": "LRCLIB service address; may point to a self-hosted instance compatible with the official API"
+    },
+    "LYRICS_BATCH_TIMEOUT": {
+      "description": "Total budget in seconds for online lyrics queries in a single music scraping batch"
+    },
+    "LYRICS_PROVIDER_RETRY_MAX_WAIT": {
+      "description": "When a provider-requested retry wait exceeds this value, enter cooldown instead of blocking the whole batch"
+    },
+    "MAX_SEARCH_NAME_LIMIT": {
+      "description": "Maximum number of search names"
+    },
+    "MCP_API_TOKEN_WRITE_ENABLE": {
+      "description": "Whether the global API_TOKEN may perform write operations and sensitive reads via the MCP endpoint; when off, the global token is safe read-only on the MCP side"
+    },
+    "MEDIASERVER_SYNC_INTERVAL": {
+      "description": "Media server sync interval in hours"
+    },
+    "MEDIA_RECOGNIZE_SHARE": {
+      "description": "Share media recognition data"
+    },
+    "MEDIA_RECOGNIZE_SHARE_API": {
+      "description": "Shared media recognition API address; when empty it defaults to MP_SERVER_HOST + /recognize/share"
+    },
+    "MEMORY_GC_INTERVAL": {
+      "description": "Proactive memory reclamation interval in minutes; 0 disables it"
+    },
+    "META_CACHE_EXPIRE": {
+      "description": "Validity period in hours for a single metadata recognition cache entry; 0 means automatic"
+    },
+    "MODULE_ENABLE": {
+      "description": "Switches for built-in modules without their own configuration; unlisted modules are on by default."
+    },
+    "MONITOR_NETWORK_FAST_MODE": {
+      "description": "Allow network filesystems to use fast mode (inotify). Some FUSE implementations (e.g. CloudDrive2) deliver kernel notifications correctly, so fast mode works and puts far less pressure on the mount backend than polling stat on all directories every N seconds; enable after user confirmation"
+    },
+    "MONITOR_POLL_DELAY_NETWORK": {
+      "description": "Polling scan interval in milliseconds for network filesystems; 0 uses the built-in default"
+    },
+    "MONITOR_RESCAN_DELAYS": {
+      "description": "Per-round delays in seconds for delayed rescans of new directories, comma-separated, e.g. \"30,120,600,1800\". On FUSE mounts (e.g. CloudDrive2) a huge directory tree may take over a minute to present complete contents; the default appends two very cheap long-delay rounds after the common 30/120-second windows as a fallback; parse failures (e.g. invalid format, non-positive integers) fall back to the default and log a warning"
+    },
+    "MOVIEPILOT_AUTO_UPDATE": {
+      "description": "Automatically check stable versions and prompt to upgrade; does not download or install automatically."
+    },
+    "MOVIEPILOT_SAFE_MODE": {
+      "description": "Safe mode; keeps only core APIs and skips extension startup items such as plugins, scheduler, monitors, commands and workflows"
+    },
+    "MOVIEPILOT_UPDATE_DEV": {
+      "description": "Track the development branch when Docker starts; the local CLI only defaults to DEV mode on manual update."
+    },
+    "MOVIE_RENAME_FORMAT": {
+      "description": "Movie rename format"
+    },
+    "MP_SERVER_HOST": {
+      "description": "Server address, corresponding to the https://github.com/jxxghp/MoviePilot-Server project"
+    },
+    "MUSIC_ARTIST_CANONICAL_NAME": {
+      "description": "Whether to unify artist and album artist by the MusicBrainz canonical name before music organization"
+    },
+    "MUSIC_ARTIST_NAME_FALLBACK": {
+      "description": "Alias display strategy when the MusicBrainz canonical name is neither Chinese nor Latin script: zh_then_latin Chinese first, latin_then_zh Latin first, none keeps the canonical name"
+    },
+    "MUSIC_COVER_FILE_PATTERNS": {
+      "description": "Same-directory music cover matching rules, chosen in order, comma-separated and case-insensitive; empty disables local covers"
+    },
+    "MUSIC_COVER_PROXY": {
+      "description": "Music cover proxy address (fixes covers not showing when coverartarchive.org is unreachable; empty uses the official address)"
+    },
+    "MUSIC_CUE_ENABLE": {
+      "description": "Whether to read associated CUE files; split-track audio may turn this off to ignore wrong indexes, whole-track albums should keep it on"
+    },
+    "MUSIC_ENABLE": {
+      "description": "Enable music features; when off, music entries and settings are hidden and music business stops, pure-music site access is controlled by MUSIC_SITE_ACCESS_ENABLE, and existing configuration and data are kept"
+    },
+    "MUSIC_LOCAL_COVER_ENABLE": {
+      "description": "Whether to organize same-directory music covers along, and use them as embedded fallback when online covers are unavailable"
+    },
+    "MUSIC_LYRICS_TO_SIMPLIFIED": {
+      "description": "Whether to convert lyrics text written to LRC/TXT to Simplified Chinese; timelines, LRC tags and the source Lyricsfile are kept"
+    },
+    "MUSIC_METADATA_TO_SIMPLIFIED": {
+      "description": "Whether to convert recognized standard music metadata such as title, artist and album to Simplified Chinese"
+    },
+    "MUSIC_RELEASE_REGION_PRIORITY": {
+      "description": "MusicBrainz release region priority, ordered high to low by ISO 3166-1 two-letter codes"
+    },
+    "MUSIC_RELEASE_SCRIPT_PRIORITY": {
+      "description": "MusicBrainz release script priority, ordered high to low by ISO 15924 four-letter codes"
+    },
+    "MUSIC_RENAME_FORMAT": {
+      "description": "Music rename format"
+    },
+    "MUSIC_SITE_ACCESS_ENABLE": {
+      "description": "Whether to keep pure-music site access after music features are off, for site maintenance such as check-in and account-status refresh; off by default and does not enable music search, subscription, download or organization"
+    },
+    "MUSIC_TRACK_MATCH": {
+      "description": "Track alignment when automatically organizing music albums: strict validates strictly, fallback_ignore_duration falls back to ignoring duration when strict validation fails, ignore_duration ignores duration validation"
+    },
+    "NGINX_PORT": {
+      "description": "Frontend listen port"
+    },
+    "NO_CACHE_SITE_KEY": {
+      "description": "Domain keywords for site resources not to cache, comma-separated; empty caches all sites"
+    },
+    "OCR_HOST": {
+      "description": "OCR server address, used to recognize site captchas"
+    },
+    "OPENLIST_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Whether to check folder modification times when comparing OpenList snapshots"
+    },
+    "PACKAGE_CACHE_DAYS": {
+      "description": "Days to keep the pip/uv package download cache"
+    },
+    "PACKAGE_CACHE_ROOT": {
+      "description": "pip/uv package download cache root directory; empty uses .cache under the config directory"
+    },
+    "PASSKEY_NATIVE_ANDROID_ORIGIN": {
+      "description": "Allowed android:apk-key-hash Origins for native Passkey Android clients; comma-separated for signing-identity rotation"
+    },
+    "PASSKEY_NATIVE_HARMONY_ORIGIN": {
+      "description": "Allowed WebAuthn Origins for native Passkey HarmonyOS clients; comma-separated for signing-identity rotation"
+    },
+    "PASSKEY_NATIVE_INSTANCE_URLS": {
+      "description": "Allowed instance entries for native Passkey, comma-separated; APP_DOMAIN is added automatically, add intranet addresses or reverse-proxy subpaths as needed"
+    },
+    "PASSKEY_NATIVE_IOS_ORIGIN": {
+      "description": "Allowed WebAuthn Origins for native Passkey iOS clients; comma-separated for signing-identity rotation"
+    },
+    "PASSKEY_REQUIRE_UV": {
+      "description": "Whether PassKey enforces user verification (biometrics, etc.)"
+    },
+    "PIP_PROXY": {
+      "description": "pip mirror site, format: https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+    },
+    "PLAYWRIGHT_BROWSER_TYPE": {
+      "description": "Playwright browser type, read by the assistant browser tool and by plugins using Playwright directly"
+    },
+    "PLUGIN_AUTO_RELOAD": {
+      "description": "Whether to enable plugin hot reload"
+    },
+    "PLUGIN_INSTALL_FROM_RELEASE": {
+      "description": "Plugins prefer installing Release assets by default; false installs the current index files directly, explicit version selection is unaffected"
+    },
+    "PLUGIN_LOCAL_REPO_PATHS": {
+      "description": "Local plugin repository directories, comma-separated"
+    },
+    "PLUGIN_MARKET": {
+      "description": "Plugin market repository addresses, comma-separated, each ending with /"
+    },
+    "PLUGIN_RELEASE_TIMEOUT": {
+      "description": "Request timeout in seconds for each plugin Release metadata and asset endpoint, default 30, range 1 to 300"
+    },
+    "PLUGIN_STATISTIC_SHARE": {
+      "description": "Share plugin installation data"
+    },
+    "PORT": {
+      "description": "API listen port"
+    },
+    "PROJECT_NAME": {
+      "description": "Project name"
+    },
+    "PROXY_HOST": {
+      "description": "Network proxy server address"
+    },
+    "RCLONE_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Whether to check folder modification times when comparing rclone snapshots"
+    },
+    "RECOGNIZE_PLUGIN_FIRST": {
+      "description": "Prefer auxiliary recognition"
+    },
+    "RECOGNIZE_SOURCE": {
+      "description": "Media recognition source: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "RENAME_FORMAT_S0_NAMES": {
+      "description": "S0 aliases supported when renaming"
+    },
+    "REPO_GITHUB_TOKEN": {
+      "description": "GitHub tokens for specified repositories, comma-separated, format: {user1}/{repo1}:ghp_****,{user2}/{repo2}:github_pat_****"
+    },
+    "RESOURCE_ACCESS_TOKEN_EXPIRE_SECONDS": {
+      "description": "RESOURCE_TOKEN expiry time"
+    },
+    "RESOURCE_SECRET_KEY": {
+      "description": "RESOURCE secret key"
+    },
+    "RMT_AUDIOEXT": {
+      "description": "Supported audio-track file suffixes"
+    },
+    "RMT_LYRICSEXT": {
+      "description": "Supported lyrics file suffixes"
+    },
+    "RMT_MEDIAEXT": {
+      "description": "Supported video file suffixes"
+    },
+    "RMT_SUBEXT": {
+      "description": "Supported subtitle file suffixes"
+    },
+    "RUST_ACCEL": {
+      "description": "Rust acceleration master switch; always enabled on the free-threaded runtime"
+    },
+    "SCHEDULER_JOB_TIMEOUT": {
+      "description": "Default execution timeout in seconds for coroutine scheduler tasks; 0 means no limit and synchronous threads are not force-terminated"
+    },
+    "SCRAP_4K_BACKGROUND": {
+      "description": "Whether to fetch Fanart show4kbackground and movie4kbackground images"
+    },
+    "SCRAP_FOLLOW_TMDB": {
+      "description": "Whether newly added library media follows TMDB information changes"
+    },
+    "SCRAP_IMAGE_ALIAS": {
+      "description": "Whether to write compatible alias files for background and thumbnail images; when off, each image is written only under its source name"
+    },
+    "SCRAP_SEASON_IMAGE_TO_ROOT": {
+      "description": "Whether season images are also written to the series root directory; when off they go only to the season directory and existing images are not cleaned"
+    },
+    "SCRAP_SOURCE": {
+      "description": "Scraping source: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "SEARCH_MULTIPLE_NAME": {
+      "description": "Search multiple names"
+    },
+    "SEARCH_RESOURCE_PAGES": {
+      "description": "Number of pages fetched when searching resources"
+    },
+    "SEARCH_SOURCE": {
+      "description": "Media search sources: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic, comma-separated"
+    },
+    "SECRET_KEY": {
+      "description": "Secret key"
+    },
+    "SECURITY_IMAGE_DOMAINS": {
+      "description": "Allowed image cache domains"
+    },
+    "SECURITY_IMAGE_SUFFIXES": {
+      "description": "Allowed image file suffixes"
+    },
+    "SITEDATA_REFRESH_INTERVAL": {
+      "description": "Site data refresh interval in hours"
+    },
+    "SITE_MESSAGE": {
+      "description": "Read and send site messages"
+    },
+    "SITE_USER_AGENT": {
+      "description": "Default site User-Agent, used when a site has no separate configuration; empty uses the global default User-Agent"
+    },
+    "SKILL_MARKET": {
+      "description": "Skill market repository addresses, comma-separated"
+    },
+    "SUBSCRIBE_MODE": {
+      "description": "Subscription mode"
+    },
+    "SUBSCRIBE_RSS_INTERVAL": {
+      "description": "RSS subscription mode refresh interval in minutes"
+    },
+    "SUBSCRIBE_SEARCH": {
+      "description": "Subscription search switch"
+    },
+    "SUBSCRIBE_SEARCH_INTERVAL": {
+      "description": "Subscription search interval in hours"
+    },
+    "SUBSCRIBE_STATISTIC_SHARE": {
+      "description": "Share subscription data"
+    },
+    "SUPERUSER": {
+      "description": "Super administrator username; empty on first V3 startup and set on the initialization page"
+    },
+    "SUPERUSER_PASSWORD": {
+      "description": "The super administrator password is no longer initialized via deployment configuration and is always stored hashed in the database"
+    },
+    "TEMP_FILE_DAYS": {
+      "description": "Days to keep temporary files"
+    },
+    "THEAUDIODB_API_KEY": {
+      "description": "TheAudioDB API Key; the official public free V1 Key is used by default and can be overridden via environment variable"
+    },
+    "TMDB_API_DOMAIN": {
+      "description": "TMDB API address"
+    },
+    "TMDB_API_KEY": {
+      "description": "TMDB API access key"
+    },
+    "TMDB_IMAGE_DOMAIN": {
+      "description": "TMDB image address"
+    },
+    "TMDB_LOCALE": {
+      "description": "TMDB metadata language"
+    },
+    "TMDB_SCRAP_ORIGINAL_IMAGE": {
+      "description": "Use original-language TMDB images when scraping"
+    },
+    "TORRENT_TAG": {
+      "description": "Torrent tag"
+    },
+    "TRANSFER_COPY_TRY_REFLINK": {
+      "description": "When copying local files on the same disk with copy-on-write support, prefer trying a reflink (clone). If the underlying filesystem is known not to support CoW, turn this off to skip probing and copy in full for better performance."
+    },
+    "TRANSFER_FAILURE_NOTIFICATION_AGGREGATION": {
+      "description": "Whether to aggregate organization-failure notifications by media; when off they are sent one by one"
+    },
+    "TRANSFER_MAX_FAILED_RETRIES": {
+      "description": "Maximum automatic retries for the same source path when automatic organization (directory monitoring, downloader polling) hits a failed organization record. A transient fault (network jitter, brief TMDB outage, move failure) should not leave a file permanently unorganized, so retries are required; but a file that can never be recognized will not succeed however often it retries and only repeats failure notifications, flooding during bulk imports, so retries must be bounded. Range 1-10; out-of-range or invalid values are clamped to the boundary with a warning: neither disabling retries nor unlimited retries is supported. The count resets when organization succeeds or the record is deleted. Unrelated is a new version at the same path: when an already organized file's source size changes it is always allowed through, and the organization chain's overwrite_mode decides whether to overwrite"
+    },
+    "TRANSFER_SUCCESS_NOTIFICATION_AGGREGATION": {
+      "description": "Whether to aggregate organization-success notifications for movies, TV and music by batch"
+    },
+    "TRANSFER_TASK_TIMEOUT": {
+      "description": "No-status-heartbeat timeout in minutes for externally taken-over running organization tasks; 0 disables it"
+    },
+    "TRANSFER_THREADS": {
+      "description": "File organization thread count"
+    },
+    "TVDB_V4_API_KEY": {
+      "description": "TVDB API access key"
+    },
+    "TVDB_V4_API_PIN": {
+      "description": "TVDB V4 subscription PIN"
+    },
+    "TV_RENAME_FORMAT": {
+      "description": "TV series rename format"
+    },
+    "TZ": {
+      "description": "Time zone"
+    },
+    "U115_APP_ID": {
+      "description": "115 Cloud open-platform application ID"
+    },
+    "U115_AUTH_SERVER": {
+      "description": "115 OAuth2 Server address"
+    },
+    "USAGE_STATISTIC_SHARE": {
+      "description": "Report installed-version statistics"
+    },
+    "VAPID_PRIVATE_KEY": {
+      "description": "Web Push VAPID private key (base64url-encoded P-256 private key); empty uses the built-in runtime default; must be paired with VAPID_PUBLIC_KEY"
+    },
+    "VAPID_PUBLIC_KEY": {
+      "description": "Web Push VAPID public key (base64url-encoded uncompressed P-256 public key); empty uses the built-in runtime default; must be paired with VAPID_PRIVATE_KEY"
+    },
+    "VAPID_SUBJECT": {
+      "description": "Web Push VAPID contact subject (mailto: or https:// address); empty defaults to the super administrator email address"
+    },
+    "WALLPAPER": {
+      "description": "Wallpaper source: tmdb by default (for the login page and dark glass main UI), empty string means no wallpaper; also supports bing/mediaserver/customize/static"
+    },
+    "WALLPAPER_IMAGE_URL": {
+      "description": "Static wallpaper address; may be a frontend-accessible local path or URL"
+    },
+    "WALLPAPER_ROTATION_INTERVAL": {
+      "description": "Wallpaper rotation interval in seconds, default 60; 0 means no rotation"
+    },
+    "WORKFLOW_STATISTIC_SHARE": {
+      "description": "Share workflow data"
+    },
+    "WRITE_TIMEOUT": {
+      "description": "Log write wait timeout, in seconds"
+    },
+    "AIAgentConfig": {
+      "description": "AI agent configuration"
+    },
+    "AIAgentMcpServers": {
+      "description": "AI agent external MCP server configuration"
+    },
+    "AppPushCredentials": {
+      "description": "Internal credential state for automatic App central-push onboarding; isolated by service address and not delivered via notification channel configuration"
+    },
+    "BestVersionFilterRuleGroups": {
+      "description": "Default filter rule groups for version upgrades"
+    },
+    "ChannelSettings": {
+      "description": "Atomic configuration snapshot of shared channel connections, notification routing and interaction policies."
+    },
+    "ContentVariantRules": {
+      "description": "Content-variant recognition words (independent content forms such as extra episodes, pure enjoyment, early access, behind-the-scenes)"
+    },
+    "CustomFilterRules": {
+      "description": "User custom rules"
+    },
+    "CustomIdentifiers": {
+      "description": "Custom recognition words"
+    },
+    "CustomReleaseGroups": {
+      "description": "Custom release/subtitle groups"
+    },
+    "Customization": {
+      "description": "Custom placeholders"
+    },
+    "DanmakuBindings": {
+      "description": "Manual correction bindings and time-offset mapping between media items and danmaku episodes"
+    },
+    "DanmakuConfig": {
+      "description": "Custom Dandanplay-compatible danmaku service configuration and cache policy; contains encrypted upstream credentials and is not delivered to ordinary users"
+    },
+    "DefaultMovieSubscribeConfig": {
+      "description": "Default movie subscription rules"
+    },
+    "DefaultMusicSubscribeConfig": {
+      "description": "Default music subscription rules"
+    },
+    "DefaultTvSubscribeConfig": {
+      "description": "Default TV subscription rules"
+    },
+    "Directories": {
+      "description": "Directory configuration"
+    },
+    "Downloaders": {
+      "description": "Downloader configuration"
+    },
+    "EpisodeFormatRuleTable": {
+      "description": "Episode-number locating rule vocabulary"
+    },
+    "FollowSubscribers": {
+      "description": "Follow subscription sharers"
+    },
+    "GithubAuth": {
+      "description": "GitHub OAuth device authorization metadata"
+    },
+    "IndexerSites": {
+      "description": "Search site scope"
+    },
+    "MediaClassificationPolicy": {
+      "description": "Multimedia automatic classification policy and its bounded history"
+    },
+    "MediaRecognizeShareCount": {
+      "description": "Shared media recognition success count"
+    },
+    "MediaServerUserCredentials": {
+      "description": "Internal encrypted credentials for user-level media-server playback and session sync; isolated by username and server name and not delivered to clients"
+    },
+    "MediaServers": {
+      "description": "Media server configuration"
+    },
+    "MountedLocalDiskDeleteEmptyDirs": {
+      "description": "Whether mounted local disks delete empty directories"
+    },
+    "MusicIndexerSites": {
+      "description": "Music resource search site scope; empty uses all enabled music-capable sites"
+    },
+    "MusicRssSites": {
+      "description": "Music subscription site scope; empty uses all enabled music-capable sites"
+    },
+    "NativePasskeyInstanceUrls": {
+      "description": "Native passkey instance entries explicitly confirmed by the administrator in the official app"
+    },
+    "NotificationClearBefore": {
+      "description": "Notification center cleanup time"
+    },
+    "NotificationSendTime": {
+      "description": "Notification send time"
+    },
+    "NotificationSwitchs": {
+      "description": "Notification scene switch settings"
+    },
+    "NotificationTemplates": {
+      "description": "Notification text template object; keys are the four notification scenes, pluginMessage or pluginMessage:<pluginID>, values only title/text/rich_message, omitted fields inherit defaults and empty strings clear them; plugin overrides merge field-by-field with pluginMessage; saving must carry expected_revision"
+    },
+    "Notifications": {
+      "description": "Message notification configuration"
+    },
+    "PluginFolders": {
+      "description": "Plugin folder grouping configuration"
+    },
+    "PluginInstallReport": {
+      "description": "Plugin installation statistics"
+    },
+    "PluginInstances": {
+      "description": "Virtual runtime instances of shared-source plugins (migrated to a dedicated table; this key is kept as a rollback basis)"
+    },
+    "PluginInstancesImported": {
+      "description": "Content fingerprints {instanceID: digest} of the entries above when imported into the dedicated table, used to identify entries added or rewritten after rolling back to an old version and to avoid re-importing clones the user deleted"
+    },
+    "RssSites": {
+      "description": "Subscription site scope"
+    },
+    "ScrapingSwitchs": {
+      "description": "Scraping switch settings"
+    },
+    "SearchFilterRuleGroups": {
+      "description": "Default search filter rule groups"
+    },
+    "Storages": {
+      "description": "Storage configuration"
+    },
+    "SubscribeDefaultParams": {
+      "description": "Subscription default parameters"
+    },
+    "SubscribeFilterRuleGroups": {
+      "description": "Default subscription filter rule groups"
+    },
+    "SubscribeReport": {
+      "description": "Subscription statistics"
+    },
+    "SubscribeSearchStrategy": {
+      "description": "Completion search strategy: smart default, full exhaustive, single_page first page only; version upgrades always exhaustive"
+    },
+    "TorrentsPriority": {
+      "description": "Torrent priority rules"
+    },
+    "TransferExcludeWords": {
+      "description": "Transfer block words"
+    },
+    "UgreenSessionCache": {
+      "description": "Ugreen video login session cache"
+    },
+    "UserCustomCSS": {
+      "description": "User custom CSS"
+    },
+    "UserFilterRuleGroups": {
+      "description": "User rule groups"
+    },
+    "UserInstalledPlugins": {
+      "description": "Plugins installed by the user"
+    },
+    "UserSiteAuthParams": {
+      "description": "User site authentication parameters"
+    }
+  },
+  "notifications": {
+    "templates": {
+      "organizeSuccess": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if season_episode %} {{ season_episode }}{% endif %} added to library",
+        "text": "Type: {{ type }}{% if category %}, category: {{ category }}{% endif %}{% if type == \"音乐\" and artist %}\nArtist: {{ artist }}{% endif %}{% if type == \"音乐\" and album %}\nAlbum: {{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\nAudio quality: {{ audio_specs }}{% endif %}{% if resource_term %}, quality: {{ resource_term }}{% endif %}{% if file_count is defined %}, {{ file_count }} file(s) in total{% endif %}{% if total_size %}, size: {{ total_size }}{% endif %}{% if err_msg %}, the following files failed: {{ err_msg }}{% endif %}"
+      },
+      "downloadAdded": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if download_episodes %} {{ season_fmt }} {{ download_episodes }}{% else %}{{ season_episode }}{% endif %} download started",
+        "text": "{% if site_name %}Site: {{ site_name }}{% endif %}{% if type == \"音乐\" and artist %}\nArtist: {{ artist }}{% endif %}{% if type == \"音乐\" and album %}\nAlbum: {{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\nAudio quality: {{ audio_specs }}{% endif %}{% if resource_term %}\nQuality: {{ resource_term }}{% endif %}{% if size %}\nSize: {{ size }}{% endif %}{% if torrent_title %}\nTorrent: {{ torrent_title }}{% endif %}{% if pubdate %}\nPublished: {{ pubdate }}{% endif %}{% if freedate %}\nFree until: {{ freedate }}{% endif %}{% if seeders %}\nSeeders: {{ seeders }}{% endif %}{% if volume_factor %}\nPromotion: {{ volume_factor }}{% endif %}{% if hit_and_run %}\nHit&Run: {{ hit_and_run }}{% endif %}{% if labels %}\nLabels: {{ labels }}{% endif %}{% if description %}\nDescription: {{ description }}{% endif %}"
+      },
+      "subscribeAdded": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} subscription added"
+      },
+      "subscribeComplete": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} completed{{ msgstr }}",
+        "text": "{% if vote_average %}Rating: {{ vote_average }}{% endif %}{% if username %}, from user: {{ username }}{% endif %}{% if actors %}\nCast: {{ actors }}{% endif %}{% if overview %}\nOverview: {{ overview }}{% endif %}"
+      },
+      "pluginMessage": {
+        "title": "{{ notice.title }}",
+        "text": "{{ notice.text }}"
+      }
+    },
+    "types": {
+      "Download": "Resource download",
+      "Organize": "Organize into library",
+      "Subscribe": "Subscription",
+      "SiteMessage": "Site",
+      "MediaServer": "Media server",
+      "Manual": "Manual handling",
+      "Plugin": "Plugin",
+      "Agent": "AI agent",
+      "Other": "Other"
+    }
+  }
 }

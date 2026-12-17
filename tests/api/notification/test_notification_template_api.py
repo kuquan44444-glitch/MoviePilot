@@ -740,7 +740,7 @@ def test_all_four_scenes_supply_bounded_options_and_real_context(client, preview
     description = description_response.json()["data"]
     assert description["source_label"] == source_label
     assert "sources" not in description and "default_context" not in description
-    assert set(description["defaults"]) <= {"title", "text", "rich_message"}
+    assert set(description["defaults"]) <= {"title", "text", "rich_message", "title_i18n", "text_i18n"}
     assert "variable_values" not in description
     assert description["variables"] == []
     assert description["default_record"]["id"] == record_id
@@ -2402,8 +2402,10 @@ def test_plugin_types_list_declarations_configured_overrides_and_orphans(plugin_
         "plugins": [{
             "plugin_id": "Assistant", "plugin_name": "订阅助手", "plugin_icon": "assistant.png", "configured": True,
             "types": [
-                {"type": "pause", "name": "暂停", "description": "订阅暂停时发送"},
-                {"type": "cleanup", "name": "清理", "description": None},
+                {"type": "pause", "name": "暂停", "name_i18n": "暂停",
+                 "description": "订阅暂停时发送", "description_i18n": "订阅暂停时发送"},
+                {"type": "cleanup", "name": "清理", "name_i18n": "清理",
+                 "description": None, "description_i18n": None},
             ],
         }],
         "orphans": ["Removed"],
@@ -2417,7 +2419,7 @@ def test_plugin_key_context_lists_samples_instead_of_records(plugin_preview, pre
     description = plugin_preview.get("/system/notification/template/pluginMessage:Assistant/context").json()["data"]
     assert description["template_type"] == "pluginMessage:Assistant"
     assert description["source_label"] == "插件通知示例"
-    assert description["defaults"] == {"title": "{{ notice.title }}", "text": "{{ notice.text }}"}
+    assert description["defaults"] == {"title": "{{ notice.title }}", "text": "{{ notice.text }}", "title_i18n": "{{ notice.title }}", "text_i18n": "{{ notice.text }}"}
     assert description["default_record"] == {"id": "Assistant:pause", "label": "订阅助手 · 暂停"}
     options = plugin_preview.get("/system/notification/template/pluginMessage/context/options?query=清理").json()["data"]
     assert options == {"items": [{"id": "Assistant:cleanup", "label": "订阅助手 · 清理"}], "page": 1, "count": 20, "total": 1}

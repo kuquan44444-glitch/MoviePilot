@@ -25,6 +25,7 @@ from app.application.settings.contract import (
     build_value_schema,
     validate_setting_value,
 )
+from app.runtime.localization import LocaleHelper
 from app.schemas.types import SystemConfigKey
 
 SystemSettingPublisher = Callable[[Any, Any], Awaitable[None]]
@@ -187,6 +188,8 @@ def list_setting_specs(group: Optional[str] = "all", keyword: Optional[str] = No
             or normalized_keyword in _normalize_token(spec.group)
             or normalized_keyword in _normalize_token(spec.label)
             or normalized_keyword in _normalize_token(spec.description)
+            or normalized_keyword in _normalize_token(_localized_label(spec))
+            or normalized_keyword in _normalize_token(_localized_description(spec))
         ]
 
     return sorted(specs, key=lambda spec: (spec.source, spec.group, spec.key))
@@ -313,6 +316,32 @@ def _summarize_setting_value(value: Any, *, redacted: bool = False) -> dict[str,
     return summary
 
 
+def _localized_description(spec: SettingSpec) -> str:
+    """
+    返回设置说明的当前语言版本，缺失译文时回退中文原文。
+
+    :param spec: 设置合同定义
+    :return: 当前语言的设置说明
+    """
+    return LocaleHelper.translate_description(
+        spec.description,
+        key=f"settings.{spec.key}.description",
+    )
+
+
+def _localized_label(spec: SettingSpec) -> str:
+    """
+    返回设置名称的当前语言版本，与中文名称取说明首段的规则一致。
+
+    :param spec: 设置合同定义
+    :return: 当前语言的设置名称
+    """
+    description = _localized_description(spec)
+    if description == spec.description:
+        return spec.label
+    return description.replace("；", ";").split(";", 1)[0].strip() or spec.label
+
+
 def _catalog_item(spec: SettingSpec) -> dict[str, Any]:
     """
     投影适合批量扫描的轻量设置合同摘要。
@@ -322,7 +351,11 @@ def _catalog_item(spec: SettingSpec) -> dict[str, Any]:
         "source": spec.source,
         "group": spec.group,
         "label": spec.label,
+        "label_i18n": _localized_label(spec),
+        "label_key": f"settings.{spec.key}.description",
         "description": spec.description,
+        "description_i18n": _localized_description(spec),
+        "description_key": f"settings.{spec.key}.description",
         "declared_type": spec.declared_type,
         "sensitive": spec.sensitive,
         "generic_write_allowed": spec.generic_write_allowed,
@@ -382,7 +415,12 @@ class SystemSettingsService:
         """
         schema = build_value_schema(spec)
         definition = {
+            "label": spec.label,
+            "label_i18n": _localized_label(spec),
+            "label_key": f"settings.{spec.key}.description",
             "description": spec.description,
+            "description_i18n": _localized_description(spec),
+            "description_key": f"settings.{spec.key}.description",
             "declared_type": spec.declared_type,
             "default": schema.get("default"),
             "value_shape": type(value).__name__ if value is not None else "null",
@@ -467,6 +505,7 @@ class SystemSettingsService:
             "source": spec.source,
             "group": spec.group,
             "label": spec.label,
+            "label_i18n": _localized_label(spec),
             "revision": build_setting_revision(value),
             "definition": self._definition(
                 spec,
@@ -524,6 +563,7 @@ class SystemSettingsService:
                 "source": spec.source,
                 "group": spec.group,
                 "label": spec.label,
+                "label_i18n": _localized_label(spec),
                 "revision": build_setting_revision(value),
                 "definition": self._definition(
                     spec,

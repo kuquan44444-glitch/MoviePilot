@@ -152,6 +152,14 @@
       "ZSpaceModule": {
         "name": "极影视",
         "description": "媒体服务器适配器：连接极影视并同步媒体库信息。"
+      },
+      "AcoustIdModule": {
+        "name": "AcoustID",
+        "description": "通过 AcoustID 查询本地音频的 Chromaprint 指纹以识别音乐。"
+      },
+      "AppPushModule": {
+        "name": "AppPush",
+        "description": "将系统事件和任务结果通过 MoviePilot-Server 中转推送到 App 和主屏幕网页。"
       }
     },
     "module_test": {
@@ -356,5 +364,1076 @@
       "source": "不支持 {source_storage} 到 {target_storage} 的 {transfer_type} 文件整理",
       "target": "不支持 {source_storage} 到 {target_storage} 的 {transfer_type} 文件整理"
     }
-  ]
+  ],
+  "settings": {
+    "ACCESS_TOKEN_EXPIRE_MINUTES": {
+      "description": "TOKEN过期时间"
+    },
+    "ACOUSTID_API_KEY": {
+      "description": "AcoustID 应用 API Key，用于查询本地音频的 Chromaprint 指纹"
+    },
+    "AGENT_BACKGROUND_DEFER_SECONDS": {
+      "description": "交互活跃时非关键后台服务最多避让的秒数，0为不避让；不暂停已开始的任务"
+    },
+    "AGENT_INTERACTIVE_PRIORITY": {
+      "description": "为交互式智能助手隔离执行容量，并让新启动的非关键后台服务有限避让"
+    },
+    "AGENT_LLM_TIMEOUT": {
+      "description": "Agent单次模型请求的总超时秒数，包含供应商重试；0为不限制"
+    },
+    "AI_AGENT_ENABLE": {
+      "description": "AI智能体开关"
+    },
+    "AI_AGENT_GLOBAL": {
+      "description": "合局AI智能体"
+    },
+    "AI_AGENT_HIDE_ENTRY": {
+      "description": "是否隐藏前端全局智能体入口"
+    },
+    "AI_AGENT_JOB_INTERVAL": {
+      "description": "AI智能体定时任务检查间隔（小时），0为不启用，默认24小时"
+    },
+    "AI_AGENT_KNOWLEDGE_ENABLE": {
+      "description": "是否允许 Agent 使用 MoviePilot Server 的中心知识工具"
+    },
+    "AI_AGENT_OUTPUT_LANGUAGE": {
+      "description": "内置智能助手输出语言，默认使用简体中文"
+    },
+    "AI_AGENT_PET": {
+      "description": "默认助手形象，格式为 插件ID:形象key，留空使用内置机器人；用户个人选择优先"
+    },
+    "AI_AGENT_RETRY_TRANSFER": {
+      "description": "AI智能体自动重试整理失败记录开关"
+    },
+    "AI_AGENT_VERBOSE": {
+      "description": "AI智能体啰嗦模式，开启后会回复工具调用过程"
+    },
+    "AI_RECOMMEND_ENABLED": {
+      "description": "是否启用AI推荐"
+    },
+    "AI_RECOMMEND_MAX_ITEMS": {
+      "description": "AI推荐条目数量限制"
+    },
+    "AI_RECOMMEND_USER_PREFERENCE": {
+      "description": "AI推荐用户偏好"
+    },
+    "ALIPAN_APP_ID": {
+      "description": "阿里云盘开放平台应用标识"
+    },
+    "ALIPAN_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "对阿里云盘进行快照对比时，是否检查文件夹的修改时间（默认关闭，因为阿里云盘目录时间不随子文件变更而更新）"
+    },
+    "ALLOWED_HOSTS": {
+      "description": "允许的跨域来源；为 \"*\" 时浏览器跨域请求不携带凭据，需要跨域带 Cookie 请列出显式来源"
+    },
+    "AMLL_BASE_URL": {
+      "description": "AMLL TTML 歌词 API 地址，可指向兼容原生接口的自建实例"
+    },
+    "ANIME_GENREIDS": {
+      "description": "电视剧动漫的分类genre_ids"
+    },
+    "API_DOCS_ENABLE": {
+      "description": "是否开放 API 文档；开放 /docs、/redoc 与 /api/v1/openapi.json，文档首次生成后常驻约 20–30MB 内存，修改后立即生效"
+    },
+    "API_TOKEN": {
+      "description": "API密钥，需要更换"
+    },
+    "API_TOKEN_LABEL": {
+      "description": "全局 API_TOKEN 的可选命名标签，用于 MCP 调用方归因与审计日志"
+    },
+    "API_V1_STR": {
+      "description": "API路径"
+    },
+    "API_WORKERS": {
+      "description": "API 服务的 worker 进程数。连接池是进程级的，每个 worker 各持一份，数据库连接额度校验按它换算总用量。注意：当前主程序以单进程方式启动（uvicorn.Config 的 workers 仅在多进程 supervisor 路径下生效），调大此项前需先解决调度器会在每个 worker 内重复执行的问题"
+    },
+    "APP_DOMAIN": {
+      "description": "域名 格式；https://movie-pilot.org"
+    },
+    "APP_RESOURCE_SEARCH_ENABLE": {
+      "description": "APP 是否开启资源搜索及站点相关功能；关闭后客户端隐藏站点、资源搜索、搜索设置与更多页下载入口"
+    },
+    "ASYNC_FILE_QUEUE_SIZE": {
+      "description": "异步文件日志队列容量"
+    },
+    "ASYNC_FILE_WORKERS": {
+      "description": "保留历史配置解析兼容；协程环境文件日志已统一由单一有界队列 writer 执行。"
+    },
+    "AUDIO_INPUT_API_KEY": {
+      "description": "音频输入 API 密钥"
+    },
+    "AUDIO_INPUT_BASE_URL": {
+      "description": "音频输入基础URL"
+    },
+    "AUDIO_INPUT_LANGUAGE": {
+      "description": "音频输入识别语言"
+    },
+    "AUDIO_INPUT_MODEL": {
+      "description": "音频输入模型"
+    },
+    "AUDIO_INPUT_PROVIDER": {
+      "description": "音频输入提供商：openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_API_KEY": {
+      "description": "音频输出 API 密钥"
+    },
+    "AUDIO_OUTPUT_BASE_URL": {
+      "description": "音频输出基础URL"
+    },
+    "AUDIO_OUTPUT_INCLUDE_TEXT": {
+      "description": "回复语音时是否同时附带文字说明"
+    },
+    "AUDIO_OUTPUT_MODEL": {
+      "description": "音频输出模型"
+    },
+    "AUDIO_OUTPUT_PROVIDER": {
+      "description": "音频输出提供商：openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_VOICE": {
+      "description": "音频输出音色/发音人"
+    },
+    "AUTH_SITE": {
+      "description": "用户认证站点"
+    },
+    "AUTO_UPDATE_RESOURCE": {
+      "description": "后台检查站点资源包，确认后由启动器在进程拉起前应用"
+    },
+    "AUXILIARY_AUTH_ENABLE": {
+      "description": "辅助认证，允许通过外部服务进行认证、单点登录以及自动创建用户"
+    },
+    "BANGUMI_API_DOMAIN": {
+      "description": "Bangumi API代理地址，留空使用官方地址"
+    },
+    "BANGUMI_IMAGE_DOMAIN": {
+      "description": "Bangumi图片代理地址，非空时把响应里的官方图片域名替换为该地址，留空则由后端代理端点直接拉取原始图片"
+    },
+    "BANGUMI_PROXY_ENABLE": {
+      "description": "是否启用 Bangumi 数据与图片代理"
+    },
+    "BATCH_WRITE_SIZE": {
+      "description": "单批文件日志最大写入条数"
+    },
+    "BIG_MEMORY_MODE": {
+      "description": "大内存模式"
+    },
+    "BROWSER_EMULATION": {
+      "description": "仿真类型：cloakbrowser 或 flaresolverr，其他值按 cloakbrowser 处理"
+    },
+    "BTRFS_FSID_DEDUP": {
+      "description": "是否启用 Btrfs FSID 子卷容量去重（仅 Linux amd64/arm64）"
+    },
+    "CACHE_BACKEND_TYPE": {
+      "description": "缓存类型，支持 cachetools 和 redis，默认使用 cachetools"
+    },
+    "CACHE_BACKEND_URL": {
+      "description": "缓存连接字符串，仅外部缓存（如 Redis、Memcached）需要，支持 Redis Unix Socket URL"
+    },
+    "CACHE_REDIS_MAXMEMORY": {
+      "description": "Redis 缓存最大内存限制，未配置时，如开启大内存模式时为 \"1024mb\"，未开启时为 \"256mb\""
+    },
+    "CACHE_REDIS_MAX_CONNECTIONS": {
+      "description": "Redis 单个连接池最大连接数；异步连接池按事件循环分别应用该上限"
+    },
+    "CACHE_REDIS_POOL_TIMEOUT": {
+      "description": "Redis 连接池耗尽时等待可用连接的时间（秒）"
+    },
+    "CLOAKBROWSER_CLOSE_TIMEOUT": {
+      "description": "CloakBrowser 关闭宽限秒数，超时强制回收本次进程树，默认 5 秒"
+    },
+    "CLOAKBROWSER_HUMANIZE": {
+      "description": "CloakBrowser 是否启用拟人化输入"
+    },
+    "CLOAKBROWSER_HUMAN_PRESET": {
+      "description": "CloakBrowser 拟人化输入预设：default 或 careful"
+    },
+    "CLOAKBROWSER_MAX_CONCURRENCY": {
+      "description": "同时存活的 CloakBrowser 实例上限，默认 3；提高前需确认授权并发额度"
+    },
+    "CLOAKBROWSER_OPERATION_TIMEOUT": {
+      "description": "CloakBrowser 启动及单次原生操作的最长秒数，超时回收实例，默认 120 秒"
+    },
+    "CLOAKBROWSER_QUEUE_TIMEOUT": {
+      "description": "等待 CloakBrowser 实例名额的最长秒数，默认 60 秒"
+    },
+    "COMMUNITY_MEDALS_ENABLE": {
+      "description": "社区勋章：关闭后不查询服务端开关、不拉取勋章名单；开启时仍需 MoviePilot 服务端开放该功能"
+    },
+    "CONFIG_DIR": {
+      "description": "配置文件目录"
+    },
+    "COOKIECLOUD_AUTH_HEADER": {
+      "description": "CookieCloud本地上传接口的X-CookieCloud-Auth期望值，留空表示不校验"
+    },
+    "COOKIECLOUD_BLACKLIST": {
+      "description": "CookieCloud同步黑名单，多个域名,分割"
+    },
+    "COOKIECLOUD_ENABLE_LOCAL": {
+      "description": "CookieCloud是否启动本地服务"
+    },
+    "COOKIECLOUD_HOST": {
+      "description": "CookieCloud服务器地址"
+    },
+    "COOKIECLOUD_INTERVAL": {
+      "description": "CookieCloud同步间隔（分钟）"
+    },
+    "COOKIECLOUD_KEY": {
+      "description": "CookieCloud用户KEY"
+    },
+    "COOKIECLOUD_PASSWORD": {
+      "description": "CookieCloud端对端加密密码"
+    },
+    "CUSTOMIZE_WALLPAPER_API_URL": {
+      "description": "自定义壁纸api地址"
+    },
+    "DATA_CLEANUP_AGENT_CHAT_DAYS": {
+      "description": "Agent 会话历史保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_AGENT_TASK_RUN_DAYS": {
+      "description": "Agent 定时任务运行历史保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_DOWNLOAD_FAILURE_DAYS": {
+      "description": "下载失败冷却记录保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_DOWNLOAD_HISTORY_DAYS": {
+      "description": "下载历史表保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_ENABLE": {
+      "description": "是否启用数据表定时清理"
+    },
+    "DATA_CLEANUP_MESSAGE_DAYS": {
+      "description": "消息表保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_OUTBOX_COMPLETED_DAYS": {
+      "description": "Outbox 已完成记录保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_OUTBOX_DEAD_DAYS": {
+      "description": "Outbox 死信记录保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_SITE_USERDATA_DAYS": {
+      "description": "站点用户数据表保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_DAYS": {
+      "description": "其他终态订阅轮次保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_EMPTY_DAYS": {
+      "description": "空跑订阅轮次保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_HISTORY_DAYS": {
+      "description": "订阅完成历史保留天数，0为不清理"
+    },
+    "DATA_CLEANUP_TRANSFER_HISTORY_DAYS": {
+      "description": "整理历史表保留天数，0为不清理"
+    },
+    "DB_ASYNC_FALLBACK_LIMIT": {
+      "description": "未被池化的事件循环（临时循环）共享的全局并发连接配额。池化路径由连接池自身限流，这里只为 NullPool 兜底路径补上背压，防止临时循环上的突发并发再次无界增长。实测常驻的 feishu/discord 循环不访问数据库，走此路径的只有插件与调度器兜底分支的零星调用，因此取值不必大——它直接计入连接总额度"
+    },
+    "DB_ASYNC_MAX_OVERFLOW": {
+      "description": "异步连接池溢出数量（每个被池化的事件循环）"
+    },
+    "DB_ASYNC_POOL_SIZE": {
+      "description": "异步连接池大小（每个被池化的事件循环）"
+    },
+    "DB_ASYNC_POOL_TYPE": {
+      "description": "异步连接池类型：QueuePool / NullPool。NullPool 下每个异步会话独占一条物理连接、零复用且无上限，突发并发会直接顶穿PostgreSQL 的 max_connections（表现为 TooManyConnectionsError），在 SQLite 上则表现为 WAL 写争用导致的长时间卡顿。默认 QueuePool：仅对常驻主事件循环池化，其余事件循环自动回退 NullPool，避免跨循环复用连接。遇到兼容问题可设为 NullPool回到旧行为。"
+    },
+    "DB_BACKUP_CRON": {
+      "description": "定时备份的 Cron 表达式，留空时不注册定时任务"
+    },
+    "DB_BACKUP_ENABLE": {
+      "description": "是否启用主程序数据库自动备份"
+    },
+    "DB_BACKUP_MAX_COUNT": {
+      "description": "本地备份的最大保留份数，0 表示不按数量清理"
+    },
+    "DB_BACKUP_ON_UPGRADE": {
+      "description": "检测到现有数据库需要迁移时，在结构变更前创建恢复点"
+    },
+    "DB_BACKUP_PATH": {
+      "description": "备份根目录；未配置时使用 CONFIG_PATH/database_backup"
+    },
+    "DB_BACKUP_RETENTION_DAYS": {
+      "description": "本地备份的保留天数，0 表示不按时间清理"
+    },
+    "DB_CONNECT_ARGS": {
+      "description": "驱动级连接参数，透传给 create_engine/create_async_engine 的 connect_args。例如经 PgBouncer 事务模式接入时 asyncpg 需要 {\"statement_cache_size\": 0}"
+    },
+    "DB_ECHO": {
+      "description": "是否在控制台输出 SQL 语句，默认关闭"
+    },
+    "DB_POOL_PRE_PING": {
+      "description": "是否在获取连接时进行预先 ping 操作"
+    },
+    "DB_POOL_RECYCLE": {
+      "description": "数据库连接的回收时间（秒）"
+    },
+    "DB_POOL_TIMEOUT": {
+      "description": "数据库连接池获取连接的超时时间（秒）"
+    },
+    "DB_POOL_TYPE": {
+      "description": "数据库连接池类型，QueuePool, NullPool"
+    },
+    "DB_POSTGRESQL_DATABASE": {
+      "description": "PostgreSQL 数据库名"
+    },
+    "DB_POSTGRESQL_HOST": {
+      "description": "PostgreSQL 主机地址"
+    },
+    "DB_POSTGRESQL_MAX_OVERFLOW": {
+      "description": "PostgreSQL 连接池溢出数量"
+    },
+    "DB_POSTGRESQL_PASSWORD": {
+      "description": "PostgreSQL 密码"
+    },
+    "DB_POSTGRESQL_POOL_SIZE": {
+      "description": "PostgreSQL 连接池大小"
+    },
+    "DB_POSTGRESQL_PORT": {
+      "description": "PostgreSQL 端口；使用 Unix Socket 时可留空"
+    },
+    "DB_POSTGRESQL_USERNAME": {
+      "description": "PostgreSQL 用户名"
+    },
+    "DB_SQLITE_MAX_OVERFLOW": {
+      "description": "SQLite 连接池溢出数量"
+    },
+    "DB_SQLITE_POOL_SIZE": {
+      "description": "SQLite 连接池大小"
+    },
+    "DB_TIMEOUT": {
+      "description": "数据库连接超时时间（秒），默认为 60 秒"
+    },
+    "DB_TYPE": {
+      "description": "数据库类型，支持 sqlite 和 postgresql，默认使用 sqlite"
+    },
+    "DB_WAL_ENABLE": {
+      "description": "是否启用 WAL 模式，仅适用于SQLite，默认开启"
+    },
+    "DEBUG": {
+      "description": "是否调试模式"
+    },
+    "DEFAULT_SUB": {
+      "description": "为指定默认字幕添加.default后缀"
+    },
+    "DEPRECATION_ENABLED": {
+      "description": "临时放行的废弃标识，多个用,分隔；仅对已进入停用阶段的接口有效，用于观察真实依赖方"
+    },
+    "DEV": {
+      "description": "是否开发模式"
+    },
+    "DOH_DOMAINS": {
+      "description": "使用 DOH 解析的域名列表"
+    },
+    "DOH_ENABLE": {
+      "description": "是否启用DOH解析域名"
+    },
+    "DOH_RESOLVERS": {
+      "description": "DOH 解析服务器列表"
+    },
+    "DOWNLOAD_SUBTITLE": {
+      "description": "下载站点字幕"
+    },
+    "DOWNLOAD_TMPEXT": {
+      "description": "下载器临时文件后缀"
+    },
+    "EMPTY_RESULT_CACHE_TTL": {
+      "description": "TMDB空结果缓存独立过期时间（秒），需长于 RSS 订阅刷新间隔以免每轮刷新都重新确认同一批未命中，同时让故障期间产生的空响应在数小时内自然恢复"
+    },
+    "ENCODING_DETECTION_MIN_CONFIDENCE": {
+      "description": "编码探测的最低置信度阈值"
+    },
+    "ENCODING_DETECTION_PERFORMANCE_MODE": {
+      "description": "是否启用编码探测的性能模式"
+    },
+    "FANART_API_KEY": {
+      "description": "Fanart 接口访问密钥"
+    },
+    "FANART_ENABLE": {
+      "description": "Fanart开关"
+    },
+    "FANART_LANG": {
+      "description": "Fanart语言"
+    },
+    "FEISHU_ADMINS": {
+      "description": "飞书管理员 Open ID 列表，多个使用 , 分隔"
+    },
+    "FEISHU_APP_ID": {
+      "description": "飞书应用 App ID"
+    },
+    "FEISHU_APP_SECRET": {
+      "description": "飞书应用 App Secret"
+    },
+    "FEISHU_CHAT_ID": {
+      "description": "飞书默认接收群聊 Chat ID"
+    },
+    "FEISHU_ENCRYPT_KEY": {
+      "description": "飞书事件加密 Key"
+    },
+    "FEISHU_OPEN_ID": {
+      "description": "飞书默认接收用户 Open ID"
+    },
+    "FEISHU_VERIFICATION_TOKEN": {
+      "description": "飞书事件校验 Token"
+    },
+    "FLARESOLVERR_URL": {
+      "description": "FlareSolverr 服务地址，例如 http://127.0.0.1:8191"
+    },
+    "FRONTEND_PATH": {
+      "description": "前端资源路径"
+    },
+    "FS_PROXY_ENABLED": {
+      "description": "本地文件操作是否走可强杀的子进程代理。FUSE/网络挂载进入「请求永不返回」状态时，stat/listdir 这类调用会永久悬挂，而 Python 既不能中断已发出的系统调用、也不能强杀线程，阻塞其上的线程无法回收。走子进程后超时可以 SIGKILL 真正回收，block 型故障被转换成各层已能处理的crash 型故障（OSError）。出现兼容问题时可关闭回到直接调用。"
+    },
+    "FS_PROXY_STALL_TIMEOUT": {
+      "description": "复制大文件时两次进度上报之间的最长间隔秒数。代理每秒上报一次进度作为心跳，因此这个阈值判定的是「传输完全没有推进」而不是「传输很慢」，复制几小时的大文件也不会被误杀"
+    },
+    "FS_PROXY_TIMEOUT": {
+      "description": "单次本地快操作（stat/listdir/删除/重命名）的超时秒数，超时即判定挂载无响应并回收代理进程"
+    },
+    "GITHUB_PROXY": {
+      "description": "Github代理服务器，格式：https://mirror.ghproxy.com/"
+    },
+    "GITHUB_TOKEN": {
+      "description": "GitHub Token 供 Agent 提交 Issue/PR 和访问 API；原文只保留在服务端运行配置中"
+    },
+    "GLOBAL_IMAGE_CACHE": {
+      "description": "全局图片缓存，将媒体图片缓存到本地"
+    },
+    "GLOBAL_IMAGE_CACHE_DAYS": {
+      "description": "全局图片缓存保留天数"
+    },
+    "HOST": {
+      "description": "API监听地址"
+    },
+    "IMAGE_PROXY_ALLOWED_PRIVATE_RANGES": {
+      "description": "图片代理允许访问的非公网 IP/CIDR，默认不放行任何非公网解析结果"
+    },
+    "LLM_API_KEY": {
+      "description": "LLM API密钥"
+    },
+    "LLM_API_PROTOCOL": {
+      "description": "OpenAI兼容接口API协议：auto（自动）/ chat_completions / responses"
+    },
+    "LLM_BASE_URL": {
+      "description": "LLM基础URL（用于自定义API端点）"
+    },
+    "LLM_BASE_URL_PRESET": {
+      "description": "LLM Base URL 预设标识，用于区分同一 Base URL 下的不同模型目录"
+    },
+    "LLM_MAX_CONTEXT_TOKENS": {
+      "description": "LLM最大上下文Token数量（K），用于目录缺失回退和未匹配兼容端点的用户上限"
+    },
+    "LLM_MAX_ITERATIONS": {
+      "description": "LLM最大迭代次数"
+    },
+    "LLM_MAX_TOOLS": {
+      "description": "LLM工具选择中间件最大工具数量，0为不启用工具选择中间件"
+    },
+    "LLM_MEMORY_RETENTION_DAYS": {
+      "description": "内存记忆保留天数"
+    },
+    "LLM_MODEL": {
+      "description": "LLM模型名称"
+    },
+    "LLM_PROVIDER": {
+      "description": "LLM提供商（支持内置主流厂商及通用 OpenAI / Anthropic 兼容入口）"
+    },
+    "LLM_SUPPORT_AUDIO_INPUT": {
+      "description": "是否启用音频输入，开启后用户语音会先转写为文本再进入 Agent"
+    },
+    "LLM_SUPPORT_AUDIO_OUTPUT": {
+      "description": "是否启用音频输出，开启后 Agent 可在支持渠道发送语音回复"
+    },
+    "LLM_SUPPORT_IMAGE_INPUT": {
+      "description": "LLM是否支持图片输入，开启后消息图片会按多模态输入发送给模型"
+    },
+    "LLM_TEMPERATURE": {
+      "description": "LLM温度参数，留空时不覆盖提供商默认值"
+    },
+    "LLM_THINKING_LEVEL": {
+      "description": "思考模式/深度配置：off/auto/minimal/low/medium/high/max/xhigh；OpenAI兼容接口保留max/xhigh，仅按已知模型能力降级"
+    },
+    "LLM_TOOL_TIMEOUT": {
+      "description": "LLM工具调用超时时间（秒）"
+    },
+    "LLM_USER_AGENT": {
+      "description": "LLM OpenAI兼容接口请求User-Agent"
+    },
+    "LLM_USE_PROXY": {
+      "description": "LLM调用是否使用系统代理"
+    },
+    "LLM_VERBOSE": {
+      "description": "是否启用详细日志"
+    },
+    "LLM_WEB_SEARCH_MODE": {
+      "description": "联网搜索模式：local（本地）/ builtin（模型服务端）/ auto（自动）/ disabled（关闭）"
+    },
+    "LOCAL_EXISTS_SEARCH": {
+      "description": "检查本地媒体库是否存在资源开关"
+    },
+    "LOG_BACKUP_COUNT": {
+      "description": "每类日志保留的滚动备份文件数量"
+    },
+    "LOG_CONSOLE_FORMAT": {
+      "description": "控制台日志格式"
+    },
+    "LOG_FILE_FORMAT": {
+      "description": "文件日志格式"
+    },
+    "LOG_LEVEL": {
+      "description": "全局日志等级"
+    },
+    "LOG_MAX_FILE_SIZE": {
+      "description": "单个日志文件最大大小，单位 MB"
+    },
+    "LRCLIB_BASE_URL": {
+      "description": "LRCLIB 服务地址，可指向兼容官方 API 的自建实例"
+    },
+    "LYRICS_BATCH_TIMEOUT": {
+      "description": "单次音乐刮削批次用于在线歌词查询的总预算（秒）"
+    },
+    "LYRICS_PROVIDER_RETRY_MAX_WAIT": {
+      "description": "供应商要求的重试等待超过该值时进入冷却，不阻塞整个批次"
+    },
+    "MAX_SEARCH_NAME_LIMIT": {
+      "description": "最大搜索名称数量"
+    },
+    "MCP_API_TOKEN_WRITE_ENABLE": {
+      "description": "是否允许全局 API_TOKEN 通过 MCP 入口执行写操作和敏感读取；关闭后全局令牌在 MCP 侧仅允许安全只读"
+    },
+    "MEDIASERVER_SYNC_INTERVAL": {
+      "description": "媒体服务器同步间隔（小时）"
+    },
+    "MEDIA_RECOGNIZE_SHARE": {
+      "description": "共享使用媒体识别数据"
+    },
+    "MEDIA_RECOGNIZE_SHARE_API": {
+      "description": "共享媒体识别API地址，留空时默认拼接为 MP_SERVER_HOST + /recognize/share"
+    },
+    "MEMORY_GC_INTERVAL": {
+      "description": "主动内存回收时间间隔（分钟），0为不启用"
+    },
+    "META_CACHE_EXPIRE": {
+      "description": "单条元数据识别缓存有效期（小时），0为自动"
+    },
+    "MODULE_ENABLE": {
+      "description": "无独立配置项的内置模块开关；未列出的模块默认开启。"
+    },
+    "MONITOR_NETWORK_FAST_MODE": {
+      "description": "允许网络文件系统使用快速模式（inotify）。部分 FUSE 实现（如 CloudDrive2）会正常下发内核通知，快速模式可用，且比每 N 秒 stat 全部目录的轮询对挂载后端的压力小得多，由用户确认后开启"
+    },
+    "MONITOR_POLL_DELAY_NETWORK": {
+      "description": "网络文件系统的轮询扫描间隔（毫秒），0 表示使用内置默认值"
+    },
+    "MONITOR_RESCAN_DELAYS": {
+      "description": "新增目录延迟重扫的轮次延迟秒数，多个使用,分隔，如 \"30,120,600,1800\"。FUSE 挂载（如 CloudDrive2）上超大目录树呈现完整内容可能超过分钟级，默认值在常见的 30/120 秒窗口后追加两轮成本极低的长延迟轮次兜底；解析失败（如格式非法、包含非正整数）时回退默认值并记录 warn 日志"
+    },
+    "MOVIEPILOT_AUTO_UPDATE": {
+      "description": "自动检查稳定版本并提示升级，不自动下载或安装。"
+    },
+    "MOVIEPILOT_SAFE_MODE": {
+      "description": "安全模式，仅保留核心 API，跳过插件、调度器、监控、命令和工作流等扩展启动项"
+    },
+    "MOVIEPILOT_UPDATE_DEV": {
+      "description": "Docker 启动时跟踪开发分支；本地 CLI 仅在手动 update 时默认使用 DEV 模式。"
+    },
+    "MOVIE_RENAME_FORMAT": {
+      "description": "电影重命名格式"
+    },
+    "MP_SERVER_HOST": {
+      "description": "服务器地址，对应 https://github.com/jxxghp/MoviePilot-Server 项目"
+    },
+    "MUSIC_ARTIST_CANONICAL_NAME": {
+      "description": "是否在音乐整理前按 MusicBrainz 规范艺名统一艺术家和专辑艺术家"
+    },
+    "MUSIC_ARTIST_NAME_FALLBACK": {
+      "description": "MusicBrainz 规范名为非汉字、非拉丁文字时的别名显示策略：zh_then_latin先中文、latin_then_zh先拉丁、none保留规范名"
+    },
+    "MUSIC_COVER_FILE_PATTERNS": {
+      "description": "同目录音乐封面匹配规则，按顺序选择，逗号分隔、大小写不敏感；留空禁用本地封面"
+    },
+    "MUSIC_COVER_PROXY": {
+      "description": "音乐封面代理地址（用于解决 coverartarchive.org 无法访问导致的封面不显示问题，留空则使用官方地址）"
+    },
+    "MUSIC_CUE_ENABLE": {
+      "description": "是否读取关联 CUE；已分轨音频可关闭以忽略错误索引，整轨专辑应保持开启"
+    },
+    "MUSIC_ENABLE": {
+      "description": "启用音乐功能；关闭后隐藏音乐入口及设置并停止音乐业务，纯音乐站点访问由 MUSIC_SITE_ACCESS_ENABLE 控制，保留已有配置与数据"
+    },
+    "MUSIC_LOCAL_COVER_ENABLE": {
+      "description": "是否同步整理同目录音乐封面，并在在线封面不可用时用于内嵌回退"
+    },
+    "MUSIC_LYRICS_TO_SIMPLIFIED": {
+      "description": "是否将写入 LRC/TXT 的歌词正文转为简体中文；保留时间轴、LRC 标签和来源 Lyricsfile"
+    },
+    "MUSIC_METADATA_TO_SIMPLIFIED": {
+      "description": "是否将识别到的音乐标题、艺术家、专辑等标准元数据转换为简体中文"
+    },
+    "MUSIC_RELEASE_REGION_PRIORITY": {
+      "description": "MusicBrainz 发行地区优先级，按 ISO 3166-1 两位代码从高到低排列"
+    },
+    "MUSIC_RELEASE_SCRIPT_PRIORITY": {
+      "description": "MusicBrainz 发行文字字形优先级，按 ISO 15924 四位代码从高到低排列"
+    },
+    "MUSIC_RENAME_FORMAT": {
+      "description": "音乐重命名格式"
+    },
+    "MUSIC_SITE_ACCESS_ENABLE": {
+      "description": "音乐功能关闭后是否保留纯音乐站点访问，用于签到、账号状态刷新等站点维护；默认关闭，不启用音乐搜索、订阅、下载或整理"
+    },
+    "MUSIC_TRACK_MATCH": {
+      "description": "自动整理音乐专辑时的曲目对齐方式：strict 严格校验、fallback_ignore_duration 严格校验失败时回落忽略时长、ignore_duration 忽略时长校验"
+    },
+    "NGINX_PORT": {
+      "description": "前端监听端口"
+    },
+    "NO_CACHE_SITE_KEY": {
+      "description": "不缓存站点资源的域名关键字，多个使用,分隔；留空时所有站点使用缓存"
+    },
+    "OCR_HOST": {
+      "description": "OCR服务器地址，用于识别站点验证码"
+    },
+    "OPENLIST_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "对OpenList进行快照对比时，是否检查文件夹的修改时间"
+    },
+    "PACKAGE_CACHE_DAYS": {
+      "description": "pip/uv 包下载缓存保留天数"
+    },
+    "PACKAGE_CACHE_ROOT": {
+      "description": "pip/uv 包下载缓存根目录，留空时使用配置目录下的 .cache"
+    },
+    "PASSKEY_NATIVE_ANDROID_ORIGIN": {
+      "description": "原生 Passkey Android 客户端允许的 android:apk-key-hash Origin；逗号分隔用于签名身份轮换"
+    },
+    "PASSKEY_NATIVE_HARMONY_ORIGIN": {
+      "description": "原生 Passkey HarmonyOS 客户端允许的 WebAuthn Origin；逗号分隔用于签名身份轮换"
+    },
+    "PASSKEY_NATIVE_INSTANCE_URLS": {
+      "description": "原生 Passkey 允许的实例入口，逗号分隔；APP_DOMAIN 自动加入，额外填写内网地址或反代子路径"
+    },
+    "PASSKEY_NATIVE_IOS_ORIGIN": {
+      "description": "原生 Passkey iOS 客户端允许的 WebAuthn Origin；逗号分隔用于签名身份轮换"
+    },
+    "PASSKEY_REQUIRE_UV": {
+      "description": "PassKey 是否强制用户验证（生物识别等）"
+    },
+    "PIP_PROXY": {
+      "description": "pip镜像站点，格式：https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+    },
+    "PLAYWRIGHT_BROWSER_TYPE": {
+      "description": "Playwright浏览器类型，供智能体浏览器工具和插件直接使用 Playwright 时读取"
+    },
+    "PLUGIN_AUTO_RELOAD": {
+      "description": "是否开启插件热加载"
+    },
+    "PLUGIN_INSTALL_FROM_RELEASE": {
+      "description": "插件默认优先安装 Release 资产；false 直接安装当前索引文件，显式选择版本不受影响"
+    },
+    "PLUGIN_LOCAL_REPO_PATHS": {
+      "description": "本地插件仓库目录，多个地址使用,分隔"
+    },
+    "PLUGIN_MARKET": {
+      "description": "插件市场仓库地址，多个地址使用,分隔，地址以/结尾"
+    },
+    "PLUGIN_RELEASE_TIMEOUT": {
+      "description": "插件 Release 元数据和资产各出口的请求超时秒数，默认 30，范围 1 至 300"
+    },
+    "PLUGIN_STATISTIC_SHARE": {
+      "description": "插件安装数据共享"
+    },
+    "PORT": {
+      "description": "API监听端口"
+    },
+    "PROJECT_NAME": {
+      "description": "项目名称"
+    },
+    "PROXY_HOST": {
+      "description": "网络代理服务器地址"
+    },
+    "RCLONE_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "对rclone进行快照对比时，是否检查文件夹的修改时间"
+    },
+    "RECOGNIZE_PLUGIN_FIRST": {
+      "description": "优先使用辅助识别"
+    },
+    "RECOGNIZE_SOURCE": {
+      "description": "媒体识别来源 themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "RENAME_FORMAT_S0_NAMES": {
+      "description": "重命名时支持的S0别名"
+    },
+    "REPO_GITHUB_TOKEN": {
+      "description": "指定的仓库Github token，多个仓库使用,分隔，格式：{user1}/{repo1}:ghp_****,{user2}/{repo2}:github_pat_****"
+    },
+    "RESOURCE_ACCESS_TOKEN_EXPIRE_SECONDS": {
+      "description": "RESOURCE_TOKEN过期时间"
+    },
+    "RESOURCE_SECRET_KEY": {
+      "description": "RESOURCE密钥"
+    },
+    "RMT_AUDIOEXT": {
+      "description": "支持的音轨文件后缀格式"
+    },
+    "RMT_LYRICSEXT": {
+      "description": "支持的歌词文件后缀格式"
+    },
+    "RMT_MEDIAEXT": {
+      "description": "支持的视频文件后缀格式"
+    },
+    "RMT_SUBEXT": {
+      "description": "支持的字幕文件后缀格式"
+    },
+    "RUST_ACCEL": {
+      "description": "Rust 加速总开关，free-threaded 运行时固定启用"
+    },
+    "SCHEDULER_JOB_TIMEOUT": {
+      "description": "协程调度任务默认执行超时秒数，0为不限制；不强行终止同步线程"
+    },
+    "SCRAP_4K_BACKGROUND": {
+      "description": "是否获取 Fanart 的 show4kbackground 和 movie4kbackground 图片"
+    },
+    "SCRAP_FOLLOW_TMDB": {
+      "description": "新增已入库媒体是否跟随TMDB信息变化"
+    },
+    "SCRAP_IMAGE_ALIAS": {
+      "description": "是否为背景图和缩略图写入兼容别名文件；关闭后每张图片只写入来源名称"
+    },
+    "SCRAP_SEASON_IMAGE_TO_ROOT": {
+      "description": "季图片是否同时写入剧集根目录；关闭后仅写季目录，不清理已有图片"
+    },
+    "SCRAP_SOURCE": {
+      "description": "刮削来源 themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "SEARCH_MULTIPLE_NAME": {
+      "description": "搜索多个名称"
+    },
+    "SEARCH_RESOURCE_PAGES": {
+      "description": "搜索资源获取页数"
+    },
+    "SEARCH_SOURCE": {
+      "description": "媒体搜索来源 themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic，多个用,分隔"
+    },
+    "SECRET_KEY": {
+      "description": "密钥"
+    },
+    "SECURITY_IMAGE_DOMAINS": {
+      "description": "允许的图片缓存域名"
+    },
+    "SECURITY_IMAGE_SUFFIXES": {
+      "description": "允许的图片文件后缀格式"
+    },
+    "SITEDATA_REFRESH_INTERVAL": {
+      "description": "站点数据刷新间隔（小时）"
+    },
+    "SITE_MESSAGE": {
+      "description": "读取和发送站点消息"
+    },
+    "SITE_USER_AGENT": {
+      "description": "站点默认User-Agent，站点未单独配置时使用；留空则使用全局默认User-Agent"
+    },
+    "SKILL_MARKET": {
+      "description": "技能市场仓库地址，多个地址使用,分隔"
+    },
+    "SUBSCRIBE_MODE": {
+      "description": "订阅模式"
+    },
+    "SUBSCRIBE_RSS_INTERVAL": {
+      "description": "RSS订阅模式刷新时间间隔（分钟）"
+    },
+    "SUBSCRIBE_SEARCH": {
+      "description": "订阅搜索开关"
+    },
+    "SUBSCRIBE_SEARCH_INTERVAL": {
+      "description": "订阅搜索时间间隔（小时）"
+    },
+    "SUBSCRIBE_STATISTIC_SHARE": {
+      "description": "订阅数据共享"
+    },
+    "SUPERUSER": {
+      "description": "超级管理员用户名；V3 首次启动时为空，由初始化页面设置"
+    },
+    "SUPERUSER_PASSWORD": {
+      "description": "超级管理员密码不再通过部署配置初始化，始终由数据库存储哈希"
+    },
+    "TEMP_FILE_DAYS": {
+      "description": "临时文件保留天数"
+    },
+    "THEAUDIODB_API_KEY": {
+      "description": "TheAudioDB API Key，默认使用官方公开的免费 V1 Key，可通过环境变量覆盖"
+    },
+    "TMDB_API_DOMAIN": {
+      "description": "TMDB API地址"
+    },
+    "TMDB_API_KEY": {
+      "description": "TMDB 接口访问密钥"
+    },
+    "TMDB_IMAGE_DOMAIN": {
+      "description": "TMDB图片地址"
+    },
+    "TMDB_LOCALE": {
+      "description": "TMDB元数据语言"
+    },
+    "TMDB_SCRAP_ORIGINAL_IMAGE": {
+      "description": "刮削使用TMDB原始语种图片"
+    },
+    "TORRENT_TAG": {
+      "description": "种子标签"
+    },
+    "TRANSFER_COPY_TRY_REFLINK": {
+      "description": "本地文件复制时，在同一磁盘且支持写时复制时优先尝试引用链接 (reflink / 克隆)。若明确知晓底层文件系统不支持 CoW，可关闭此选项跳过探测直接进行全量复制以提升性能。"
+    },
+    "TRANSFER_FAILURE_NOTIFICATION_AGGREGATION": {
+      "description": "是否按媒体聚合整理失败通知，关闭时保持逐条发送"
+    },
+    "TRANSFER_MAX_FAILED_RETRIES": {
+      "description": "自动整理（目录监控、下载器轮询）遇到失败整理记录时，同一源路径允许自动重试的最大次数。一次瞬时故障（网络抖动、TMDB 瞬断、移动失败）不该让文件永久漏整理，因此必须重试；但永远识别不出的文件重试再多也不会成功，只会重复推送失败通知，批量导入时更会刷屏，因此必须有界。取值区间 1-10，越界或非法值会被钳制到边界并记录 warn：既不支持关闭重试，也不支持无限重试。整理成功或删除整理记录时计数清零。与本项无关的是同路径新版本：已成功整理的文件源大小变化时一律放行，由整理链的 overwrite_mode 决断是否覆盖"
+    },
+    "TRANSFER_SUCCESS_NOTIFICATION_AGGREGATION": {
+      "description": "是否按批次聚合电影、电视剧和音乐的整理成功通知"
+    },
+    "TRANSFER_TASK_TIMEOUT": {
+      "description": "外部接管的运行中整理任务无状态心跳超时（分钟），0 表示禁用"
+    },
+    "TRANSFER_THREADS": {
+      "description": "文件整理线程数"
+    },
+    "TVDB_V4_API_KEY": {
+      "description": "TVDB 接口访问密钥"
+    },
+    "TVDB_V4_API_PIN": {
+      "description": "TVDB V4 订阅 PIN"
+    },
+    "TV_RENAME_FORMAT": {
+      "description": "电视剧重命名格式"
+    },
+    "TZ": {
+      "description": "时区"
+    },
+    "U115_APP_ID": {
+      "description": "115 云盘开放平台应用标识"
+    },
+    "U115_AUTH_SERVER": {
+      "description": "115 OAuth2 Server 地址"
+    },
+    "USAGE_STATISTIC_SHARE": {
+      "description": "安装版本统计上报"
+    },
+    "VAPID_PRIVATE_KEY": {
+      "description": "Web Push VAPID 私钥（base64url 编码的 P-256 私钥），留空时使用运行期内置默认值；需与 VAPID_PUBLIC_KEY 成对配置"
+    },
+    "VAPID_PUBLIC_KEY": {
+      "description": "Web Push VAPID 公钥（base64url 编码的未压缩 P-256 公钥），留空时使用运行期内置默认值；需与 VAPID_PRIVATE_KEY 成对配置"
+    },
+    "VAPID_SUBJECT": {
+      "description": "Web Push VAPID 联系主体（mailto: 或 https:// 地址），留空时默认使用超级管理员邮箱地址"
+    },
+    "WALLPAPER": {
+      "description": "壁纸来源：默认 tmdb（用于登录页与深色玻璃主界面），空字符串表示无壁纸，另支持 bing/mediaserver/customize/static"
+    },
+    "WALLPAPER_IMAGE_URL": {
+      "description": "静态壁纸地址，可使用前端可访问的本地路径或 URL"
+    },
+    "WALLPAPER_ROTATION_INTERVAL": {
+      "description": "壁纸轮换间隔（秒），默认 60，0 表示不轮换"
+    },
+    "WORKFLOW_STATISTIC_SHARE": {
+      "description": "工作流数据共享"
+    },
+    "WRITE_TIMEOUT": {
+      "description": "日志写入等待超时时间，单位秒"
+    },
+    "AIAgentConfig": {
+      "description": "AI智能体配置"
+    },
+    "AIAgentMcpServers": {
+      "description": "AI智能体外部MCP服务器配置"
+    },
+    "AppPushCredentials": {
+      "description": "App 中心推送自动接入的内部凭据状态；按服务地址隔离，不通过通知渠道配置下发"
+    },
+    "BestVersionFilterRuleGroups": {
+      "description": "洗版默认过滤规则组"
+    },
+    "ChannelSettings": {
+      "description": "共享渠道连接、通知路由和交互策略的原子配置快照。"
+    },
+    "ContentVariantRules": {
+      "description": "内容变体识别词（加更、纯享、抢鲜、花絮等独立内容体）"
+    },
+    "CustomFilterRules": {
+      "description": "用户自定义规则"
+    },
+    "CustomIdentifiers": {
+      "description": "自定义识别词"
+    },
+    "CustomReleaseGroups": {
+      "description": "自定义制作组/字幕组"
+    },
+    "Customization": {
+      "description": "自定义占位符"
+    },
+    "DanmakuBindings": {
+      "description": "媒体条目与弹幕剧集的手动纠偏绑定与时间偏移映射"
+    },
+    "DanmakuConfig": {
+      "description": "自定义弹弹play 兼容弹幕服务配置与缓存策略；包含加密上游凭据，不向普通用户下发"
+    },
+    "DefaultMovieSubscribeConfig": {
+      "description": "默认电影订阅规则"
+    },
+    "DefaultMusicSubscribeConfig": {
+      "description": "默认音乐订阅规则"
+    },
+    "DefaultTvSubscribeConfig": {
+      "description": "默认电视剧订阅规则"
+    },
+    "Directories": {
+      "description": "目录配置"
+    },
+    "Downloaders": {
+      "description": "下载器配置"
+    },
+    "EpisodeFormatRuleTable": {
+      "description": "集数定位规则词表"
+    },
+    "FollowSubscribers": {
+      "description": "Follow订阅分享者"
+    },
+    "GithubAuth": {
+      "description": "GitHub OAuth 设备授权元数据"
+    },
+    "IndexerSites": {
+      "description": "搜索站点范围"
+    },
+    "MediaClassificationPolicy": {
+      "description": "多媒体自动分类策略及其有界历史"
+    },
+    "MediaRecognizeShareCount": {
+      "description": "共享媒体识别成功次数"
+    },
+    "MediaServerUserCredentials": {
+      "description": "用户级媒体服务器播放与会话同步的内部加密凭据；按用户名与服务器名隔离，不向客户端下发"
+    },
+    "MediaServers": {
+      "description": "媒体服务器配置"
+    },
+    "MountedLocalDiskDeleteEmptyDirs": {
+      "description": "挂载型本地盘是否删除空目录"
+    },
+    "MusicIndexerSites": {
+      "description": "音乐资源搜索站点范围，留空时使用全部支持音乐的启用站点"
+    },
+    "MusicRssSites": {
+      "description": "音乐订阅站点范围，留空时使用全部支持音乐的启用站点"
+    },
+    "NativePasskeyInstanceUrls": {
+      "description": "管理员在官方 App 中明确确认的原生通行密钥实例入口"
+    },
+    "NotificationClearBefore": {
+      "description": "通知中心清理时间"
+    },
+    "NotificationSendTime": {
+      "description": "通知发送时间"
+    },
+    "NotificationSwitchs": {
+      "description": "通知场景开关设置"
+    },
+    "NotificationTemplates": {
+      "description": "通知文字模板对象；键为四个通知场景、pluginMessage 或 pluginMessage:<插件ID>，值仅 title/text/rich_message，省略继承默认，空字符串清空；插件覆盖与 pluginMessage 逐字段合并；保存必须携带 expected_revision"
+    },
+    "Notifications": {
+      "description": "消息通知配置"
+    },
+    "PluginFolders": {
+      "description": "插件文件夹分组配置"
+    },
+    "PluginInstallReport": {
+      "description": "插件安装统计"
+    },
+    "PluginInstances": {
+      "description": "共享源码插件的虚拟运行实例（已迁移到独立表，本键保留作回滚依据）"
+    },
+    "PluginInstancesImported": {
+      "description": "上面那个旧键各条目导入独立表时的内容指纹 {实例ID: 摘要}，据此识别回滚到旧版本 后新增或改写过的条目，同时避免把用户删掉的分身重新导回"
+    },
+    "RssSites": {
+      "description": "订阅站点范围"
+    },
+    "ScrapingSwitchs": {
+      "description": "刮削开关设置"
+    },
+    "SearchFilterRuleGroups": {
+      "description": "搜索默认过滤规则组"
+    },
+    "Storages": {
+      "description": "存储配置"
+    },
+    "SubscribeDefaultParams": {
+      "description": "订阅默认参数"
+    },
+    "SubscribeFilterRuleGroups": {
+      "description": "订阅默认过滤规则组"
+    },
+    "SubscribeReport": {
+      "description": "订阅统计"
+    },
+    "SubscribeSearchStrategy": {
+      "description": "补全搜索策略：smart 默认、full 全量、single_page 仅第一页；洗版始终全量"
+    },
+    "TorrentsPriority": {
+      "description": "种子优先级规则"
+    },
+    "TransferExcludeWords": {
+      "description": "转移屏蔽词"
+    },
+    "UgreenSessionCache": {
+      "description": "绿联影视登录会话缓存"
+    },
+    "UserCustomCSS": {
+      "description": "用户自定义CSS"
+    },
+    "UserFilterRuleGroups": {
+      "description": "用户规则组"
+    },
+    "UserInstalledPlugins": {
+      "description": "用户已安装的插件"
+    },
+    "UserSiteAuthParams": {
+      "description": "用户站点认证参数"
+    }
+  },
+  "notifications": {
+    "templates": {
+      "organizeSuccess": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if season_episode %} {{ season_episode }}{% endif %} 已入库",
+        "text": "类型：{{ type }}{% if category %}，类别：{{ category }}{% endif %}{% if type == \"音乐\" and artist %}\n艺术家：{{ artist }}{% endif %}{% if type == \"音乐\" and album %}\n专辑：{{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\n音质：{{ audio_specs }}{% endif %}{% if resource_term %}，质量：{{ resource_term }}{% endif %}{% if file_count is defined %}，共{{ file_count }}个文件{% endif %}{% if total_size %}，大小：{{ total_size }}{% endif %}{% if err_msg %}，以下文件处理失败：{{ err_msg }}{% endif %}"
+      },
+      "downloadAdded": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if download_episodes %} {{ season_fmt }} {{ download_episodes }}{% else %}{{ season_episode }}{% endif %} 开始下载",
+        "text": "{% if site_name %}站点：{{ site_name }}{% endif %}{% if type == \"音乐\" and artist %}\n艺术家：{{ artist }}{% endif %}{% if type == \"音乐\" and album %}\n专辑：{{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\n音质：{{ audio_specs }}{% endif %}{% if resource_term %}\n质量：{{ resource_term }}{% endif %}{% if size %}\n大小：{{ size }}{% endif %}{% if torrent_title %}\n种子：{{ torrent_title }}{% endif %}{% if pubdate %}\n发布时间：{{ pubdate }}{% endif %}{% if freedate %}\n免费时间：{{ freedate }}{% endif %}{% if seeders %}\n做种数：{{ seeders }}{% endif %}{% if volume_factor %}\n促销：{{ volume_factor }}{% endif %}{% if hit_and_run %}\nHit&Run：{{ hit_and_run }}{% endif %}{% if labels %}\n标签：{{ labels }}{% endif %}{% if description %}\n描述：{{ description }}{% endif %}"
+      },
+      "subscribeAdded": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} 已添加订阅"
+      },
+      "subscribeComplete": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} 已完成{{ msgstr }}",
+        "text": "{% if vote_average %}评分：{{ vote_average }}{% endif %}{% if username %}，来自用户：{{ username }}{% endif %}{% if actors %}\n演员：{{ actors }}{% endif %}{% if overview %}\n简介：{{ overview }}{% endif %}"
+      },
+      "pluginMessage": {
+        "title": "{{ notice.title }}",
+        "text": "{{ notice.text }}"
+      }
+    },
+    "types": {
+      "Download": "资源下载",
+      "Organize": "整理入库",
+      "Subscribe": "订阅",
+      "SiteMessage": "站点",
+      "MediaServer": "媒体服务器",
+      "Manual": "手动处理",
+      "Plugin": "插件",
+      "Agent": "智能体",
+      "Other": "其它"
+    }
+  }
 }

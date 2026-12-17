@@ -60,6 +60,7 @@ from app.application.plugin.runtime import get_plugin_manager
 from app.application.plugin.transaction import get_plugin_persistence
 from app.application.scheduling import remove_plugin_job, update_plugin_job
 from app.runtime.extensions.plugin.contracts import PluginDashboardError, PluginNotFoundError
+from app.runtime.extensions.plugin.i18n import translate_plugin_payload, translate_plugin_text
 from app.runtime.log import logger
 from app.runtime.tasks import TaskRegistry
 from app.schemas.common import JsonObject as _SchemaJsonObject
@@ -243,6 +244,15 @@ async def all_plugins(
         ) from error
     if query:
         plugins = [item["plugin"] for item in search_plugin_candidates(query, plugins)]
+    # 已安装插件的名称与描述按插件目录 i18n.json 精确匹配翻译，
+    # 只改响应副本，市场条目与检索仍使用中文原文。
+    plugins = [
+        plugin.model_copy(update={
+            "plugin_name": translate_plugin_text(plugin.id or "", plugin.plugin_name),
+            "plugin_desc": translate_plugin_text(plugin.id or "", plugin.plugin_desc),
+        }) if plugin.installed and plugin.id else plugin
+        for plugin in plugins
+    ]
     if response is not None:
         response.headers[COLLECTION_TOTAL_HEADER] = str(len(plugins))
     if page is not None or count is not None:
@@ -648,7 +658,10 @@ def plugin_sidebar_nav(
     """
     聚合已启用 Vue 插件声明的侧栏入口（get_sidebar_nav），供前端主界面侧栏展示。
     """
-    return get_plugin_manager().get_plugin_sidebar_nav()
+    return [
+        {**item, "title": translate_plugin_text(item.get("plugin_id") or "", item.get("title"))}
+        for item in get_plugin_manager().get_plugin_sidebar_nav()
+    ]
 
 
 @router.get(
@@ -691,7 +704,7 @@ def plugin_form(
         merged_model = {**model, **(stored_config or {})}
         return {
             "render_mode": render_mode,
-            "conf": conf,
+            "conf": translate_plugin_payload(plugin_id, conf),
             "model": merged_model,
         }
     except Exception as e:
@@ -721,7 +734,10 @@ def plugin_page(
     render_mode, _ = plugin_instance.get_render_mode()
     try:
         page = plugin_instance.get_page()
-        return {"render_mode": render_mode, "page": page or []}
+        return {
+            "render_mode": render_mode,
+            "page": translate_plugin_payload(plugin_id, page or []),
+        }
     except Exception as e:
         logger.error(f"插件 {plugin_id} 调用方法 get_page 出错: {str(e)}")
     return {}
@@ -736,7 +752,10 @@ def plugin_dashboard_meta(
     """
     获取所有插件仪表板元信息
     """
-    return cast(List[dict[str, str]], get_plugin_manager().get_plugin_dashboard_meta())
+    return cast(List[dict[str, str]], [
+        {**item, "name": translate_plugin_text(item.get("id") or "", item.get("name"))}
+        for item in get_plugin_manager().get_plugin_dashboard_meta()
+    ])
 
 
 @router.get("/dashboard/{plugin_id}/{key}", summary="获取插件仪表板配置")
@@ -750,9 +769,15 @@ def plugin_dashboard_by_key(
     根据插件ID获取插件仪表板
     """
     try:
+        dashboard = get_plugin_manager().get_plugin_dashboard(plugin_id, key, user_agent)
+        if dashboard is None:
+            return None
         return cast(
             Optional[_SchemaPluginDashboard],
-            get_plugin_manager().get_plugin_dashboard(plugin_id, key, user_agent),
+            dashboard.model_copy(update={
+                "name": translate_plugin_text(plugin_id, dashboard.name),
+                "elements": translate_plugin_payload(plugin_id, dashboard.elements or []),
+            }),
         )
     except PluginNotFoundError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error

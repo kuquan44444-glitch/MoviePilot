@@ -21,6 +21,7 @@ from app.application.messaging.template.sandbox import (
     render_field,
 )
 from app.domain.html import TelegramRichHtmlError, TelegramRichHtmlIncompleteError, validate_telegram_rich_html
+from app.runtime.localization import LocaleHelper
 from app.schemas.message import Message
 from app.schemas.notification import (
     PLUGIN_TEMPLATE_KEY_PREFIX,
@@ -560,7 +561,11 @@ def render_content(
             # 业务已有文字是常量来源，不能将其中的花括号重新当模板执行。
             content[field] = getattr(message, field)
         elif field in defaults:
-            content[field] = _render_field(field, defaults[field], context, rich_message_format)
+            # 无用户定制时优先使用当前语言的默认模板，缺失时回退中文默认模板。
+            localized = LocaleHelper.notification_template(scene, field)
+            content[field] = _render_field(
+                field, localized or defaults[field], context, rich_message_format,
+            )
         else:
             content[field] = None
     if content["rich_message"] and content["rich_message"].strip() and rich_message_format == "html":

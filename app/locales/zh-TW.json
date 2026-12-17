@@ -152,6 +152,14 @@
       "ZSpaceModule": {
         "name": "極影視",
         "description": "媒體伺服器適配器：連接極影視並同步媒體庫資訊。"
+      },
+      "AcoustIdModule": {
+        "name": "AcoustID",
+        "description": "透過 AcoustID 查詢本地音訊的 Chromaprint 指紋以識別音樂。"
+      },
+      "AppPushModule": {
+        "name": "AppPush",
+        "description": "將系統事件和任務結果透過 MoviePilot-Server 中轉推送到 App 和主畫面網頁。"
       }
     },
     "module_test": {

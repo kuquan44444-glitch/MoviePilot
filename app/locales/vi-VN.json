@@ -152,6 +152,14 @@
       "ZSpaceModule": {
         "name": "Zspace",
         "description": "Kết nối máy chủ media Zspace và đồng bộ thư viện media."
+      },
+      "AcoustIdModule": {
+        "name": "AcoustID",
+        "description": "Nhận diện nhạc bằng cách tra cứu dấu vân tay Chromaprint của audio cục bộ qua AcoustID."
+      },
+      "AppPushModule": {
+        "name": "AppPush",
+        "description": "Đẩy sự kiện hệ thống và kết quả tác vụ tới App và web màn hình chính qua trung chuyển MoviePilot-Server."
       }
     },
     "module_test": {
@@ -928,7 +936,210 @@
     "插件决定不覆盖已有文件": "Plugin quyết định không ghi đè tệp hiện có",
     "媒体库存在同名文件，且质量更好": "Thư viện media có tệp trùng tên và chất lượng tốt hơn",
     "无法确认源文件或目标文件大小，已跳过覆盖": "Không xác nhận được kích thước tệp nguồn hoặc đích, đã bỏ qua ghi đè",
-    "轮询响应未明确成功": "Phản hồi kiểm tra định kỳ chưa cho thấy thành công rõ ràng"
+    "轮询响应未明确成功": "Phản hồi kiểm tra định kỳ chưa cho thấy thành công rõ ràng",
+    "Wiki 插件文档 Markdown 原始文件地址": "Địa chỉ file Markdown gốc của tài liệu plugin Wiki",
+    "replace 整体替换；merge_dict 浅层合并对象；upsert_list_item 插入或替换匹配项；remove_list_item 删除匹配项": "replace thay toàn bộ; merge_dict gộp nông đối tượng; upsert_list_item chèn hoặc thay mục khớp; remove_list_item xóa mục khớp",
+    "下载目录": "Thư mục tải xuống",
+    "下载类别子目录": "Thư mục con danh mục tải xuống",
+    "下载类型子目录": "Thư mục con loại tải xuống",
+    "不可变存储实例 ID；旧配置允许缺省，本地固定为 local": "ID thể hiện lưu trữ không đổi; cấu hình cũ được phép thiếu, cục bộ cố định là local",
+    "与匹配字段比较的值；省略时使用 value 中对应字段，标量列表直接使用 value": "Giá trị so với trường khớp; bỏ qua thì dùng trường tương ứng trong value, danh sách vô hướng dùng trực tiếp value",
+    "优先级": "Mức ưu tiên",
+    "列表项匹配字段；下载器、媒体服务器、通知、目录和存储默认用 name，通知场景开关默认用 type，其他对象列表需显式指定": "Trường khớp mục danh sách; trình tải, máy chủ media, thông báo, thư mục và lưu trữ mặc định dùng name, công tắc cảnh thông báo mặc định dùng type, danh sách đối tượng khác cần chỉ định rõ",
+    "创建时间": "Thời gian tạo",
+    "刮削": "Lấy thông tin phim",
+    "前端选项使用的实际值": "Giá trị thực tế tùy chọn giao diện sử dụng",
+    "副标题": "Phụ đề",
+    "匹配的规则组信息": "Thông tin nhóm quy tắc khớp",
+    "匹配的规则组名称": "Tên nhóm quy tắc khớp",
+    "升级目标：application 为后端及配套前端，resources 为站点资源，all 为合并升级": "Mục tiêu nâng cấp: application là backend và giao diện đi kèm, resources là tài nguyên trang nguồn, all là nâng cấp gộp",
+    "发布包中的前端版本": "Phiên bản giao diện trong gói phát hành",
+    "发布包中的站点索引资源版本": "Phiên bản tài nguyên chỉ mục trang nguồn trong gói phát hành",
+    "发布包中的站点认证资源版本": "Phiên bản tài nguyên xác thực trang nguồn trong gói phát hành",
+    "可用的更新项列表": "Danh sách mục cập nhật khả dụng",
+    "同步后的仓库总数": "Tổng số kho sau đồng bộ",
+    "同步后的插件市场配置值": "Giá trị cấu hình chợ plugin sau đồng bộ",
+    "同步媒体体库列表": "Đồng bộ danh sách thư viện media",
+    "名称": "Tên",
+    "场景名称": "Tên cảnh",
+    "场景开关名称列表；NotificationSwitchConf 属于全局通知范围配置，不是渠道字段": "Danh sách tên công tắc cảnh; NotificationSwitchConf thuộc cấu hình phạm vi thông báo toàn cục, không phải trường kênh",
+    "处理方式": "Cách xử lý",
+    "备份对应的数据库类型": "Loại cơ sở dữ liệu tương ứng bản sao lưu",
+    "多语言名称": "Tên đa ngôn ngữ",
+    "媒体信息": "Thông tin media",
+    "媒体库目录存储": "Lưu trữ thư mục thư viện media",
+    "媒体库类别子目录": "Thư mục con danh mục thư viện media",
+    "媒体库类型子目录": "Thư mục con loại thư viện media",
+    "存储": "Lưu trữ",
+    "存储提供方类型，如 local/alipan/u115/rclone/alist/alistgo/smb 或插件类型": "Loại nhà cung cấp lưu trữ, như local/alipan/u115/rclone/alist/alistgo/smb hoặc loại plugin",
+    "完成 merge_dict 合并后需要删除的对象键": "Khóa đối tượng cần xóa sau khi gộp merge_dict hoàn thành",
+    "宿主已确认的渠道连接身份空间": "Không gian danh tính kết nối kênh máy chủ đã xác nhận",
+    "宿主按连接检查的事件规则": "Quy tắc sự kiện máy chủ kiểm tra theo kết nối",
+    "宿主用于核对凭据范围的交互策略": "Chính sách tương tác máy chủ dùng đối chiếu phạm vi thông tin xác thực",
+    "已下载的更新包字节数": "Số byte gói cập nhật đã tải",
+    "当前业务状态": "Trạng thái nghiệp vụ hiện tại",
+    "当前完成百分比": "Phần trăm hoàn thành hiện tại",
+    "当前已安装版本": "Phiên bản đã cài hiện tại",
+    "当前已安装的索引资源版本": "Phiên bản tài nguyên chỉ mục đã cài hiện tại",
+    "当前已安装的认证资源版本": "Phiên bản tài nguyên xác thực đã cài hiện tại",
+    "当前模块是否处于活动状态": "Module hiện có đang hoạt động hay không",
+    "当前版本是否可以安装": "Phiên bản hiện tại có cài được hay không",
+    "待安装的目标版本": "Phiên bản đích chờ cài",
+    "按语言组织的描述文本": "Văn bản mô tả tổ chức theo ngôn ngữ",
+    "按顺序排列的完整自定义识别词规则列表": "Danh sách quy tắc từ khóa nhận diện tùy chỉnh đầy đủ theo thứ tự",
+    "描述文本的本地化键": "Khóa bản địa hóa của văn bản mô tả",
+    "插件仓库地址列表": "Danh sách địa chỉ kho plugin",
+    "插件市场来源地址": "Địa chỉ nguồn chợ plugin",
+    "整理到媒体库目录": "Sắp xếp vào thư mục thư viện media",
+    "整理方式 move/copy/link/softlink/reflink": "Cách sắp xếp move/copy/link/softlink/reflink",
+    "文件大小，单位为字节": "Kích thước file, đơn vị byte",
+    "文件覆盖模式 always/size/never/latest": "Chế độ ghi đè file always/size/never/latest",
+    "新值或列表项；replace 提交完整值，merge_dict 提交待合并的对象片段，列表增删操作提交单个对象或标量": "Giá trị mới hoặc mục danh sách; replace gửi giá trị đầy đủ, merge_dict gửi đoạn đối tượng chờ gộp, thao tác thêm/xóa danh sách gửi một đối tượng hoặc vô hướng",
+    "无法确定操作用户时回退管理员或跳过个人通知；不取消显式管理员通知": "Khi không xác định được người dùng thao tác thì dự phòng quản trị viên hoặc bỏ qua thông báo cá nhân; không hủy thông báo quản trị viên rõ ràng",
+    "既有模块目录声明的 provider 标识，不代表传输类型或入口信任": "Mã provider danh mục module hiện có khai báo, không đại diện loại truyền tải hay độ tin cậy lối vào",
+    "是否允许下载或重试更新；失败阶段以 state 和 error 为准": "Có cho phép tải hoặc thử lại cập nhật hay không; giai đoạn thất bại theo state và error",
+    "是否发送通知": "Có gửi thông báo hay không",
+    "是否启用": "Có bật hay không",
+    "是否启用主程序自动检查及升级提醒": "Có bật tự kiểm tra chương trình chính và nhắc nâng cấp hay không",
+    "是否启用站点资源自动检查及升级提醒": "Có bật tự kiểm tra tài nguyên trang nguồn và nhắc nâng cấp hay không",
+    "是否支持全部下载和一次重启合并安装": "Có hỗ trợ tải toàn bộ và cài gộp trong một lần khởi động lại hay không",
+    "是否默认": "Có phải mặc định hay không",
+    "显示名称": "Tên hiển thị",
+    "显示名称的本地化键": "Khóa bản địa hóa của tên hiển thị",
+    "智能重命名": "Đổi tên thông minh",
+    "更新包总字节数": "Tổng số byte gói cập nhật",
+    "更新失败的环境项": "Mục môi trường cập nhật thất bại",
+    "更新成功的环境项": "Mục môi trường cập nhật thành công",
+    "最近一次校验是否有效": "Lần kiểm chứng gần nhất có hợp lệ hay không",
+    "最近检查更新的时间": "Thời gian kiểm tra cập nhật gần nhất",
+    "最近检查此类更新的时间": "Thời gian kiểm tra loại cập nhật này gần nhất",
+    "最近读取的完整有序列表；提供时若现有列表已变化则拒绝替换": "Danh sách có thứ tự đầy đủ đọc gần nhất; khi cung cấp, nếu danh sách hiện có đã thay đổi sẽ từ chối thay thế",
+    "本次新增的仓库数量": "Số kho thêm mới lần này",
+    "条件是否匹配": "Điều kiện có khớp hay không",
+    "标题": "Tiêu đề",
+    "模块列表": "Danh sách module",
+    "模块能力的子类型": "Loại con khả năng module",
+    "此设置最近读取的版本；提供时若期间有其他写入则拒绝更新，新 Agent 客户端应始终提供": "Phiên bản cài đặt này đọc gần nhất; khi cung cấp, nếu có ghi khác trong lúc đó sẽ từ chối cập nhật, ứng dụng khách Agent mới nên luôn cung cấp",
+    "版本发布名称": "Tên phát hành phiên bản",
+    "版本发布时间": "Thời gian phát hành phiên bản",
+    "版本更新说明": "Ghi chú cập nhật phiên bản",
+    "用于执行受控网络测试的稳定标识": "Mã ổn định dùng thực hiện kiểm tra mạng có kiểm soát",
+    "监控方式 downloader/monitor，None为不监控": "Cách giám sát downloader/monitor, None là không giám sát",
+    "监控模式 fast / compatibility": "Chế độ giám sát fast / compatibility",
+    "种子信息": "Thông tin torrent",
+    "稳定渠道身份；名称变化时保持不变，用于运行态凭据和跨页面引用": "Danh tính kênh ổn định; không đổi khi tên thay đổi, dùng cho thông tin xác thực lúc chạy và tham chiếu chéo trang",
+    "类型 emby/zspace/jellyfin/plex/trimemedia/ugreen/navidrome": "Loại emby/zspace/jellyfin/plex/trimemedia/ugreen/navidrome",
+    "类型 qbittorrent/transmission/rtorrent": "Loại qbittorrent/transmission/rtorrent",
+    "类型标识": "Mã loại",
+    "精确的设置键，可使用 Settings 字段名、SystemConfigKey 值或枚举名，以及能唯一解析的别名；未知时先调用 config.system.get 按组或关键词查询": "Khóa cài đặt chính xác, có thể dùng tên trường Settings, giá trị hoặc tên enum SystemConfigKey, và bí danh phân giải duy nhất; chưa biết thì gọi config.system.get truy vấn theo nhóm hoặc từ khóa trước",
+    "维基提供的插件仓库列表": "Danh sách kho plugin Wiki cung cấp",
+    "脱敏后的目标源站，不包含路径、查询参数或凭据": "Trang nguồn đích đã che, không gồm đường dẫn, tham số truy vấn hay thông tin xác thực",
+    "自动同步间隔（小时），未设置时使用旧全局配置": "Khoảng thời gian đồng bộ tự động (giờ), chưa đặt thì dùng cấu hình toàn cục cũ",
+    "被测功能或服务的简短名称": "Tên ngắn của tính năng hoặc dịch vụ được kiểm tra",
+    "被测服务的前端图标键": "Khóa biểu tượng giao diện của dịch vụ được kiểm tra",
+    "记录标识": "Mã bản ghi",
+    "识别元数据": "Metadata nhận diện",
+    "路径映射": "Ánh xạ đường dẫn",
+    "运行时事件通知开关，旧配置使用总开关": "Công tắc thông báo sự kiện lúc chạy, cấu hình cũ dùng công tắc tổng",
+    "运行时机器人交互开关，旧配置使用总开关": "Công tắc tương tác robot lúc chạy, cấu hình cũ dùng công tắc tổng",
+    "适用媒体类别": "Danh mục media áp dụng",
+    "适用媒体类别稳定 ID；media_category 在兼容期保存路径快照": "ID ổn định danh mục media áp dụng; media_category lưu ảnh chụp đường dẫn trong kỳ tương thích",
+    "适用媒体类型": "Loại media áp dụng",
+    "通知范围 all/user/admin 或 user,admin": "Phạm vi thông báo all/user/admin hoặc user,admin",
+    "配置": "Cấu hình",
+    "错误摘要": "Tóm tắt lỗi",
+    "HTML 富文本模板；缺省遵循正文选择规则，空字符串清空继承富文本": "Mẫu văn bản giàu HTML; bỏ qua thì theo quy tắc chọn nội dung, chuỗi trống xóa văn bản giàu kế thừa",
+    "业务记录主键；插件通知为 <插件ID>:<通知类型> 示例标识": "Khóa chính bản ghi nghiệp vụ; thông báo plugin là mã mẫu <pluginID>:<loạiThôngBáo>",
+    "临时上下文选择": "Lựa chọn ngữ cảnh tạm thời",
+    "从富文本生成的可读纯文本回退，不包含标签源码": "Dự phòng văn bản thuần dễ đọc tạo từ văn bản giàu, không gồm mã thẻ",
+    "代码维护的默认内容模板，与自定义 HTML 模板独立": "Mẫu nội dung mặc định do mã duy trì, độc lập với mẫu HTML tùy chỉnh",
+    "代码维护的默认富文本模板；无来源时为空": "Mẫu văn bản giàu mặc định do mã duy trì; trống khi không có nguồn",
+    "代码维护的默认普通正文模板；无来源时为空": "Mẫu nội dung thường mặc định do mã duy trì; trống khi không có nguồn",
+    "代码维护的默认标题模板；无来源时为空": "Mẫu tiêu đề mặc định do mã duy trì; trống khi không có nguồn",
+    "全部符合既有规则的已配置渠道": "Mọi kênh đã cấu hình khớp quy tắc hiện có",
+    "初始化时为空的变量路径目录，选择记录或手填变量后由预览响应生成": "Danh mục đường dẫn biến, trống khi khởi tạo, tạo bởi phản hồi xem trước sau khi chọn bản ghi hoặc nhập biến thủ công",
+    "原始模板的 Unicode 字符列号，从 1 开始": "Cột ký tự Unicode trong mẫu gốc, bắt đầu từ 1",
+    "原始模板的行号，从 1 开始。仅有渲染或转换后位置时为空": "Số dòng trong mẫu gốc, bắt đầu từ 1. Trống khi chỉ có vị trí sau kết xuất hoặc chuyển đổi",
+    "可展示的错误原因": "Nguyên nhân lỗi có thể hiển thị",
+    "合并覆盖值后的展示快照，保留实际 Jinja 根变量名和嵌套结构。目录可省略超限根变量并裁剪媒体来源数据，渲染按字段独立校验": "Ảnh chụp hiển thị sau khi gộp giá trị ghi đè, giữ tên biến gốc Jinja thật và cấu trúc lồng nhau. Danh mục có thể bỏ biến gốc vượt giới hạn và cắt dữ liệu nguồn media; kết xuất kiểm chứng theo từng trường",
+    "同一筛选范围内的记录总数": "Tổng số bản ghi trong cùng phạm vi lọc",
+    "完整草稿是否通过校验": "Bản nháp đầy đủ có qua kiểm chứng hay không",
+    "实际输出是否没有可发送内容": "Đầu ra thực tế có không có nội dung gửi được hay không",
+    "实际采用的内容格式": "Định dạng nội dung thực tế áp dụng",
+    "尚未保存的三字段定制": "Tùy chỉnh ba trường chưa lưu",
+    "已保存覆盖、但对应插件未加载或未声明通知类型的插件 ID": "ID plugin đã lưu ghi đè nhưng plugin tương ứng chưa tải hoặc chưa khai báo loại thông báo",
+    "已加载且声明了通知类型的源插件，按插件 ID 排序": "Plugin nguồn đã tải và khai báo loại thông báo, sắp xếp theo ID plugin",
+    "已知的消息发送目标": "Đích gửi tin nhắn đã biết",
+    "当前格式的实际内容；校验失败时为空，不返回未通过校验的草稿": "Nội dung thực tế theo định dạng hiện tại; trống khi kiểm chứng thất bại, không trả bản nháp chưa qua kiểm chứng",
+    "当前语言的业务来源名称；无译文时与中文名称相同": "Tên nguồn nghiệp vụ theo ngôn ngữ hiện tại; chưa dịch thì giống tên tiếng Trung",
+    "当前语言的类型名称；无译文时与原名称相同": "Tên loại theo ngôn ngữ hiện tại; chưa dịch thì giống tên gốc",
+    "当前语言的类型说明；无译文时与原说明相同": "Mô tả loại theo ngôn ngữ hiện tại; chưa dịch thì giống mô tả gốc",
+    "当前语言的默认普通正文模板；无译文时与中文默认模板相同": "Mẫu nội dung thường mặc định theo ngôn ngữ hiện tại; chưa dịch thì giống mẫu mặc định tiếng Trung",
+    "当前语言的默认标题模板；无译文时与中文默认模板相同": "Mẫu tiêu đề mặc định theo ngôn ngữ hiện tại; chưa dịch thì giống mẫu mặc định tiếng Trung",
+    "当前通知场景固定使用的业务来源名称": "Tên nguồn nghiệp vụ cố định của cảnh thông báo hiện tại",
+    "当前通知场景对应来源中的业务记录主键；插件通知为示例标识": "Khóa chính bản ghi nghiệp vụ trong nguồn của cảnh thông báo hiện tại; thông báo plugin là mã mẫu",
+    "当前通知场景对应来源中的本页可选记录": "Bản ghi chọn được ở trang này từ nguồn của cảnh thông báo hiện tại",
+    "当前预览格式": "Định dạng xem trước hiện tại",
+    "微信机器人账号标识": "Mã tài khoản robot WeChat",
+    "微信消息目标的显示名称": "Tên hiển thị của đích tin nhắn WeChat",
+    "插件图标引用": "Tham chiếu biểu tượng plugin",
+    "插件声明的通知类型": "Loại thông báo plugin khai báo",
+    "是否已保存该插件的模板覆盖": "Đã lưu ghi đè mẫu cho plugin này hay chưa",
+    "是否已受理实际试发": "Đã tiếp nhận gửi thử thực tế hay chưa",
+    "是否已建立有效授权或连接": "Đã thiết lập ủy quyền hoặc kết nối hợp lệ hay chưa",
+    "普通标题": "Tiêu đề thường",
+    "普通正文": "Nội dung thường",
+    "普通正文模板；缺省继承默认": "Mẫu nội dung thường; bỏ qua thì kế thừa mặc định",
+    "最近可用真实记录的主键、标签及媒体类型；无记录时省略，与列表选项共用结构": "Khóa chính, nhãn và loại media của bản ghi thật khả dụng gần nhất; không có bản ghi thì bỏ qua, dùng chung cấu trúc tùy chọn danh sách",
+    "服务接口的基础地址": "Địa chỉ cơ sở của API dịch vụ",
+    "本期预览渠道": "Kênh xem trước lần này",
+    "本次微信渠道操作是否成功": "Thao tác kênh WeChat lần này có thành công hay không",
+    "标题与年份组成的显示名称；插件通知为插件名与类型名称": "Tên hiển thị gồm tiêu đề và năm; thông báo plugin là tên plugin và tên loại",
+    "标题模板；缺省继承默认": "Mẫu tiêu đề; bỏ qua thì kế thừa mặc định",
+    "根据本次安全上下文生成的实际变量路径目录，值为 null 时不列出；当前值由 variable_values 提供": "Danh mục đường dẫn biến thực tế tạo từ ngữ cảnh an toàn lần này, giá trị null không liệt kê; giá trị hiện tại do variable_values cung cấp",
+    "模板中 notice.type 的取值": "Giá trị notice.type trong mẫu",
+    "正式 Telegram 编码和分段结果": "Kết quả mã hóa và phân đoạn Telegram chính thức",
+    "每页上限": "Giới hạn mỗi trang",
+    "消息目标最近活跃时间": "Thời gian hoạt động gần nhất của đích tin nhắn",
+    "源插件 ID，覆盖键为 pluginMessage:<插件ID>": "ID plugin nguồn, khóa ghi đè là pluginMessage:<pluginID>",
+    "源插件展示名": "Tên hiển thị plugin nguồn",
+    "用户 ID": "ID người dùng",
+    "登录二维码内容": "Nội dung mã QR đăng nhập",
+    "登录二维码图片地址": "Địa chỉ hình mã QR đăng nhập",
+    "登录二维码当前状态": "Trạng thái mã QR đăng nhập hiện tại",
+    "登录二维码更新时间": "Thời gian cập nhật mã QR đăng nhập",
+    "类型名称": "Tên loại",
+    "类型说明": "Mô tả loại",
+    "系统提供的图片": "Hình hệ thống cung cấp",
+    "经过后端受限校验的 Telegram Rich HTML；不作为通用浏览器 HTML 信任源": "Telegram Rich HTML đã qua kiểm chứng giới hạn của backend; không phải nguồn tin cậy HTML trình duyệt chung",
+    "编辑初始化配置，包含全部通知模板配置 value（未配置时为空）及由同次读取计算的 revision": "Cấu hình khởi tạo trình sửa, gồm value cấu hình mẫu thông báo đầy đủ (chưa cấu hình thì trống) và revision tính từ cùng lần đọc",
+    "记录的真实媒体类型；未知时省略或保留原值": "Loại media thật của bản ghi; chưa biết thì bỏ qua hoặc giữ giá trị gốc",
+    "试发草稿的完整校验结果": "Kết quả kiểm chứng đầy đủ của bản nháp gửi thử",
+    "请求富文本但实际采用普通正文的原因": "Lý do yêu cầu văn bản giàu nhưng thực tế dùng nội dung thường",
+    "逐字段诊断": "Chẩn đoán theo từng trường",
+    "通知场景或 pluginMessage:<插件ID> 插件覆盖": "Cảnh thông báo hoặc ghi đè plugin pluginMessage:<pluginID>",
+    "错误所属文字字段": "Trường văn bản lỗi thuộc về",
+    "面向调用方的结果说明": "Mô tả kết quả cho bên gọi",
+    "页码，从一开始": "Số trang, bắt đầu từ 1",
+    "预览和试发的顶层展示变量，支持自定义名称，不改变投递身份": "Biến hiển thị cấp trên cho xem trước và gửi thử, hỗ trợ tên tùy chỉnh, không thay đổi danh tính gửi",
+    "默认消息发送目标": "Đích gửi tin nhắn mặc định",
+    "资源下载": "Tải tài nguyên",
+    "整理入库": "Sắp xếp vào thư viện",
+    "订阅": "Đăng ký theo dõi",
+    "站点": "Trang nguồn",
+    "媒体服务器": "Máy chủ media",
+    "手动处理": "Xử lý thủ công",
+    "插件": "Plugin",
+    "智能体": "Agent AI",
+    "其它": "Khác",
+    "当前订阅": "Đăng ký theo dõi hiện tại",
+    "已完成订阅": "Đăng ký theo dõi đã hoàn thành",
+    "下载历史": "Lịch sử tải xuống",
+    "成功整理历史": "Lịch sử sắp xếp thành công",
+    "插件通知示例": "Mẫu thông báo plugin",
+    "微信": "WeChat",
+    "飞书": "Feishu",
+    "钉钉": "DingTalk"
   },
   "message_patterns": [
     {
@@ -2294,6 +2505,1105 @@
     {
       "source": "实例 {instance_id} 不存在或已处于停用状态",
       "target": "Thể hiện {instance_id} không tồn tại hoặc đã ở trạng thái tắt"
+    },
+    {
+      "source": "{title} 已入库",
+      "target": "{title} đã vào thư viện"
+    },
+    {
+      "source": "{title} 开始下载",
+      "target": "{title} bắt đầu tải"
+    },
+    {
+      "source": "{title} 已添加订阅",
+      "target": "{title} đã thêm đăng ký theo dõi"
+    },
+    {
+      "source": "{title} 已完成{detail}",
+      "target": "{title} đã hoàn thành{detail}"
+    },
+    {
+      "source": "{title} 下载完成",
+      "target": "{title} tải xong"
+    },
+    {
+      "source": "{title} 整理失败",
+      "target": "{title} sắp xếp thất bại"
+    },
+    {
+      "source": "{title} 下载失败",
+      "target": "{title} tải thất bại"
     }
-  ]
+  ],
+  "settings": {
+    "ACCESS_TOKEN_EXPIRE_MINUTES": {
+      "description": "Thời gian hết hạn của token truy cập"
+    },
+    "ACOUSTID_API_KEY": {
+      "description": "API Key ứng dụng AcoustID, dùng để tra cứu dấu vân tay Chromaprint của audio cục bộ"
+    },
+    "AGENT_BACKGROUND_DEFER_SECONDS": {
+      "description": "Số giây tối đa các dịch vụ nền không quan trọng nhường khi đang tương tác; 0 là không nhường và không tạm dừng tác vụ đã bắt đầu"
+    },
+    "AGENT_INTERACTIVE_PRIORITY": {
+      "description": "Dành dung lượng thực thi riêng cho trợ lý tương tác và để các dịch vụ nền không quan trọng mới khởi động nhường trong giới hạn"
+    },
+    "AGENT_LLM_TIMEOUT": {
+      "description": "Tổng thời gian chờ tối đa (giây) cho một yêu cầu mô hình của Agent, gồm cả thử lại của nhà cung cấp; 0 là không giới hạn"
+    },
+    "AI_AGENT_ENABLE": {
+      "description": "Công tắc bật/tắt Agent AI"
+    },
+    "AI_AGENT_GLOBAL": {
+      "description": "Agent AI toàn cục"
+    },
+    "AI_AGENT_HIDE_ENTRY": {
+      "description": "Có ẩn lối vào trợ lý toàn cục ở giao diện hay không"
+    },
+    "AI_AGENT_JOB_INTERVAL": {
+      "description": "Khoảng thời gian kiểm tra tác vụ theo lịch của Agent AI (giờ); 0 là tắt, mặc định 24 giờ"
+    },
+    "AI_AGENT_KNOWLEDGE_ENABLE": {
+      "description": "Có cho phép Agent dùng công cụ kiến thức trung tâm của MoviePilot Server hay không"
+    },
+    "AI_AGENT_OUTPUT_LANGUAGE": {
+      "description": "Ngôn ngữ đầu ra của trợ lý tích hợp; mặc định tiếng Trung giản thể"
+    },
+    "AI_AGENT_PET": {
+      "description": "Hình đại diện trợ lý mặc định theo định dạng pluginID:avatarKey; để trống dùng robot tích hợp; lựa chọn cá nhân của người dùng được ưu tiên"
+    },
+    "AI_AGENT_RETRY_TRANSFER": {
+      "description": "Công tắc để Agent AI tự thử lại các bản ghi sắp xếp thất bại"
+    },
+    "AI_AGENT_VERBOSE": {
+      "description": "Chế độ chi tiết của Agent AI; khi bật sẽ trả lời kèm quá trình gọi công cụ"
+    },
+    "AI_RECOMMEND_ENABLED": {
+      "description": "Có bật gợi ý AI hay không"
+    },
+    "AI_RECOMMEND_MAX_ITEMS": {
+      "description": "Giới hạn số mục gợi ý AI"
+    },
+    "AI_RECOMMEND_USER_PREFERENCE": {
+      "description": "Sở thích người dùng cho gợi ý AI"
+    },
+    "ALIPAN_APP_ID": {
+      "description": "Mã ứng dụng nền tảng mở Aliyun Drive"
+    },
+    "ALIPAN_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Có kiểm tra thời gian sửa thư mục khi so sánh ảnh chụp Aliyun Drive hay không (mặc định tắt, vì thời gian thư mục Aliyun Drive không cập nhật khi file con thay đổi)"
+    },
+    "ALLOWED_HOSTS": {
+      "description": "Nguồn cross-origin được phép; với \"*\" yêu cầu cross-origin của trình duyệt không kèm thông tin xác thực, hãy liệt kê nguồn cụ thể nếu cần gửi Cookie cross-origin"
+    },
+    "AMLL_BASE_URL": {
+      "description": "Địa chỉ API lời bài hát AMLL TTML; có thể trỏ tới bản tự dựng tương thích API gốc"
+    },
+    "ANIME_GENREIDS": {
+      "description": "genre_ids phân loại anime truyền hình"
+    },
+    "API_DOCS_ENABLE": {
+      "description": "Có mở tài liệu API hay không; mở /docs, /redoc và /api/v1/openapi.json, chiếm khoảng 20–30MB bộ nhớ thường trú sau lần tạo đầu tiên, thay đổi có hiệu lực ngay"
+    },
+    "API_TOKEN": {
+      "description": "Khóa API; cần thay đổi"
+    },
+    "API_TOKEN_LABEL": {
+      "description": "Nhãn tùy chọn cho API_TOKEN toàn cục, dùng để xác định bên gọi MCP và ghi nhật ký kiểm tra"
+    },
+    "API_V1_STR": {
+      "description": "Đường dẫn API"
+    },
+    "API_WORKERS": {
+      "description": "Số tiến trình worker của dịch vụ API. Nhóm kết nối theo từng tiến trình, mỗi worker giữ một nhóm riêng, và kiểm tra hạn mức kết nối cơ sở dữ liệu nhân theo giá trị này. Lưu ý: chương trình chính hiện khởi động một tiến trình (workers của uvicorn.Config chỉ áp dụng ở đường supervisor đa tiến trình); trước khi tăng cần xử lý việc bộ lập lịch chạy lặp trong mỗi worker"
+    },
+    "APP_DOMAIN": {
+      "description": "Tên miền theo định dạng https://movie-pilot.org"
+    },
+    "APP_RESOURCE_SEARCH_ENABLE": {
+      "description": "App có bật tìm kiếm tài nguyên và tính năng trang nguồn hay không; khi tắt, ứng dụng khách ẩn trang nguồn, tìm kiếm tài nguyên, cài đặt tìm kiếm và lối vào tải xuống ở trang Thêm"
+    },
+    "ASYNC_FILE_QUEUE_SIZE": {
+      "description": "Dung lượng hàng đợi nhật ký file bất đồng bộ"
+    },
+    "ASYNC_FILE_WORKERS": {
+      "description": "Giữ để tương thích phân tích cấu hình cũ; nhật ký file trong môi trường coroutine nay do một writer hàng đợi giới hạn duy nhất xử lý."
+    },
+    "AUDIO_INPUT_API_KEY": {
+      "description": "Khóa API đầu vào audio"
+    },
+    "AUDIO_INPUT_BASE_URL": {
+      "description": "URL cơ sở đầu vào audio"
+    },
+    "AUDIO_INPUT_LANGUAGE": {
+      "description": "Ngôn ngữ nhận diện đầu vào audio"
+    },
+    "AUDIO_INPUT_MODEL": {
+      "description": "Mô hình đầu vào audio"
+    },
+    "AUDIO_INPUT_PROVIDER": {
+      "description": "Nhà cung cấp đầu vào audio: openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_API_KEY": {
+      "description": "Khóa API đầu ra audio"
+    },
+    "AUDIO_OUTPUT_BASE_URL": {
+      "description": "URL cơ sở đầu ra audio"
+    },
+    "AUDIO_OUTPUT_INCLUDE_TEXT": {
+      "description": "Khi trả lời bằng giọng nói có kèm nội dung văn bản hay không"
+    },
+    "AUDIO_OUTPUT_MODEL": {
+      "description": "Mô hình đầu ra audio"
+    },
+    "AUDIO_OUTPUT_PROVIDER": {
+      "description": "Nhà cung cấp đầu ra audio: openai/openai_chat_audio/mimo/minimax"
+    },
+    "AUDIO_OUTPUT_VOICE": {
+      "description": "Giọng nói/người đọc đầu ra audio"
+    },
+    "AUTH_SITE": {
+      "description": "Trang nguồn xác thực người dùng"
+    },
+    "AUTO_UPDATE_RESOURCE": {
+      "description": "Kiểm tra gói tài nguyên trang nguồn ở nền; sau khi xác nhận, trình khởi chạy áp dụng trước khi chạy tiến trình"
+    },
+    "AUXILIARY_AUTH_ENABLE": {
+      "description": "Xác thực phụ trợ, cho phép xác thực qua dịch vụ ngoài, đăng nhập một lần và tự tạo người dùng"
+    },
+    "BANGUMI_API_DOMAIN": {
+      "description": "Địa chỉ proxy API Bangumi; để trống dùng địa chỉ chính thức"
+    },
+    "BANGUMI_IMAGE_DOMAIN": {
+      "description": "Địa chỉ proxy hình ảnh Bangumi; khi có giá trị, tên miền hình chính thức trong phản hồi được thay bằng địa chỉ này, để trống thì điểm cuối proxy của backend tải trực tiếp hình gốc"
+    },
+    "BANGUMI_PROXY_ENABLE": {
+      "description": "Có bật proxy dữ liệu và hình ảnh Bangumi hay không"
+    },
+    "BATCH_WRITE_SIZE": {
+      "description": "Số dòng nhật ký tối đa mỗi lần ghi nhật ký file theo lô"
+    },
+    "BIG_MEMORY_MODE": {
+      "description": "Chế độ bộ nhớ lớn"
+    },
+    "BROWSER_EMULATION": {
+      "description": "Loại giả lập: cloakbrowser hoặc flaresolverr; giá trị khác được xử lý như cloakbrowser"
+    },
+    "BTRFS_FSID_DEDUP": {
+      "description": "Có bật khử trùng dung lượng subvolume Btrfs FSID hay không (chỉ Linux amd64/arm64)"
+    },
+    "CACHE_BACKEND_TYPE": {
+      "description": "Loại bộ nhớ đệm; hỗ trợ cachetools và redis, mặc định cachetools"
+    },
+    "CACHE_BACKEND_URL": {
+      "description": "Chuỗi kết nối bộ nhớ đệm; chỉ cần cho bộ nhớ đệm ngoài (như Redis, Memcached), hỗ trợ URL Redis Unix Socket"
+    },
+    "CACHE_REDIS_MAXMEMORY": {
+      "description": "Giới hạn bộ nhớ tối đa của bộ nhớ đệm Redis; khi chưa cấu hình là \"1024mb\" nếu bật chế độ bộ nhớ lớn và \"256mb\" nếu tắt"
+    },
+    "CACHE_REDIS_MAX_CONNECTIONS": {
+      "description": "Số kết nối tối đa mỗi nhóm Redis; nhóm bất đồng bộ áp dụng giới hạn này theo từng vòng lặp sự kiện"
+    },
+    "CACHE_REDIS_POOL_TIMEOUT": {
+      "description": "Thời gian chờ kết nối khả dụng khi nhóm Redis cạn (giây)"
+    },
+    "CLOAKBROWSER_CLOSE_TIMEOUT": {
+      "description": "Thời gian chờ đóng CloakBrowser (giây); quá hạn sẽ thu hồi cưỡng bức cây tiến trình này, mặc định 5 giây"
+    },
+    "CLOAKBROWSER_HUMANIZE": {
+      "description": "CloakBrowser có bật nhập liệu giống người hay không"
+    },
+    "CLOAKBROWSER_HUMAN_PRESET": {
+      "description": "Cấu hình sẵn nhập liệu giống người của CloakBrowser: default hoặc careful"
+    },
+    "CLOAKBROWSER_MAX_CONCURRENCY": {
+      "description": "Giới hạn số thể hiện CloakBrowser sống đồng thời, mặc định 3; trước khi tăng cần xác nhận hạn mức đồng thời được cấp phép"
+    },
+    "CLOAKBROWSER_OPERATION_TIMEOUT": {
+      "description": "Số giây tối đa cho khởi động CloakBrowser và một thao tác gốc; quá hạn thu hồi thể hiện, mặc định 120 giây"
+    },
+    "CLOAKBROWSER_QUEUE_TIMEOUT": {
+      "description": "Số giây tối đa chờ suất thể hiện CloakBrowser, mặc định 60 giây"
+    },
+    "COMMUNITY_MEDALS_ENABLE": {
+      "description": "Huy chương cộng đồng: khi tắt không truy vấn công tắc máy chủ và không tải danh sách huy chương; khi bật vẫn cần máy chủ MoviePilot mở tính năng này"
+    },
+    "CONFIG_DIR": {
+      "description": "Thư mục file cấu hình"
+    },
+    "COOKIECLOUD_AUTH_HEADER": {
+      "description": "Giá trị X-CookieCloud-Auth kỳ vọng của điểm cuối tải lên cục bộ CookieCloud; để trống là không kiểm tra"
+    },
+    "COOKIECLOUD_BLACKLIST": {
+      "description": "Danh sách đen đồng bộ CookieCloud; nhiều tên miền cách nhau bằng dấu phẩy"
+    },
+    "COOKIECLOUD_ENABLE_LOCAL": {
+      "description": "CookieCloud có khởi động dịch vụ cục bộ hay không"
+    },
+    "COOKIECLOUD_HOST": {
+      "description": "Địa chỉ máy chủ CookieCloud"
+    },
+    "COOKIECLOUD_INTERVAL": {
+      "description": "Khoảng thời gian đồng bộ CookieCloud (phút)"
+    },
+    "COOKIECLOUD_KEY": {
+      "description": "KEY người dùng CookieCloud"
+    },
+    "COOKIECLOUD_PASSWORD": {
+      "description": "Mật khẩu mã hóa đầu cuối CookieCloud"
+    },
+    "CUSTOMIZE_WALLPAPER_API_URL": {
+      "description": "Địa chỉ API hình nền tùy chỉnh"
+    },
+    "DATA_CLEANUP_AGENT_CHAT_DAYS": {
+      "description": "Số ngày giữ lịch sử hội thoại Agent; 0 là không dọn"
+    },
+    "DATA_CLEANUP_AGENT_TASK_RUN_DAYS": {
+      "description": "Số ngày giữ lịch sử chạy tác vụ theo lịch của Agent; 0 là không dọn"
+    },
+    "DATA_CLEANUP_DOWNLOAD_FAILURE_DAYS": {
+      "description": "Số ngày giữ bản ghi thời gian chờ sau tải thất bại; 0 là không dọn"
+    },
+    "DATA_CLEANUP_DOWNLOAD_HISTORY_DAYS": {
+      "description": "Số ngày giữ bảng lịch sử tải xuống; 0 là không dọn"
+    },
+    "DATA_CLEANUP_ENABLE": {
+      "description": "Có bật dọn bảng dữ liệu theo lịch hay không"
+    },
+    "DATA_CLEANUP_MESSAGE_DAYS": {
+      "description": "Số ngày giữ bảng tin nhắn; 0 là không dọn"
+    },
+    "DATA_CLEANUP_OUTBOX_COMPLETED_DAYS": {
+      "description": "Số ngày giữ bản ghi Outbox đã hoàn thành; 0 là không dọn"
+    },
+    "DATA_CLEANUP_OUTBOX_DEAD_DAYS": {
+      "description": "Số ngày giữ bản ghi thư chết Outbox; 0 là không dọn"
+    },
+    "DATA_CLEANUP_SITE_USERDATA_DAYS": {
+      "description": "Số ngày giữ bảng dữ liệu người dùng trang nguồn; 0 là không dọn"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_DAYS": {
+      "description": "Số ngày giữ các vòng đăng ký theo dõi đã kết thúc khác; 0 là không dọn"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_ACTIVITY_EMPTY_DAYS": {
+      "description": "Số ngày giữ các vòng đăng ký theo dõi chạy trống; 0 là không dọn"
+    },
+    "DATA_CLEANUP_SUBSCRIBE_HISTORY_DAYS": {
+      "description": "Số ngày giữ lịch sử hoàn thành đăng ký theo dõi; 0 là không dọn"
+    },
+    "DATA_CLEANUP_TRANSFER_HISTORY_DAYS": {
+      "description": "Số ngày giữ bảng lịch sử sắp xếp; 0 là không dọn"
+    },
+    "DB_ASYNC_FALLBACK_LIMIT": {
+      "description": "Hạn mức kết nối đồng thời toàn cục dùng chung cho các vòng lặp sự kiện không pooled (vòng lặp tạm). Đường pooled do chính nhóm kết nối giới hạn; mục này chỉ bổ sung áp lực ngược cho đường dự phòng NullPool để đợt bùng phát trên vòng lặp tạm không tăng vô hạn nữa. Thực tế các vòng lặp feishu/discord thường trú không truy cập cơ sở dữ liệu, chỉ vài lời gọi dự phòng của plugin và bộ lập lịch đi đường này nên giá trị không cần lớn — nó tính trực tiếp vào tổng hạn mức kết nối"
+    },
+    "DB_ASYNC_MAX_OVERFLOW": {
+      "description": "Số kết nối tràn của nhóm kết nối bất đồng bộ (mỗi vòng lặp sự kiện pooled)"
+    },
+    "DB_ASYNC_POOL_SIZE": {
+      "description": "Kích thước nhóm kết nối bất đồng bộ (mỗi vòng lặp sự kiện pooled)"
+    },
+    "DB_ASYNC_POOL_TYPE": {
+      "description": "Loại nhóm kết nối bất đồng bộ: QueuePool / NullPool. Với NullPool mỗi phiên bất đồng bộ giữ một kết nối vật lý, không tái sử dụng và không giới hạn, đợt bùng phát có thể vượt thẳng max_connections của PostgreSQL (TooManyConnectionsError), hoặc gây treo lâu trên SQLite do tranh chấp ghi WAL. Mặc định QueuePool: chỉ vòng lặp sự kiện chính thường trú được pooled, các vòng lặp khác tự dự phòng NullPool, tránh tái sử dụng kết nối chéo vòng lặp. Gặp vấn đề tương thích có thể đặt NullPool để về hành vi cũ."
+    },
+    "DB_BACKUP_CRON": {
+      "description": "Biểu thức Cron cho sao lưu theo lịch; để trống không đăng ký tác vụ theo lịch"
+    },
+    "DB_BACKUP_ENABLE": {
+      "description": "Có bật sao lưu tự động cơ sở dữ liệu chương trình chính hay không"
+    },
+    "DB_BACKUP_MAX_COUNT": {
+      "description": "Số bản sao lưu cục bộ tối đa giữ lại; 0 là không dọn theo số lượng"
+    },
+    "DB_BACKUP_ON_UPGRADE": {
+      "description": "Khi cơ sở dữ liệu hiện có cần di chuyển, tạo điểm khôi phục trước khi thay đổi cấu trúc"
+    },
+    "DB_BACKUP_PATH": {
+      "description": "Thư mục gốc sao lưu; chưa cấu hình thì dùng CONFIG_PATH/database_backup"
+    },
+    "DB_BACKUP_RETENTION_DAYS": {
+      "description": "Số ngày giữ sao lưu cục bộ; 0 là không dọn theo thời gian"
+    },
+    "DB_CONNECT_ARGS": {
+      "description": "Tham số kết nối cấp trình điều khiển truyền qua connect_args của create_engine/create_async_engine. Ví dụ asyncpg qua chế độ giao dịch PgBouncer cần {\"statement_cache_size\": 0}"
+    },
+    "DB_ECHO": {
+      "description": "Có in câu lệnh SQL ra bảng điều khiển hay không; mặc định tắt"
+    },
+    "DB_POOL_PRE_PING": {
+      "description": "Có ping trước khi lấy kết nối hay không"
+    },
+    "DB_POOL_RECYCLE": {
+      "description": "Thời gian tái chế kết nối cơ sở dữ liệu (giây)"
+    },
+    "DB_POOL_TIMEOUT": {
+      "description": "Thời gian chờ lấy kết nối từ nhóm cơ sở dữ liệu (giây)"
+    },
+    "DB_POOL_TYPE": {
+      "description": "Loại nhóm kết nối cơ sở dữ liệu: QueuePool, NullPool"
+    },
+    "DB_POSTGRESQL_DATABASE": {
+      "description": "Tên cơ sở dữ liệu PostgreSQL"
+    },
+    "DB_POSTGRESQL_HOST": {
+      "description": "Địa chỉ máy chủ PostgreSQL"
+    },
+    "DB_POSTGRESQL_MAX_OVERFLOW": {
+      "description": "Số kết nối tràn của nhóm PostgreSQL"
+    },
+    "DB_POSTGRESQL_PASSWORD": {
+      "description": "Mật khẩu PostgreSQL"
+    },
+    "DB_POSTGRESQL_POOL_SIZE": {
+      "description": "Kích thước nhóm kết nối PostgreSQL"
+    },
+    "DB_POSTGRESQL_PORT": {
+      "description": "Cổng PostgreSQL; dùng Unix Socket có thể để trống"
+    },
+    "DB_POSTGRESQL_USERNAME": {
+      "description": "Tên người dùng PostgreSQL"
+    },
+    "DB_SQLITE_MAX_OVERFLOW": {
+      "description": "Số kết nối tràn của nhóm SQLite"
+    },
+    "DB_SQLITE_POOL_SIZE": {
+      "description": "Kích thước nhóm kết nối SQLite"
+    },
+    "DB_TIMEOUT": {
+      "description": "Thời gian chờ kết nối cơ sở dữ liệu (giây), mặc định 60 giây"
+    },
+    "DB_TYPE": {
+      "description": "Loại cơ sở dữ liệu; hỗ trợ sqlite và postgresql, mặc định sqlite"
+    },
+    "DB_WAL_ENABLE": {
+      "description": "Có bật chế độ WAL hay không; chỉ SQLite, mặc định bật"
+    },
+    "DEBUG": {
+      "description": "Có ở chế độ gỡ lỗi hay không"
+    },
+    "DEFAULT_SUB": {
+      "description": "Thêm hậu tố .default cho phụ đề mặc định được chỉ định"
+    },
+    "DEPRECATION_ENABLED": {
+      "description": "Mã định danh lỗi thời được tạm cho phép, cách nhau bằng dấu phẩy; chỉ hiệu lực với API đã vào giai đoạn ngừng dùng, để quan sát bên phụ thuộc thật"
+    },
+    "DEV": {
+      "description": "Có ở chế độ phát triển hay không"
+    },
+    "DOH_DOMAINS": {
+      "description": "Danh sách tên miền phân giải bằng DOH"
+    },
+    "DOH_ENABLE": {
+      "description": "Có bật phân giải tên miền DOH hay không"
+    },
+    "DOH_RESOLVERS": {
+      "description": "Danh sách máy chủ phân giải DOH"
+    },
+    "DOWNLOAD_SUBTITLE": {
+      "description": "Tải phụ đề của trang nguồn"
+    },
+    "DOWNLOAD_TMPEXT": {
+      "description": "Hậu tố file tạm của trình tải"
+    },
+    "EMPTY_RESULT_CACHE_TTL": {
+      "description": "Thời gian hết hạn riêng (giây) của bộ nhớ đệm kết quả trống TMDB; cần dài hơn khoảng làm mới đăng ký theo dõi RSS để mỗi vòng không xác nhận lại cùng các kết quả không trúng, đồng thời phản hồi trống sinh ra khi sự cố tự khôi phục trong vài giờ"
+    },
+    "ENCODING_DETECTION_MIN_CONFIDENCE": {
+      "description": "Ngưỡng độ tin cậy tối thiểu khi dò mã hóa"
+    },
+    "ENCODING_DETECTION_PERFORMANCE_MODE": {
+      "description": "Có bật chế độ hiệu năng cho dò mã hóa hay không"
+    },
+    "FANART_API_KEY": {
+      "description": "Khóa truy cập API Fanart"
+    },
+    "FANART_ENABLE": {
+      "description": "Công tắc Fanart"
+    },
+    "FANART_LANG": {
+      "description": "Ngôn ngữ Fanart"
+    },
+    "FEISHU_ADMINS": {
+      "description": "Danh sách Open ID quản trị viên Feishu, cách nhau bằng dấu phẩy"
+    },
+    "FEISHU_APP_ID": {
+      "description": "App ID ứng dụng Feishu"
+    },
+    "FEISHU_APP_SECRET": {
+      "description": "App Secret ứng dụng Feishu"
+    },
+    "FEISHU_CHAT_ID": {
+      "description": "Chat ID nhóm nhận mặc định của Feishu"
+    },
+    "FEISHU_ENCRYPT_KEY": {
+      "description": "Key mã hóa sự kiện Feishu"
+    },
+    "FEISHU_OPEN_ID": {
+      "description": "Open ID người dùng nhận mặc định của Feishu"
+    },
+    "FEISHU_VERIFICATION_TOKEN": {
+      "description": "Token kiểm chứng sự kiện Feishu"
+    },
+    "FLARESOLVERR_URL": {
+      "description": "Địa chỉ dịch vụ FlareSolverr, ví dụ http://127.0.0.1:8191"
+    },
+    "FRONTEND_PATH": {
+      "description": "Đường dẫn tài nguyên giao diện"
+    },
+    "FS_PROXY_ENABLED": {
+      "description": "Thao tác file cục bộ có qua proxy tiến trình con có thể giết cưỡng bức hay không. Khi mount FUSE/mạng rơi vào trạng thái \"yêu cầu không bao giờ trả về\", các lời gọi như stat/listdir treo vĩnh viễn, Python không thể ngắt lời gọi hệ thống đã phát ra cũng không giết được luồng nên luồng bị chặn không thu hồi được. Qua tiến trình con, quá hạn có thể SIGKILL thu hồi thật, biến lỗi dạng chặn thành lỗi dạng sập (OSError) mà các tầng đã xử lý được. Gặp vấn đề tương thích có thể tắt để về gọi trực tiếp."
+    },
+    "FS_PROXY_STALL_TIMEOUT": {
+      "description": "Số giây tối đa giữa hai lần báo tiến độ khi sao chép file lớn. Proxy báo tiến độ mỗi giây làm nhịp tim nên ngưỡng này xác định \"truyền không tiến triển chút nào\" chứ không phải \"truyền chậm\"; sao chép file vài giờ cũng không bị giết nhầm"
+    },
+    "FS_PROXY_TIMEOUT": {
+      "description": "Thời gian chờ (giây) cho một thao tác cục bộ nhanh (stat/listdir/xóa/đổi tên); quá hạn coi như mount không phản hồi và thu hồi tiến trình proxy"
+    },
+    "GITHUB_PROXY": {
+      "description": "Máy chủ proxy GitHub, định dạng: https://mirror.ghproxy.com/"
+    },
+    "GITHUB_TOKEN": {
+      "description": "GitHub Token để Agent gửi Issue/PR và truy cập API; bản gốc chỉ giữ trong cấu hình chạy phía máy chủ"
+    },
+    "GLOBAL_IMAGE_CACHE": {
+      "description": "Bộ nhớ đệm hình ảnh toàn cục; lưu hình media về cục bộ"
+    },
+    "GLOBAL_IMAGE_CACHE_DAYS": {
+      "description": "Số ngày giữ bộ nhớ đệm hình ảnh toàn cục"
+    },
+    "HOST": {
+      "description": "Địa chỉ lắng nghe API"
+    },
+    "IMAGE_PROXY_ALLOWED_PRIVATE_RANGES": {
+      "description": "Dải IP/CIDR không công cộng mà proxy hình ảnh được truy cập; mặc định không cho phép bất kỳ kết quả phân giải không công cộng nào"
+    },
+    "LLM_API_KEY": {
+      "description": "Khóa API LLM"
+    },
+    "LLM_API_PROTOCOL": {
+      "description": "Giao thức API tương thích OpenAI: auto (tự động) / chat_completions / responses"
+    },
+    "LLM_BASE_URL": {
+      "description": "URL cơ sở LLM (cho điểm cuối API tùy chỉnh)"
+    },
+    "LLM_BASE_URL_PRESET": {
+      "description": "Mã cấu hình sẵn Base URL LLM, phân biệt danh mục mô hình dưới cùng Base URL"
+    },
+    "LLM_MAX_CONTEXT_TOKENS": {
+      "description": "Số Token ngữ cảnh tối đa của LLM (K), dùng dự phòng khi thiếu danh mục và làm giới hạn người dùng cho điểm cuối tương thích không khớp"
+    },
+    "LLM_MAX_ITERATIONS": {
+      "description": "Số vòng lặp tối đa của LLM"
+    },
+    "LLM_MAX_TOOLS": {
+      "description": "Số công cụ tối đa của middleware chọn công cụ LLM; 0 là tắt middleware chọn công cụ"
+    },
+    "LLM_MEMORY_RETENTION_DAYS": {
+      "description": "Số ngày giữ bộ nhớ trong RAM"
+    },
+    "LLM_MODEL": {
+      "description": "Tên mô hình LLM"
+    },
+    "LLM_PROVIDER": {
+      "description": "Nhà cung cấp LLM (hỗ trợ các hãng lớn tích hợp và điểm cuối tương thích OpenAI / Anthropic chung)"
+    },
+    "LLM_SUPPORT_AUDIO_INPUT": {
+      "description": "Có bật đầu vào audio hay không; khi bật, giọng nói người dùng được chuyển thành văn bản trước khi vào Agent"
+    },
+    "LLM_SUPPORT_AUDIO_OUTPUT": {
+      "description": "Có bật đầu ra audio hay không; khi bật, Agent có thể gửi trả lời giọng nói trên kênh được hỗ trợ"
+    },
+    "LLM_SUPPORT_IMAGE_INPUT": {
+      "description": "LLM có hỗ trợ đầu vào hình ảnh hay không; khi bật, hình trong tin nhắn được gửi cho mô hình dạng đầu vào đa phương thức"
+    },
+    "LLM_TEMPERATURE": {
+      "description": "Tham số nhiệt độ LLM; để trống không ghi đè mặc định của nhà cung cấp"
+    },
+    "LLM_THINKING_LEVEL": {
+      "description": "Chế độ/độ sâu suy nghĩ: off/auto/minimal/low/medium/high/max/xhigh; API tương thích OpenAI giữ max/xhigh, chỉ hạ cấp theo khả năng mô hình đã biết"
+    },
+    "LLM_TOOL_TIMEOUT": {
+      "description": "Thời gian chờ gọi công cụ LLM (giây)"
+    },
+    "LLM_USER_AGENT": {
+      "description": "User-Agent cho yêu cầu API tương thích OpenAI của LLM"
+    },
+    "LLM_USE_PROXY": {
+      "description": "Lời gọi LLM có dùng proxy hệ thống hay không"
+    },
+    "LLM_VERBOSE": {
+      "description": "Có bật nhật ký chi tiết hay không"
+    },
+    "LLM_WEB_SEARCH_MODE": {
+      "description": "Chế độ tìm kiếm web: local (cục bộ) / builtin (phía máy chủ mô hình) / auto (tự động) / disabled (tắt)"
+    },
+    "LOCAL_EXISTS_SEARCH": {
+      "description": "Công tắc kiểm tra tài nguyên đã có trong thư viện media cục bộ hay chưa"
+    },
+    "LOG_BACKUP_COUNT": {
+      "description": "Số file sao lưu cuốn chiếu giữ cho mỗi loại nhật ký"
+    },
+    "LOG_CONSOLE_FORMAT": {
+      "description": "Định dạng nhật ký bảng điều khiển"
+    },
+    "LOG_FILE_FORMAT": {
+      "description": "Định dạng nhật ký file"
+    },
+    "LOG_LEVEL": {
+      "description": "Mức nhật ký toàn cục"
+    },
+    "LOG_MAX_FILE_SIZE": {
+      "description": "Kích thước tối đa của một file nhật ký, đơn vị MB"
+    },
+    "LRCLIB_BASE_URL": {
+      "description": "Địa chỉ dịch vụ LRCLIB; có thể trỏ tới bản tự dựng tương thích API chính thức"
+    },
+    "LYRICS_BATCH_TIMEOUT": {
+      "description": "Tổng ngân sách (giây) cho truy vấn lời bài hát trực tuyến trong một lô lấy thông tin nhạc"
+    },
+    "LYRICS_PROVIDER_RETRY_MAX_WAIT": {
+      "description": "Khi thời gian chờ thử lại nhà cung cấp yêu cầu vượt giá trị này thì vào thời gian nguội, không chặn cả lô"
+    },
+    "MAX_SEARCH_NAME_LIMIT": {
+      "description": "Số tên tìm kiếm tối đa"
+    },
+    "MCP_API_TOKEN_WRITE_ENABLE": {
+      "description": "API_TOKEN toàn cục có được thực hiện thao tác ghi và đọc nhạy cảm qua điểm cuối MCP hay không; khi tắt, token toàn cục ở phía MCP chỉ đọc an toàn"
+    },
+    "MEDIASERVER_SYNC_INTERVAL": {
+      "description": "Khoảng thời gian đồng bộ máy chủ media (giờ)"
+    },
+    "MEDIA_RECOGNIZE_SHARE": {
+      "description": "Chia sẻ dữ liệu nhận diện media"
+    },
+    "MEDIA_RECOGNIZE_SHARE_API": {
+      "description": "Địa chỉ API nhận diện media chia sẻ; để trống mặc định ghép MP_SERVER_HOST + /recognize/share"
+    },
+    "MEMORY_GC_INTERVAL": {
+      "description": "Khoảng thời gian chủ động thu hồi bộ nhớ (phút); 0 là tắt"
+    },
+    "META_CACHE_EXPIRE": {
+      "description": "Thời hạn hiệu lực (giờ) của một mục bộ nhớ đệm nhận diện metadata; 0 là tự động"
+    },
+    "MODULE_ENABLE": {
+      "description": "Công tắc các module tích hợp không có cấu hình riêng; module không liệt kê mặc định bật."
+    },
+    "MONITOR_NETWORK_FAST_MODE": {
+      "description": "Cho phép hệ thống file mạng dùng chế độ nhanh (inotify). Một số bản FUSE (như CloudDrive2) phát thông báo nhân đúng cách nên chế độ nhanh dùng được và nhẹ cho backend mount hơn nhiều so với thăm dò stat mọi thư mục mỗi N giây; bật sau khi người dùng xác nhận"
+    },
+    "MONITOR_POLL_DELAY_NETWORK": {
+      "description": "Khoảng thời gian quét thăm dò (mili giây) cho hệ thống file mạng; 0 dùng mặc định tích hợp"
+    },
+    "MONITOR_RESCAN_DELAYS": {
+      "description": "Độ trễ từng vòng (giây) cho quét lại thư mục mới có trì hoãn, cách nhau bằng dấu phẩy, ví dụ \"30,120,600,1800\". Trên mount FUSE (như CloudDrive2) cây thư mục khổng lồ có thể mất hơn một phút mới hiện đủ nội dung; mặc định thêm hai vòng trễ dài chi phí rất thấp sau các cửa sổ 30/120 giây thường gặp để dự phòng; phân tích thất bại (như định dạng sai, số nguyên không dương) thì về mặc định và ghi nhật ký cảnh báo"
+    },
+    "MOVIEPILOT_AUTO_UPDATE": {
+      "description": "Tự kiểm tra phiên bản ổn định và nhắc nâng cấp; không tự tải hay cài đặt."
+    },
+    "MOVIEPILOT_SAFE_MODE": {
+      "description": "Chế độ an toàn; chỉ giữ API cốt lõi, bỏ qua mục khởi động mở rộng như plugin, bộ lập lịch, giám sát, lệnh và quy trình"
+    },
+    "MOVIEPILOT_UPDATE_DEV": {
+      "description": "Theo dõi nhánh phát triển khi Docker khởi động; CLI cục bộ chỉ mặc định chế độ DEV khi update thủ công."
+    },
+    "MOVIE_RENAME_FORMAT": {
+      "description": "Định dạng đổi tên phim"
+    },
+    "MP_SERVER_HOST": {
+      "description": "Địa chỉ máy chủ, tương ứng dự án https://github.com/jxxghp/MoviePilot-Server"
+    },
+    "MUSIC_ARTIST_CANONICAL_NAME": {
+      "description": "Có thống nhất nghệ sĩ và nghệ sĩ album theo tên chuẩn MusicBrainz trước khi sắp xếp nhạc hay không"
+    },
+    "MUSIC_ARTIST_NAME_FALLBACK": {
+      "description": "Chiến lược hiển thị tên thay thế khi tên chuẩn MusicBrainz không phải chữ Hán cũng không phải chữ Latinh: zh_then_latin ưu tiên tiếng Trung, latin_then_zh ưu tiên Latinh, none giữ tên chuẩn"
+    },
+    "MUSIC_COVER_FILE_PATTERNS": {
+      "description": "Quy tắc khớp bìa nhạc cùng thư mục, chọn theo thứ tự, cách nhau bằng dấu phẩy và không phân biệt hoa thường; để trống tắt bìa cục bộ"
+    },
+    "MUSIC_COVER_PROXY": {
+      "description": "Địa chỉ proxy bìa nhạc (khắc phục bìa không hiện khi không truy cập được coverartarchive.org; để trống dùng địa chỉ chính thức)"
+    },
+    "MUSIC_CUE_ENABLE": {
+      "description": "Có đọc CUE liên kết hay không; audio đã tách track có thể tắt để bỏ qua chỉ mục sai, album nguyên track nên giữ bật"
+    },
+    "MUSIC_ENABLE": {
+      "description": "Bật tính năng nhạc; khi tắt sẽ ẩn lối vào và cài đặt nhạc, dừng nghiệp vụ nhạc, truy cập trang nguồn thuần nhạc do MUSIC_SITE_ACCESS_ENABLE kiểm soát, giữ nguyên cấu hình và dữ liệu hiện có"
+    },
+    "MUSIC_LOCAL_COVER_ENABLE": {
+      "description": "Có sắp xếp kèm bìa nhạc cùng thư mục và dùng làm dự phòng nhúng khi bìa trực tuyến không khả dụng hay không"
+    },
+    "MUSIC_LYRICS_TO_SIMPLIFIED": {
+      "description": "Có chuyển nội dung lời bài hát ghi vào LRC/TXT sang tiếng Trung giản thể hay không; giữ trục thời gian, thẻ LRC và Lyricsfile nguồn"
+    },
+    "MUSIC_METADATA_TO_SIMPLIFIED": {
+      "description": "Có chuyển metadata nhạc chuẩn đã nhận diện như tiêu đề, nghệ sĩ, album sang tiếng Trung giản thể hay không"
+    },
+    "MUSIC_RELEASE_REGION_PRIORITY": {
+      "description": "Ưu tiên khu vực phát hành MusicBrainz, xếp cao xuống thấp theo mã hai chữ ISO 3166-1"
+    },
+    "MUSIC_RELEASE_SCRIPT_PRIORITY": {
+      "description": "Ưu tiên hệ chữ phát hành MusicBrainz, xếp cao xuống thấp theo mã bốn chữ ISO 15924"
+    },
+    "MUSIC_RENAME_FORMAT": {
+      "description": "Định dạng đổi tên nhạc"
+    },
+    "MUSIC_SITE_ACCESS_ENABLE": {
+      "description": "Có giữ truy cập trang nguồn thuần nhạc sau khi tắt tính năng nhạc hay không, dùng cho bảo trì trang nguồn như điểm danh và làm mới trạng thái tài khoản; mặc định tắt, không bật tìm kiếm, đăng ký theo dõi, tải hay sắp xếp nhạc"
+    },
+    "MUSIC_TRACK_MATCH": {
+      "description": "Cách căn track khi tự sắp xếp album nhạc: strict kiểm tra nghiêm ngặt, fallback_ignore_duration khi kiểm tra nghiêm ngặt thất bại thì bỏ qua thời lượng, ignore_duration bỏ qua kiểm tra thời lượng"
+    },
+    "NGINX_PORT": {
+      "description": "Cổng lắng nghe giao diện"
+    },
+    "NO_CACHE_SITE_KEY": {
+      "description": "Từ khóa tên miền của tài nguyên trang nguồn không lưu đệm, cách nhau bằng dấu phẩy; để trống lưu đệm mọi trang nguồn"
+    },
+    "OCR_HOST": {
+      "description": "Địa chỉ máy chủ OCR, dùng nhận diện mã xác thực trang nguồn"
+    },
+    "OPENLIST_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Có kiểm tra thời gian sửa thư mục khi so sánh ảnh chụp OpenList hay không"
+    },
+    "PACKAGE_CACHE_DAYS": {
+      "description": "Số ngày giữ bộ nhớ đệm tải gói pip/uv"
+    },
+    "PACKAGE_CACHE_ROOT": {
+      "description": "Thư mục gốc bộ nhớ đệm tải gói pip/uv; để trống dùng .cache dưới thư mục cấu hình"
+    },
+    "PASSKEY_NATIVE_ANDROID_ORIGIN": {
+      "description": "Origin android:apk-key-hash được phép cho ứng dụng khách Android Passkey gốc; cách nhau bằng dấu phẩy để luân chuyển danh tính ký"
+    },
+    "PASSKEY_NATIVE_HARMONY_ORIGIN": {
+      "description": "Origin WebAuthn được phép cho ứng dụng khách HarmonyOS Passkey gốc; cách nhau bằng dấu phẩy để luân chuyển danh tính ký"
+    },
+    "PASSKEY_NATIVE_INSTANCE_URLS": {
+      "description": "Lối vào thể hiện được phép cho Passkey gốc, cách nhau bằng dấu phẩy; APP_DOMAIN tự được thêm, điền thêm địa chỉ nội mạng hoặc đường dẫn con proxy ngược"
+    },
+    "PASSKEY_NATIVE_IOS_ORIGIN": {
+      "description": "Origin WebAuthn được phép cho ứng dụng khách iOS Passkey gốc; cách nhau bằng dấu phẩy để luân chuyển danh tính ký"
+    },
+    "PASSKEY_REQUIRE_UV": {
+      "description": "PassKey có bắt buộc xác minh người dùng (sinh trắc học...) hay không"
+    },
+    "PIP_PROXY": {
+      "description": "Trang gương pip, định dạng: https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple"
+    },
+    "PLAYWRIGHT_BROWSER_TYPE": {
+      "description": "Loại trình duyệt Playwright, công cụ trình duyệt của trợ lý và plugin dùng trực tiếp Playwright sẽ đọc"
+    },
+    "PLUGIN_AUTO_RELOAD": {
+      "description": "Có bật tải nóng plugin hay không"
+    },
+    "PLUGIN_INSTALL_FROM_RELEASE": {
+      "description": "Plugin mặc định ưu tiên cài tài sản Release; false cài trực tiếp file chỉ mục hiện tại, chọn phiên bản rõ ràng không bị ảnh hưởng"
+    },
+    "PLUGIN_LOCAL_REPO_PATHS": {
+      "description": "Thư mục kho plugin cục bộ, nhiều địa chỉ cách nhau bằng dấu phẩy"
+    },
+    "PLUGIN_MARKET": {
+      "description": "Địa chỉ kho chợ plugin, nhiều địa chỉ cách nhau bằng dấu phẩy, kết thúc bằng /"
+    },
+    "PLUGIN_RELEASE_TIMEOUT": {
+      "description": "Thời gian chờ yêu cầu (giây) cho mỗi điểm cuối metadata và tài sản Release của plugin, mặc định 30, phạm vi 1 đến 300"
+    },
+    "PLUGIN_STATISTIC_SHARE": {
+      "description": "Chia sẻ dữ liệu cài đặt plugin"
+    },
+    "PORT": {
+      "description": "Cổng lắng nghe API"
+    },
+    "PROJECT_NAME": {
+      "description": "Tên dự án"
+    },
+    "PROXY_HOST": {
+      "description": "Địa chỉ máy chủ proxy mạng"
+    },
+    "RCLONE_SNAPSHOT_CHECK_FOLDER_MODTIME": {
+      "description": "Có kiểm tra thời gian sửa thư mục khi so sánh ảnh chụp rclone hay không"
+    },
+    "RECOGNIZE_PLUGIN_FIRST": {
+      "description": "Ưu tiên dùng nhận diện phụ trợ"
+    },
+    "RECOGNIZE_SOURCE": {
+      "description": "Nguồn nhận diện media: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "RENAME_FORMAT_S0_NAMES": {
+      "description": "Tên thay thế S0 hỗ trợ khi đổi tên"
+    },
+    "REPO_GITHUB_TOKEN": {
+      "description": "Token GitHub của kho được chỉ định, nhiều kho cách nhau bằng dấu phẩy, định dạng: {user1}/{repo1}:ghp_****,{user2}/{repo2}:github_pat_****"
+    },
+    "RESOURCE_ACCESS_TOKEN_EXPIRE_SECONDS": {
+      "description": "Thời gian hết hạn RESOURCE_TOKEN"
+    },
+    "RESOURCE_SECRET_KEY": {
+      "description": "Khóa bí mật RESOURCE"
+    },
+    "RMT_AUDIOEXT": {
+      "description": "Hậu tố file track audio được hỗ trợ"
+    },
+    "RMT_LYRICSEXT": {
+      "description": "Hậu tố file lời bài hát được hỗ trợ"
+    },
+    "RMT_MEDIAEXT": {
+      "description": "Hậu tố file video được hỗ trợ"
+    },
+    "RMT_SUBEXT": {
+      "description": "Hậu tố file phụ đề được hỗ trợ"
+    },
+    "RUST_ACCEL": {
+      "description": "Công tắc tổng tăng tốc Rust; luôn bật trên runtime free-threaded"
+    },
+    "SCHEDULER_JOB_TIMEOUT": {
+      "description": "Thời gian chờ thực thi mặc định (giây) cho tác vụ lập lịch coroutine; 0 là không giới hạn và không chấm dứt cưỡng bức luồng đồng bộ"
+    },
+    "SCRAP_4K_BACKGROUND": {
+      "description": "Có lấy hình show4kbackground và movie4kbackground của Fanart hay không"
+    },
+    "SCRAP_FOLLOW_TMDB": {
+      "description": "Media mới đưa vào thư viện có theo thay đổi thông tin TMDB hay không"
+    },
+    "SCRAP_IMAGE_ALIAS": {
+      "description": "Có ghi file tên thay thế tương thích cho hình nền và hình thu nhỏ hay không; khi tắt mỗi hình chỉ ghi theo tên nguồn"
+    },
+    "SCRAP_SEASON_IMAGE_TO_ROOT": {
+      "description": "Hình mùa có ghi thêm vào thư mục gốc của loạt phim hay không; khi tắt chỉ ghi thư mục mùa, không dọn hình hiện có"
+    },
+    "SCRAP_SOURCE": {
+      "description": "Nguồn lấy thông tin phim: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic"
+    },
+    "SEARCH_MULTIPLE_NAME": {
+      "description": "Tìm kiếm nhiều tên"
+    },
+    "SEARCH_RESOURCE_PAGES": {
+      "description": "Số trang lấy khi tìm kiếm tài nguyên"
+    },
+    "SEARCH_SOURCE": {
+      "description": "Nguồn tìm kiếm media: themoviedb/douban/bangumi/anilist/imdb/musicbrainz/theaudiodb/doubanmusic, cách nhau bằng dấu phẩy"
+    },
+    "SECRET_KEY": {
+      "description": "Khóa bí mật"
+    },
+    "SECURITY_IMAGE_DOMAINS": {
+      "description": "Tên miền bộ nhớ đệm hình ảnh được phép"
+    },
+    "SECURITY_IMAGE_SUFFIXES": {
+      "description": "Hậu tố file hình ảnh được phép"
+    },
+    "SITEDATA_REFRESH_INTERVAL": {
+      "description": "Khoảng thời gian làm mới dữ liệu trang nguồn (giờ)"
+    },
+    "SITE_MESSAGE": {
+      "description": "Đọc và gửi tin nhắn trang nguồn"
+    },
+    "SITE_USER_AGENT": {
+      "description": "User-Agent mặc định của trang nguồn, dùng khi trang nguồn chưa cấu hình riêng; để trống dùng User-Agent mặc định toàn cục"
+    },
+    "SKILL_MARKET": {
+      "description": "Địa chỉ kho chợ kỹ năng, nhiều địa chỉ cách nhau bằng dấu phẩy"
+    },
+    "SUBSCRIBE_MODE": {
+      "description": "Chế độ đăng ký theo dõi"
+    },
+    "SUBSCRIBE_RSS_INTERVAL": {
+      "description": "Khoảng thời gian làm mới chế độ đăng ký theo dõi RSS (phút)"
+    },
+    "SUBSCRIBE_SEARCH": {
+      "description": "Công tắc tìm kiếm đăng ký theo dõi"
+    },
+    "SUBSCRIBE_SEARCH_INTERVAL": {
+      "description": "Khoảng thời gian tìm kiếm đăng ký theo dõi (giờ)"
+    },
+    "SUBSCRIBE_STATISTIC_SHARE": {
+      "description": "Chia sẻ dữ liệu đăng ký theo dõi"
+    },
+    "SUPERUSER": {
+      "description": "Tên người dùng quản trị viên cấp cao; trống khi V3 khởi động lần đầu, đặt ở trang khởi tạo"
+    },
+    "SUPERUSER_PASSWORD": {
+      "description": "Mật khẩu quản trị viên cấp cao không còn khởi tạo qua cấu hình triển khai, luôn lưu dạng băm trong cơ sở dữ liệu"
+    },
+    "TEMP_FILE_DAYS": {
+      "description": "Số ngày giữ file tạm"
+    },
+    "THEAUDIODB_API_KEY": {
+      "description": "API Key TheAudioDB; mặc định dùng V1 Key miễn phí công khai chính thức, có thể ghi đè bằng biến môi trường"
+    },
+    "TMDB_API_DOMAIN": {
+      "description": "Địa chỉ API TMDB"
+    },
+    "TMDB_API_KEY": {
+      "description": "Khóa truy cập API TMDB"
+    },
+    "TMDB_IMAGE_DOMAIN": {
+      "description": "Địa chỉ hình ảnh TMDB"
+    },
+    "TMDB_LOCALE": {
+      "description": "Ngôn ngữ metadata TMDB"
+    },
+    "TMDB_SCRAP_ORIGINAL_IMAGE": {
+      "description": "Khi lấy thông tin phim dùng hình TMDB ngôn ngữ gốc"
+    },
+    "TORRENT_TAG": {
+      "description": "Thẻ torrent"
+    },
+    "TRANSFER_COPY_TRY_REFLINK": {
+      "description": "Khi sao chép file cục bộ trên cùng ổ đĩa hỗ trợ ghi khi sao chép, ưu tiên thử liên kết tham chiếu (reflink / nhân bản). Nếu biết rõ hệ thống file bên dưới không hỗ trợ CoW, có thể tắt để bỏ qua dò tìm và sao chép toàn bộ nhằm tăng hiệu năng."
+    },
+    "TRANSFER_FAILURE_NOTIFICATION_AGGREGATION": {
+      "description": "Có gộp thông báo sắp xếp thất bại theo media hay không; khi tắt gửi từng thông báo"
+    },
+    "TRANSFER_MAX_FAILED_RETRIES": {
+      "description": "Số lần tự thử lại tối đa cho cùng đường dẫn nguồn khi sắp xếp tự động (giám sát thư mục, thăm dò trình tải) gặp bản ghi sắp xếp thất bại. Một sự cố thoáng qua (mạng chập chờn, TMDB gián đoạn ngắn, di chuyển thất bại) không nên khiến file mãi không được sắp xếp nên phải thử lại; nhưng file không bao giờ nhận diện được thử bao nhiêu cũng không thành công, chỉ lặp thông báo thất bại, nhập hàng loạt còn gây tràn, nên phải có giới hạn. Phạm vi 1-10; giá trị ngoài phạm vi hoặc không hợp lệ bị kẹp về biên và ghi cảnh báo: không hỗ trợ tắt thử lại cũng không thử vô hạn. Đếm về 0 khi sắp xếp thành công hoặc xóa bản ghi. Không liên quan là phiên bản mới cùng đường dẫn: khi kích thước nguồn của file đã sắp xếp thành công thay đổi thì luôn cho qua, overwrite_mode của chuỗi sắp xếp quyết định có ghi đè hay không"
+    },
+    "TRANSFER_SUCCESS_NOTIFICATION_AGGREGATION": {
+      "description": "Có gộp thông báo sắp xếp thành công của phim, truyền hình và nhạc theo lô hay không"
+    },
+    "TRANSFER_TASK_TIMEOUT": {
+      "description": "Thời gian chờ không nhịp tim trạng thái (phút) cho tác vụ sắp xếp đang chạy bị tiếp quản từ ngoài; 0 là tắt"
+    },
+    "TRANSFER_THREADS": {
+      "description": "Số luồng sắp xếp file"
+    },
+    "TVDB_V4_API_KEY": {
+      "description": "Khóa truy cập API TVDB"
+    },
+    "TVDB_V4_API_PIN": {
+      "description": "PIN đăng ký TVDB V4"
+    },
+    "TV_RENAME_FORMAT": {
+      "description": "Định dạng đổi tên phim truyền hình"
+    },
+    "TZ": {
+      "description": "Múi giờ"
+    },
+    "U115_APP_ID": {
+      "description": "Mã ứng dụng nền tảng mở 115 Cloud"
+    },
+    "U115_AUTH_SERVER": {
+      "description": "Địa chỉ máy chủ OAuth2 115"
+    },
+    "USAGE_STATISTIC_SHARE": {
+      "description": "Báo cáo thống kê phiên bản đã cài"
+    },
+    "VAPID_PRIVATE_KEY": {
+      "description": "Khóa riêng VAPID Web Push (khóa riêng P-256 mã hóa base64url); để trống dùng mặc định tích hợp khi chạy; cần cấu hình cặp với VAPID_PUBLIC_KEY"
+    },
+    "VAPID_PUBLIC_KEY": {
+      "description": "Khóa công khai VAPID Web Push (khóa công khai P-256 không nén mã hóa base64url); để trống dùng mặc định tích hợp khi chạy; cần cấu hình cặp với VAPID_PRIVATE_KEY"
+    },
+    "VAPID_SUBJECT": {
+      "description": "Chủ thể liên hệ VAPID Web Push (địa chỉ mailto: hoặc https://); để trống mặc định dùng email quản trị viên cấp cao"
+    },
+    "WALLPAPER": {
+      "description": "Nguồn hình nền: mặc định tmdb (cho trang đăng nhập và giao diện chính kính tối), chuỗi trống là không hình nền; còn hỗ trợ bing/mediaserver/customize/static"
+    },
+    "WALLPAPER_IMAGE_URL": {
+      "description": "Địa chỉ hình nền tĩnh; có thể dùng đường dẫn cục bộ giao diện truy cập được hoặc URL"
+    },
+    "WALLPAPER_ROTATION_INTERVAL": {
+      "description": "Khoảng thời gian luân chuyển hình nền (giây), mặc định 60; 0 là không luân chuyển"
+    },
+    "WORKFLOW_STATISTIC_SHARE": {
+      "description": "Chia sẻ dữ liệu quy trình"
+    },
+    "WRITE_TIMEOUT": {
+      "description": "Thời gian chờ ghi nhật ký, đơn vị giây"
+    },
+    "AIAgentConfig": {
+      "description": "Cấu hình Agent AI"
+    },
+    "AIAgentMcpServers": {
+      "description": "Cấu hình máy chủ MCP ngoài của Agent AI"
+    },
+    "AppPushCredentials": {
+      "description": "Trạng thái thông tin xác thực nội bộ cho kết nối tự động đẩy trung tâm App; cách ly theo địa chỉ dịch vụ, không phát qua cấu hình kênh thông báo"
+    },
+    "BestVersionFilterRuleGroups": {
+      "description": "Nhóm quy tắc lọc mặc định cho thay bản chất lượng cao hơn"
+    },
+    "ChannelSettings": {
+      "description": "Ảnh chụp cấu hình nguyên tử của kết nối kênh dùng chung, định tuyến thông báo và chính sách tương tác."
+    },
+    "ContentVariantRules": {
+      "description": "Từ khóa nhận diện biến thể nội dung (dạng nội dung độc lập như tập bổ sung, bản thuần thưởng thức, xem sớm, hậu trường)"
+    },
+    "CustomFilterRules": {
+      "description": "Quy tắc tùy chỉnh của người dùng"
+    },
+    "CustomIdentifiers": {
+      "description": "Từ khóa nhận diện tùy chỉnh"
+    },
+    "CustomReleaseGroups": {
+      "description": "Nhóm phát hành/nhóm phụ đề tùy chỉnh"
+    },
+    "Customization": {
+      "description": "Chỗ giữ chỗ tùy chỉnh"
+    },
+    "DanmakuBindings": {
+      "description": "Liên kết sửa thủ công và ánh xạ lệch thời gian giữa mục media và tập danmaku"
+    },
+    "DanmakuConfig": {
+      "description": "Cấu hình dịch vụ danmaku tương thích Dandanplay tùy chỉnh và chính sách bộ nhớ đệm; chứa thông tin xác thực upstream đã mã hóa, không phát cho người dùng thường"
+    },
+    "DefaultMovieSubscribeConfig": {
+      "description": "Quy tắc đăng ký theo dõi phim mặc định"
+    },
+    "DefaultMusicSubscribeConfig": {
+      "description": "Quy tắc đăng ký theo dõi nhạc mặc định"
+    },
+    "DefaultTvSubscribeConfig": {
+      "description": "Quy tắc đăng ký theo dõi truyền hình mặc định"
+    },
+    "Directories": {
+      "description": "Cấu hình thư mục"
+    },
+    "Downloaders": {
+      "description": "Cấu hình trình tải"
+    },
+    "EpisodeFormatRuleTable": {
+      "description": "Bảng từ quy tắc định vị số tập"
+    },
+    "FollowSubscribers": {
+      "description": "Người chia sẻ đăng ký theo dõi Follow"
+    },
+    "GithubAuth": {
+      "description": "Metadata ủy quyền thiết bị OAuth GitHub"
+    },
+    "IndexerSites": {
+      "description": "Phạm vi trang nguồn tìm kiếm"
+    },
+    "MediaClassificationPolicy": {
+      "description": "Chính sách phân loại tự động đa phương tiện và lịch sử giới hạn của nó"
+    },
+    "MediaRecognizeShareCount": {
+      "description": "Số lần nhận diện media chia sẻ thành công"
+    },
+    "MediaServerUserCredentials": {
+      "description": "Thông tin xác thực mã hóa nội bộ cho phát máy chủ media và đồng bộ phiên cấp người dùng; cách ly theo tên người dùng và tên máy chủ, không phát cho ứng dụng khách"
+    },
+    "MediaServers": {
+      "description": "Cấu hình máy chủ media"
+    },
+    "MountedLocalDiskDeleteEmptyDirs": {
+      "description": "Ổ cục bộ dạng mount có xóa thư mục trống hay không"
+    },
+    "MusicIndexerSites": {
+      "description": "Phạm vi trang nguồn tìm kiếm tài nguyên nhạc; để trống dùng mọi trang nguồn đã bật hỗ trợ nhạc"
+    },
+    "MusicRssSites": {
+      "description": "Phạm vi trang nguồn đăng ký theo dõi nhạc; để trống dùng mọi trang nguồn đã bật hỗ trợ nhạc"
+    },
+    "NativePasskeyInstanceUrls": {
+      "description": "Lối vào thể hiện khóa truy cập gốc quản trị viên đã xác nhận rõ trong App chính thức"
+    },
+    "NotificationClearBefore": {
+      "description": "Thời gian dọn trung tâm thông báo"
+    },
+    "NotificationSendTime": {
+      "description": "Thời gian gửi thông báo"
+    },
+    "NotificationSwitchs": {
+      "description": "Cài đặt công tắc cảnh thông báo"
+    },
+    "NotificationTemplates": {
+      "description": "Đối tượng mẫu văn bản thông báo; khóa là bốn cảnh thông báo, pluginMessage hoặc pluginMessage:<pluginID>, giá trị chỉ title/text/rich_message, bỏ qua thì kế thừa mặc định, chuỗi trống là xóa; ghi đè plugin gộp từng trường với pluginMessage; khi lưu phải kèm expected_revision"
+    },
+    "Notifications": {
+      "description": "Cấu hình thông báo tin nhắn"
+    },
+    "PluginFolders": {
+      "description": "Cấu hình nhóm thư mục plugin"
+    },
+    "PluginInstallReport": {
+      "description": "Thống kê cài đặt plugin"
+    },
+    "PluginInstances": {
+      "description": "Thể hiện chạy ảo của plugin dùng chung mã nguồn (đã di chuyển sang bảng riêng, khóa này giữ làm căn cứ khôi phục)"
+    },
+    "PluginInstancesImported": {
+      "description": "Dấu vân tay nội dung {instanceID: bản tóm tắt} của các mục trên khi nhập vào bảng riêng, dùng nhận diện mục được thêm hoặc viết lại sau khi khôi phục về phiên bản cũ, đồng thời tránh nhập lại bản sao người dùng đã xóa"
+    },
+    "RssSites": {
+      "description": "Phạm vi trang nguồn đăng ký theo dõi"
+    },
+    "ScrapingSwitchs": {
+      "description": "Cài đặt công tắc lấy thông tin phim"
+    },
+    "SearchFilterRuleGroups": {
+      "description": "Nhóm quy tắc lọc tìm kiếm mặc định"
+    },
+    "Storages": {
+      "description": "Cấu hình lưu trữ"
+    },
+    "SubscribeDefaultParams": {
+      "description": "Tham số mặc định đăng ký theo dõi"
+    },
+    "SubscribeFilterRuleGroups": {
+      "description": "Nhóm quy tắc lọc đăng ký theo dõi mặc định"
+    },
+    "SubscribeReport": {
+      "description": "Thống kê đăng ký theo dõi"
+    },
+    "SubscribeSearchStrategy": {
+      "description": "Chiến lược tìm kiếm bổ sung: smart mặc định, full toàn bộ, single_page chỉ trang đầu; thay bản chất lượng cao hơn luôn toàn bộ"
+    },
+    "TorrentsPriority": {
+      "description": "Quy tắc ưu tiên torrent"
+    },
+    "TransferExcludeWords": {
+      "description": "Từ chặn khi chuyển"
+    },
+    "UgreenSessionCache": {
+      "description": "Bộ nhớ đệm phiên đăng nhập video Ugreen"
+    },
+    "UserCustomCSS": {
+      "description": "CSS tùy chỉnh của người dùng"
+    },
+    "UserFilterRuleGroups": {
+      "description": "Nhóm quy tắc người dùng"
+    },
+    "UserInstalledPlugins": {
+      "description": "Plugin người dùng đã cài"
+    },
+    "UserSiteAuthParams": {
+      "description": "Tham số xác thực trang nguồn của người dùng"
+    }
+  },
+  "notifications": {
+    "templates": {
+      "organizeSuccess": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if season_episode %} {{ season_episode }}{% endif %} đã vào thư viện",
+        "text": "Loại: {{ type }}{% if category %}, danh mục: {{ category }}{% endif %}{% if type == \"音乐\" and artist %}\nNghệ sĩ: {{ artist }}{% endif %}{% if type == \"音乐\" and album %}\nAlbum: {{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\nChất lượng âm thanh: {{ audio_specs }}{% endif %}{% if resource_term %}, chất lượng: {{ resource_term }}{% endif %}{% if file_count is defined %}, tổng {{ file_count }} file{% endif %}{% if total_size %}, dung lượng: {{ total_size }}{% endif %}{% if err_msg %}, các file sau xử lý thất bại: {{ err_msg }}{% endif %}"
+      },
+      "downloadAdded": {
+        "title": "{{ title_year }}{% if track_number %} #{{ track_number }}{% endif %}{% if download_episodes %} {{ season_fmt }} {{ download_episodes }}{% else %}{{ season_episode }}{% endif %} bắt đầu tải",
+        "text": "{% if site_name %}Trang nguồn: {{ site_name }}{% endif %}{% if type == \"音乐\" and artist %}\nNghệ sĩ: {{ artist }}{% endif %}{% if type == \"音乐\" and album %}\nAlbum: {{ album }}{% endif %}{% if type == \"音乐\" and audio_specs %}\nChất lượng âm thanh: {{ audio_specs }}{% endif %}{% if resource_term %}\nChất lượng: {{ resource_term }}{% endif %}{% if size %}\nDung lượng: {{ size }}{% endif %}{% if torrent_title %}\nTorrent: {{ torrent_title }}{% endif %}{% if pubdate %}\nThời gian đăng: {{ pubdate }}{% endif %}{% if freedate %}\nThời gian miễn phí: {{ freedate }}{% endif %}{% if seeders %}\nSố người chia sẻ: {{ seeders }}{% endif %}{% if volume_factor %}\nKhuyến mãi: {{ volume_factor }}{% endif %}{% if hit_and_run %}\nHit&Run: {{ hit_and_run }}{% endif %}{% if labels %}\nNhãn: {{ labels }}{% endif %}{% if description %}\nMô tả: {{ description }}{% endif %}"
+      },
+      "subscribeAdded": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} đã thêm đăng ký theo dõi"
+      },
+      "subscribeComplete": {
+        "title": "{{ title_year }}{% if season_fmt %} {{ season_fmt }}{% endif %} đã hoàn thành{{ msgstr }}",
+        "text": "{% if vote_average %}Điểm: {{ vote_average }}{% endif %}{% if username %}, từ người dùng: {{ username }}{% endif %}{% if actors %}\nDiễn viên: {{ actors }}{% endif %}{% if overview %}\nGiới thiệu: {{ overview }}{% endif %}"
+      },
+      "pluginMessage": {
+        "title": "{{ notice.title }}",
+        "text": "{{ notice.text }}"
+      }
+    },
+    "types": {
+      "Download": "Tải tài nguyên",
+      "Organize": "Sắp xếp vào thư viện",
+      "Subscribe": "Đăng ký theo dõi",
+      "SiteMessage": "Trang nguồn",
+      "MediaServer": "Máy chủ media",
+      "Manual": "Xử lý thủ công",
+      "Plugin": "Plugin",
+      "Agent": "Agent AI",
+      "Other": "Khác"
+    }
+  }
 }

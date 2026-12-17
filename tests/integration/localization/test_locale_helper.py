@@ -812,3 +812,195 @@ def test_checkpoint2_messages_translate_in_english_and_vietnamese():
     for message, (english, vietnamese) in samples.items():
         assert LocaleHelper.translate_text(message, locale="en-US") == english
         assert LocaleHelper.translate_text(message, locale="vi-VN") == vietnamese
+
+
+def test_settings_and_notification_catalogs_match_between_english_and_vietnamese():
+    """
+    设置说明与通知模板的英文、越南语键应完全一致，译文除模板内的
+    数据比对键外不含中文，且 Jinja 变量集合与中文默认模板一致。
+    """
+    import re
+
+    locales_dir = Path("app/locales")
+    catalogs = {
+        locale: json.loads((locales_dir / f"{locale}.json").read_text(encoding="utf-8"))
+        for locale in ("zh-CN", "en-US", "vi-VN")
+    }
+    for section in ("settings", "notifications"):
+        assert set(_flatten_catalog(catalogs["vi-VN"][section])) == set(
+            _flatten_catalog(catalogs["en-US"][section])
+        )
+        assert set(_flatten_catalog(catalogs["zh-CN"][section])) == set(
+            _flatten_catalog(catalogs["en-US"][section])
+        )
+    assert len(catalogs["en-US"]["settings"]) == 345
+
+    def jinja_vars(text: str) -> set:
+        """
+        提取 Jinja 模板中出现的变量名集合。
+        """
+        blocks = re.findall(r"\{\{.*?\}\}|\{%.*?%\}", text, flags=re.S)
+        return set(re.findall(
+            r"[A-Za-z_][A-Za-z0-9_.]*",
+            re.sub(r'"[^"]*"', "", " ".join(blocks)),
+        ))
+
+    for scene, fields in catalogs["zh-CN"]["notifications"]["templates"].items():
+        for field, source in fields.items():
+            for locale in ("en-US", "vi-VN"):
+                translated = catalogs[locale]["notifications"]["templates"][scene][field]
+                assert jinja_vars(translated) == jinja_vars(source)
+                # 模板中 type == "音乐" 是与业务数据的比对键，不是展示文本。
+                assert not _has_chinese(translated.replace('"音乐"', ""))
+    for locale in ("en-US", "vi-VN"):
+        for entry in catalogs[locale]["settings"].values():
+            assert not _has_chinese(entry["description"])
+
+
+def test_translate_description_prefers_stable_key_then_text_table_then_original():
+    """
+    配置说明翻译应优先稳定键，其次存量文本表，缺失时回退中文原文。
+    """
+    assert LocaleHelper.translate_description(
+        "TMDB 接口访问密钥",
+        key="settings.TMDB_API_KEY.description",
+        locale="vi-VN",
+    ) == "Khóa truy cập API TMDB"
+    assert LocaleHelper.translate_description(
+        "下载目录", key="settings.NOPE.description", locale="en-US",
+    ) == "Download directory"
+    assert LocaleHelper.translate_description(
+        "未翻译的说明", key="settings.NOPE.description", locale="en-US",
+    ) == "未翻译的说明"
+    assert LocaleHelper.translate_description("", locale="en-US") == ""
+
+
+def test_localize_schema_adds_parallel_fields_without_mutating_original():
+    """
+    Schema 本地化应递归补充并行字段、保留原文且不修改输入。
+    """
+    schema = {
+        "description": "下载器配置",
+        "properties": {
+            "name": {"type": "string", "description": "名称"},
+            "nested": {
+                "type": "object",
+                "properties": {"enabled": {"description": "是否启用"}},
+            },
+        },
+        "$defs": {"Conf": {"title": "配置", "description": "未翻译的说明"}},
+    }
+    localized = LocaleHelper.localize_schema(
+        schema, key_prefix="settings.Downloaders", locale="vi-VN",
+    )
+    assert localized["description"] == "下载器配置"
+    assert localized["description_i18n"] == "Cấu hình trình tải"
+    assert localized["properties"]["name"]["description_i18n"] == "Tên"
+    assert (
+        localized["properties"]["nested"]["properties"]["enabled"]["description_i18n"]
+        == "Có bật hay không"
+    )
+    assert localized["$defs"]["Conf"]["title_i18n"] == "Cấu hình"
+    assert localized["$defs"]["Conf"]["description_i18n"] == "未翻译的说明"
+    assert "description_i18n" not in schema
+    assert "description_i18n" not in schema["properties"]["name"]
+
+
+def test_settings_catalog_and_schema_expose_i18n_fields():
+    """
+    设置目录与值 Schema 应保留中文原字段并提供当前语言的并行字段。
+    """
+    from app.application.settings.contract import ALL_SETTING_SPECS, build_value_schema
+    from app.application.settings.service import _catalog_item
+
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        item = _catalog_item(ALL_SETTING_SPECS["TMDB_API_KEY"])
+        assert item["description"] == "TMDB 接口访问密钥"
+        assert item["description_i18n"] == "Khóa truy cập API TMDB"
+        assert item["label_i18n"] == "Khóa truy cập API TMDB"
+        assert item["description_key"] == "settings.TMDB_API_KEY.description"
+        schema = build_value_schema(ALL_SETTING_SPECS["Downloaders"])
+        assert schema["description_i18n"] == "Cấu hình trình tải"
+        assert schema["description"] == "下载器配置"
+    finally:
+        LocaleHelper.reset_current_locale(token)
+
+
+def test_notification_default_template_uses_current_locale_and_custom_wins():
+    """
+    无用户定制时通知默认模板应按当前语言渲染，用户定制永远优先，
+    默认语言下保持中文模板不变。
+    """
+    from app.application.messaging.template.render import render_content
+    from app.schemas.message import Message
+    from app.schemas.notification import NotificationTemplate
+    from app.schemas.types import ContentType
+
+    message = Message(ctype=ContentType.OrganizeSuccess)
+    context = {"title_year": "Movie (2026)", "type": "电影", "file_count": 1}
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        rendered = render_content(message, NotificationTemplate(), context)
+        assert rendered.title == "Movie (2026) đã vào thư viện"
+        assert "Loại:" in rendered.text
+        custom = render_content(
+            message, NotificationTemplate(title="Tùy chỉnh {{ title_year }}"), context,
+        )
+        assert custom.title == "Tùy chỉnh Movie (2026)"
+    finally:
+        LocaleHelper.reset_current_locale(token)
+    chinese = render_content(message, NotificationTemplate(), context)
+    assert chinese.title == "Movie (2026) 已入库"
+    assert LocaleHelper.notification_template("organizeSuccess", "title") is None
+    assert LocaleHelper.translate_text(
+        "Movie (2026) 已入库", locale="en-US",
+    ) == "Movie (2026) added to library"
+
+
+def test_plugin_i18n_translates_only_display_keys(tmp_path):
+    """
+    插件表单翻译只替换展示键下的精确匹配，配置值、选项值与事件不碰，
+    中文 locale 与未命中文本保留原文，输入不被修改。
+    """
+    from app.runtime.extensions.plugin.i18n import (
+        translate_plugin_payload,
+        translate_plugin_text,
+    )
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(json.dumps({
+        "en-US": {"演示插件": "Demo Plugin", "启用": "Enable", "说明文字": "Help text"},
+        "vi-VN": {"演示插件": "Plugin demo", "启用": "Bật", "说明文字": "Văn bản trợ giúp"},
+    }, ensure_ascii=False), encoding="utf-8")
+    payload = [{
+        "component": "VSwitch",
+        "props": {"label": "启用", "hint": "说明文字", "model": "启用"},
+        "items": ["启用"],
+        "options": [{"title": "启用", "value": "启用"}],
+        "onclick": "启用",
+        "unknown": "未收录",
+    }]
+    localized = translate_plugin_payload(
+        "DemoPlugin", payload, locale="vi-VN", plugins_root=tmp_path,
+    )
+    assert localized[0]["props"] == {
+        "label": "Bật", "hint": "Văn bản trợ giúp", "model": "启用",
+    }
+    assert localized[0]["items"] == ["启用"]
+    assert localized[0]["options"] == [{"title": "Bật", "value": "启用"}]
+    assert localized[0]["onclick"] == "启用"
+    assert payload[0]["props"]["label"] == "启用"
+    assert translate_plugin_payload(
+        "DemoPlugin", payload, locale="zh-CN", plugins_root=tmp_path,
+    ) is payload
+    assert translate_plugin_text(
+        "DemoPlugin", "演示插件", locale="en-US", plugins_root=tmp_path,
+    ) == "Demo Plugin"
+    assert translate_plugin_text(
+        "DemoPlugin", "未收录", locale="en-US", plugins_root=tmp_path,
+    ) == "未收录"
+    assert translate_plugin_text(
+        "../etc", "演示插件", locale="en-US", plugins_root=tmp_path,
+    ) == "演示插件"

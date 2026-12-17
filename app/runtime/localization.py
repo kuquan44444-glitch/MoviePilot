@@ -2,6 +2,7 @@
 请求语言解析和受控语言资源的文本翻译。
 """
 
+import copy
 import json
 import re
 from contextvars import ContextVar, Token
@@ -167,6 +168,122 @@ class LocaleHelper:
         ):
             translated = cls._lookup_pattern(cls.DEFAULT_LOCALE, text)
         return translated or text
+
+    @classmethod
+    def translate_description(
+            cls,
+            text: Optional[str],
+            key: Optional[str] = None,
+            locale: Optional[str] = None,
+    ) -> str:
+        """
+        翻译配置或字段的展示说明，优先使用稳定键，其次使用存量文本表。
+
+        稳定键只查目标语言，避免默认语言目录中的中文原文遮蔽文本表译文；
+        两处都缺失时原样返回中文说明，旧调用方展示不受影响。
+
+        :param text: 原始中文说明
+        :param key: 点分隔的稳定翻译键，如 settings.TMDB_API_KEY.description
+        :param locale: 目标语言，未传入时使用当前请求上下文语言
+        :return: 翻译后的说明，缺失翻译时返回原文
+        """
+        if not text:
+            return ""
+        normalized_locale = cls.normalize_locale(locale) if locale else cls.get_current_locale()
+        if key:
+            translated = cls._lookup(cls._load_catalog(normalized_locale), key)
+            if translated:
+                return translated
+        return cls.translate_text(text, locale=normalized_locale)
+
+    @classmethod
+    def localize_schema(
+            cls,
+            schema: dict[str, Any],
+            key_prefix: Optional[str] = None,
+            locale: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """
+        为 JSON Schema 递归补充 description_i18n 与 title_i18n 并行字段。
+
+        原有 description/title 保持不变，旧前端与配置校验不受影响；嵌套字段
+        按 properties/$defs 下的字段名拼稳定键，未命中时回退存量文本表，
+        再缺失时回退中文原文。
+
+        :param schema: 待补充多语言字段的 JSON Schema，不会被就地修改
+        :param key_prefix: 稳定键前缀，如 settings.Downloaders
+        :param locale: 目标语言，未传入时使用当前请求上下文语言
+        :return: 补充了并行多语言字段的 Schema 副本
+        """
+        normalized_locale = cls.normalize_locale(locale) if locale else cls.get_current_locale()
+        localized = copy.deepcopy(schema)
+        cls._localize_schema_node(localized, key_prefix, normalized_locale)
+        return localized
+
+    @classmethod
+    def _localize_schema_node(
+            cls,
+            node: Any,
+            key_prefix: Optional[str],
+            locale: str,
+    ) -> None:
+        """
+        递归处理 Schema 节点，为展示文本补充并行多语言字段。
+
+        :param node: 当前 Schema 节点
+        :param key_prefix: 当前节点对应的稳定键前缀
+        :param locale: 目标语言
+        """
+        if isinstance(node, list):
+            for item in node:
+                cls._localize_schema_node(item, key_prefix, locale)
+            return
+        if not isinstance(node, dict):
+            return
+        for field in ("description", "title"):
+            value = node.get(field)
+            if isinstance(value, str) and value:
+                key = f"{key_prefix}.{field}" if key_prefix else None
+                node[f"{field}_i18n"] = cls.translate_description(
+                    value, key=key, locale=locale,
+                )
+        for name, child in node.items():
+            if name in {"description", "title", "description_i18n", "title_i18n"}:
+                continue
+            if name in {"properties", "$defs", "definitions"} and isinstance(child, dict):
+                for field_name, field_schema in child.items():
+                    child_prefix = (
+                        f"{key_prefix}.{field_name}" if key_prefix else field_name
+                    )
+                    cls._localize_schema_node(field_schema, child_prefix, locale)
+            else:
+                cls._localize_schema_node(child, key_prefix, locale)
+
+    @classmethod
+    def notification_template(
+            cls,
+            scene: str,
+            field: str,
+            locale: Optional[str] = None,
+    ) -> Optional[str]:
+        """
+        读取通知场景默认模板的目标语言版本。
+
+        只查目标语言目录：缺失时返回 None，由调用方继续使用代码内的中文
+        默认模板，用户自定模板永远优先于本方法的结果。
+
+        :param scene: 通知场景标识，如 organizeSuccess
+        :param field: 模板字段，如 title 或 text
+        :param locale: 目标语言，未传入时使用当前请求上下文语言
+        :return: 目标语言模板源码，缺失时为 None
+        """
+        normalized_locale = cls.normalize_locale(locale) if locale else cls.get_current_locale()
+        if normalized_locale == cls.DEFAULT_LOCALE:
+            return None
+        return cls._lookup(
+            cls._load_catalog(normalized_locale),
+            f"notifications.templates.{scene}.{field}",
+        )
 
     @classmethod
     def _match_locale(cls, locale: Optional[str]) -> Optional[str]:
