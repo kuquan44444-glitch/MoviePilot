@@ -71,7 +71,13 @@ class MessageHistoryItem(BaseModel):
     source: Optional[str] = Field(default=None, description="消息来源")
     mtype: Optional[str] = Field(default=None, description="消息类型")
     title: Optional[str] = Field(default=None, description="标题")
+    title_i18n: Optional[str] = Field(
+        default=None, description="当前语言的标题；无译文时与原标题相同"
+    )
     text: Optional[str] = Field(default=None, description="文本内容")
+    text_i18n: Optional[str] = Field(
+        default=None, description="当前语言的文本内容；无译文时与原文相同"
+    )
     image: Optional[str] = Field(default=None, description="图片")
     poster: Optional[str] = Field(default=None, description="独立媒体海报，不使用背景图回退")
     link: Optional[str] = Field(default=None, description="链接")

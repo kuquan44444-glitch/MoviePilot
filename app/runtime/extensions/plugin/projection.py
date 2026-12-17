@@ -121,7 +121,13 @@ class PluginProjection:
                 continue
             try:
                 if plugin.get_state():
-                    services.extend(plugin.get_service() or [])
+                    # 标注来源插件，能力接口据此按插件译文表本地化服务名；
+                    # 调度器只读 id/name/trigger 等既有键，不受影响。
+                    services.extend(
+                        {**service, "plugin_id": plugin_id}
+                        if isinstance(service, dict) else service
+                        for service in (plugin.get_service() or [])
+                    )
             except Exception as error:
                 self._logger.error(f"获取插件 {plugin_id} 服务出错：{str(error)}")
         return services

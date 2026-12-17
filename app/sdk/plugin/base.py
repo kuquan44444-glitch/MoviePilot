@@ -4,6 +4,7 @@
 
 from abc import ABCMeta, abstractmethod
 from collections.abc import Mapping
+from dataclasses import replace as _dataclass_replace
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple, Type, Union
 
@@ -20,6 +21,7 @@ from app.domain.meta.metabase import MetaBase
 from app.domain.plugin import plugin_notification_icon_reference
 from app.runtime.events import EventManager
 from app.runtime.extensions.plugin.datadir import resolve_plugin_data_directory
+from app.runtime.extensions.plugin.i18n import translate_plugin_text
 from app.schemas.message import (
     Message,
     NotificationContent,
@@ -499,6 +501,39 @@ class _PluginBase(metaclass=ABCMeta):
         """
         if template_vars is not None and notice_type is None:
             raise ValueError("传入 template_vars 时需要同时指定 notice_type")
+        # 展示文案按当前语言与插件 i18n.json 本地化（含动态占位模式），
+        # 未命中保留原文；通知类型、链接与变量值不碰。
+        _i18n_plugin_id = self.plugin_source_id or self.__class__.__name__
+        title = translate_plugin_text(_i18n_plugin_id, title)
+        text = translate_plugin_text(_i18n_plugin_id, text)
+        if rich_content is not None:
+            rich_content = _dataclass_replace(
+                rich_content,
+                title=translate_plugin_text(_i18n_plugin_id, rich_content.title),
+                footer=translate_plugin_text(_i18n_plugin_id, rich_content.footer),
+                fields=[
+                    _dataclass_replace(
+                        item,
+                        label=translate_plugin_text(_i18n_plugin_id, item.label) or item.label,
+                    )
+                    for item in rich_content.fields
+                ],
+                links=[
+                    _dataclass_replace(
+                        item,
+                        label=translate_plugin_text(_i18n_plugin_id, item.label) or item.label,
+                    )
+                    for item in rich_content.links
+                ],
+                blocks=[
+                    _dataclass_replace(
+                        item,
+                        title=translate_plugin_text(_i18n_plugin_id, item.title),
+                        text=translate_plugin_text(_i18n_plugin_id, item.text),
+                    )
+                    for item in rich_content.blocks
+                ],
+            )
         # 结构化内容缺少纯文本回退时由宿主生成，保证不支持富文本的渠道和消息历史有正文。
         if text is None and rich_content is not None:
             text = rich_content.plain_text() or None
@@ -507,7 +542,9 @@ class _PluginBase(metaclass=ABCMeta):
             instance_id = self.__class__.__name__
             plugin_notice = PluginNoticeRef(
                 plugin_id=self.plugin_source_id or instance_id, instance_id=instance_id,
-                plugin_name=self.plugin_name or "", type=validate_notice_type(notice_type),
+                plugin_name=translate_plugin_text(
+                    _i18n_plugin_id, self.plugin_name,
+                ) or "", type=validate_notice_type(notice_type),
             )
         variables = validate_plugin_template_vars(template_vars) if template_vars else None
         if not link:

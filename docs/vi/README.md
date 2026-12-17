@@ -12,8 +12,10 @@ Thuật ngữ thống nhất với giao diện: đăng ký theo dõi (订阅), t
 - [Lịch làm mới đăng ký theo dõi tự động](subscription-refresh.md) — bản gốc: [../subscription-refresh.md](../subscription-refresh.md)
 - [Quyền sở hữu tài khoản thông báo trình duyệt](webpush.md) — bản gốc: [../webpush.md](../webpush.md)
 - [Khóa truy cập gốc của ứng dụng](native-passkeys.md) — bản gốc: [../native-passkeys.md](../native-passkeys.md)
+- [Kênh tin nhắn, quy tắc và ủy quyền](channel-authorization.md) — bản gốc: [../channel-authorization.md](../channel-authorization.md) (phần ranh giới nhà phát triển trong bản gốc giữ tiếng Trung)
+- [Phân loại và bản địa hóa mô tả OpenAPI](openapi-i18n.md) — ghi rõ phạm vi người dùng đọc đã dịch và phạm vi lập trình viên loại trừ
 - [README tiếng Việt](../../README_VI.md)
 
 ## Chưa dịch
 
-Các tài liệu còn lại trong `docs/` (kiến trúc, quy tắc phát triển, MCP API, CLI, tích hợp trang nguồn, kiểm thử...) là tài liệu kỹ thuật dành cho nhà phát triển và vẫn giữ tiếng Trung; xem bản gốc trong thư mục cha. Tài liệu hướng dẫn người dùng đầy đủ nằm ở Wiki chính thức: https://wiki.movie-pilot.org
+Các tài liệu còn lại trong `docs/` (kiến trúc, quy tắc phát triển, MCP API, CLI, tích hợp trang nguồn, kiểm thử, vòng đời đăng ký theo dõi, giao diện tiện ích...) là tài liệu kỹ thuật dành cho nhà phát triển và vẫn giữ tiếng Trung; xem bản gốc trong thư mục cha. Tài liệu hướng dẫn người dùng đầy đủ nằm ở Wiki chính thức: https://wiki.movie-pilot.org

@@ -1345,3 +1345,220 @@ def test_plugin_endpoints_translate_display_fields(tmp_path, monkeypatch):
             assert remotes[0]["url"] == "/remoteEntry.js"
     finally:
         LocaleHelper.reset_current_locale(token)
+
+
+def test_plugin_i18n_dynamic_placeholder_patterns(tmp_path):
+    """
+    插件译文键可含 {} 与 {name} 动态占位，精确匹配优先，
+    未命中与简体中文保留原文，配置值不被模式吞掉。
+    """
+    from app.runtime.extensions.plugin.i18n import (
+        translate_plugin_payload,
+        translate_plugin_text,
+        translate_with_table,
+    )
+
+    table = {
+        "已处理 {count} 个文件": "Đã xử lý {count} tệp",
+        "任务 {} 已完成": "Tác vụ {} đã xong",
+        "已处理 3 个文件": "Ba tệp (chính xác)",
+        "未知 {missing}": "Thiếu {missing}",
+    }
+    assert translate_with_table(table, "已处理 12 个文件") == "Đã xử lý 12 tệp"
+    assert translate_with_table(table, "已处理 3 个文件") == "Ba tệp (chính xác)"
+    assert translate_with_table(table, "任务 同步 已完成") == "Tác vụ 同步 đã xong"
+    assert translate_with_table(table, "未收录 9") == "未收录 9"
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(json.dumps({
+        "vi-VN": {"共 {total} 项": "Tổng {total} mục"},
+    }, ensure_ascii=False), encoding="utf-8")
+    assert translate_plugin_text(
+        "DemoPlugin", "共 5 项", locale="vi-VN", plugins_root=tmp_path,
+    ) == "Tổng 5 mục"
+    payload = {"props": {"label": "共 5 项", "model": "共 5 项"}}
+    localized = translate_plugin_payload(
+        "DemoPlugin", payload, locale="vi-VN", plugins_root=tmp_path,
+    )
+    assert localized["props"] == {"label": "Tổng 5 mục", "model": "共 5 项"}
+    assert translate_plugin_text(
+        "DemoPlugin", "共 5 项", locale="zh-CN", plugins_root=tmp_path,
+    ) == "共 5 项"
+
+
+def test_plugin_market_i18n_localizes_catalog_and_changelog():
+    """
+    市场索引 i18n（结构化字段与原文表）应本地化名称、描述、
+    标签与更新记录，检索原文与简体中文展示不受影响。
+    """
+    from app.api.endpoints.plugin import _localize_plugin_display
+    from app.runtime.extensions.plugin.i18n import normalize_plugin_market_i18n
+    from app.schemas.plugin import Plugin as PluginSchema
+
+    market = PluginSchema(
+        id="MarketPlugin",
+        plugin_name="演示插件",
+        plugin_desc="演示说明",
+        plugin_label="工具",
+        installed=False,
+        history={"1.0": "修复问题", "1.1": "新增功能"},
+    )
+    market.market_i18n = normalize_plugin_market_i18n({
+        "vi": {
+            "name": "Plugin chợ",
+            "演示说明": "Mô tả chợ",
+            "history": {"1.0": "Đã sửa lỗi"},
+            "新增功能": "Thêm tính năng",
+        },
+        "fr-FR": {"name": "Ignore"},
+        "en-US": {"name": "Market plugin"},
+    })
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        localized = _localize_plugin_display(market)
+    finally:
+        LocaleHelper.reset_current_locale(token)
+    assert localized.plugin_name == "Plugin chợ"
+    assert localized.plugin_desc == "Mô tả chợ"
+    assert localized.plugin_label == "工具"
+    assert localized.history == {"1.0": "Đã sửa lỗi", "1.1": "Thêm tính năng"}
+    # 原条目不被修改，检索仍用中文原文。
+    assert market.plugin_name == "演示插件"
+    assert market.history["1.0"] == "修复问题"
+    # 市场译文不进入 API 响应模型。
+    assert "market_i18n" not in localized.model_dump()
+
+    token = LocaleHelper.set_current_locale("zh-CN")
+    try:
+        assert _localize_plugin_display(market).plugin_name == "演示插件"
+    finally:
+        LocaleHelper.reset_current_locale(token)
+
+
+def test_openapi_localization_covers_summaries_only():
+    """
+    OpenAPI 只本地化供人阅读的 summary/info/tags 说明，
+    Schema 与参数说明等开发者合同保持原文且不修改输入。
+    """
+    schema = {
+        "info": {"title": "MoviePilot", "description": "所有插件"},
+        "tags": [{"name": "plugin", "description": "所有插件"}],
+        "paths": {
+            "/api/v1/plugin/": {
+                "get": {
+                    "summary": "所有插件",
+                    "parameters": [{"name": "state", "description": "插件范围"}],
+                    "responses": {"200": {"description": "成功"}},
+                },
+            },
+        },
+        "components": {
+            "schemas": {
+                "Plugin": {
+                    "title": "Plugin",
+                    "properties": {"id": {"description": "记录标识"}},
+                },
+            },
+        },
+    }
+    localized = LocaleHelper.localize_openapi(schema, locale="vi-VN")
+    operation = localized["paths"]["/api/v1/plugin/"]["get"]
+    assert operation["summary"] == "Mọi plugin"
+    assert localized["info"]["description"] == "Mọi plugin"
+    assert localized["tags"][0] == {"name": "plugin", "description": "Mọi plugin"}
+    # 开发者合同与输入文档不被本地化或修改。
+    assert operation["parameters"][0]["description"] == "插件范围"
+    assert operation["responses"]["200"]["description"] == "成功"
+    assert localized["components"]["schemas"]["Plugin"]["properties"]["id"][
+        "description"
+    ] == "记录标识"
+    assert schema["paths"]["/api/v1/plugin/"]["get"]["summary"] == "所有插件"
+    assert LocaleHelper.localize_openapi(schema, locale="zh-CN") is schema
+    # 未收录摘要回退原文。
+    assert LocaleHelper.translate_openapi_text("未收录摘要", locale="vi-VN") == "未收录摘要"
+
+
+def test_openapi_summary_catalog_coverage():
+    """
+    app/api 的每个操作 summary 都应在 en-US 与 vi-VN 的
+    openapi 段有译文，且译文不残留中文。
+    """
+    summaries = set()
+    for path in Path("app/api").rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            for keyword in node.keywords:
+                if (
+                    keyword.arg == "summary"
+                    and isinstance(keyword.value, ast.Constant)
+                    and isinstance(keyword.value.value, str)
+                ):
+                    summaries.add(keyword.value.value)
+    assert len(summaries) >= 500
+    for locale in ("en-US", "vi-VN"):
+        catalog = json.loads(
+            Path(f"app/locales/{locale}.json").read_text(encoding="utf-8")
+        )
+        table = catalog["openapi"]
+        assert summaries <= set(table), locale
+        assert not any(_has_chinese(table[item]) for item in summaries), locale
+
+
+def test_module_catalog_i18n_coverage():
+    """
+    每个内置模块在 en-US、vi-VN、zh-TW 都应有 name 与
+    description 译文，支撑 name_i18n/description_i18n 不回退中文。
+    """
+    module_ids = []
+    for path in Path("app/modules").glob("*/capability.toml"):
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if line.startswith("id = "):
+                module_ids.append(line.split('"')[1])
+    assert len(module_ids) >= 40
+    for locale in ("en-US", "vi-VN", "zh-TW"):
+        catalog = json.loads(
+            Path(f"app/locales/{locale}.json").read_text(encoding="utf-8")
+        )
+        modules = catalog["system"]["modules"]
+        for module_id in module_ids:
+            assert modules[module_id]["name"], (locale, module_id)
+            assert modules[module_id]["description"], (locale, module_id)
+
+
+def test_message_history_i18n_fields(tmp_path, monkeypatch):
+    """
+    已发送通知在展示时补 title_i18n/text_i18n（插件译文优先），
+    接收消息与原字段不翻译。
+    """
+    from app.api.endpoints import message as message_endpoint
+    from app.runtime.extensions.plugin import i18n as plugin_i18n
+
+    plugin_dir = tmp_path / "demoplugin"
+    plugin_dir.mkdir()
+    (plugin_dir / "i18n.json").write_text(json.dumps({
+        "vi-VN": {"任务完成": "Tác vụ xong", "共 {total} 项": "Tổng {total} mục"},
+    }, ensure_ascii=False), encoding="utf-8")
+    monkeypatch.setattr(plugin_i18n, "_DEFAULT_PLUGINS_ROOT", tmp_path)
+
+    token = LocaleHelper.set_current_locale("vi-VN")
+    try:
+        items = message_endpoint._history_items([
+            {
+                "id": 1, "source": "DemoPlugin", "action": 1,
+                "title": "任务完成", "text": "共 5 项",
+            },
+            {
+                "id": 2, "source": "user", "action": 0,
+                "title": "任务完成", "text": "共 5 项",
+            },
+        ])
+    finally:
+        LocaleHelper.reset_current_locale(token)
+    assert items[0].title == "任务完成"
+    assert items[0].title_i18n == "Tác vụ xong"
+    assert items[0].text_i18n == "Tổng 5 mục"
+    assert items[1].title_i18n is None
+    assert items[1].text_i18n is None

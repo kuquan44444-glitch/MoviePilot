@@ -238,7 +238,7 @@ def _merge_market_metadata(plugin: Plugin, market_plugin: Plugin) -> Plugin:
     """
     在隔离副本上合并市场展示元数据。
     """
-    return plugin.model_copy(
+    merged = plugin.model_copy(
             update={
                 "repo_url": market_plugin.repo_url or plugin.repo_url,
                 "history": market_plugin.history or {},
@@ -258,6 +258,10 @@ def _merge_market_metadata(plugin: Plugin, market_plugin: Plugin) -> Plugin:
                 ),
             }
         )
+    # 市场展示译文随更新记录一并带到副本，供响应层本地化 changelog。
+    if market_plugin.market_i18n:
+        merged.market_i18n = market_plugin.market_i18n
+    return merged
 
 
 def _project_release_item(

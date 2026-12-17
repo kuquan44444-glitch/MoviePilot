@@ -60,7 +60,14 @@ from app.application.plugin.runtime import get_plugin_manager
 from app.application.plugin.transaction import get_plugin_persistence
 from app.application.scheduling import remove_plugin_job, update_plugin_job
 from app.runtime.extensions.plugin.contracts import PluginDashboardError, PluginNotFoundError
-from app.runtime.extensions.plugin.i18n import translate_plugin_payload, translate_plugin_text
+from app.runtime.extensions.plugin.i18n import (
+    market_i18n_field,
+    market_i18n_history,
+    market_i18n_table,
+    translate_plugin_payload,
+    translate_plugin_text,
+    translate_with_table,
+)
 from app.runtime.log import logger
 from app.runtime.tasks import TaskRegistry
 from app.schemas.common import JsonObject as _SchemaJsonObject
@@ -120,6 +127,63 @@ def _translate_plugin_fields(
             if isinstance(item.get(field), str)
         },
     }
+
+
+def _localize_plugin_display(plugin: _SchemaPlugin) -> _SchemaPlugin:
+    """
+    按请求语言本地化插件卡片的展示字段副本。
+
+    已安装插件读其目录 ``i18n.json``，市场条目读索引声明的
+    ``i18n``（结构化字段优先，其次原文表）；名称、描述、标签与
+    更新记录（changelog）一并处理。检索与合并已在原文上完成，
+    这里只改响应副本，未命中保留原文。
+    """
+    plugin_id = plugin.id or plugin.source_plugin_id or ""
+    market_i18n = plugin.market_i18n or {}
+    table = market_i18n_table(market_i18n)
+
+    def localize(field: str, value: Optional[str]) -> Optional[str]:
+        """
+        单字段本地化：市场结构化译文、市场原文表、已安装译文表依次回退。
+        """
+        if not value:
+            return value
+        structured = market_i18n_field(market_i18n, field)
+        if structured:
+            return structured
+        translated = translate_with_table(table, value)
+        if translated != value:
+            return translated
+        if plugin.installed and plugin_id:
+            return translate_plugin_text(plugin_id, value)
+        return value
+
+    history = dict(plugin.history or {})
+    if history:
+        history_i18n = market_i18n_history(market_i18n)
+        history = {
+            version: (
+                history_i18n.get(version)
+                or translate_with_table(table, note)
+                or note
+            )
+            for version, note in history.items()
+        }
+        if plugin.installed and plugin_id:
+            history = {
+                version: (
+                    note
+                    if version in history_i18n
+                    else translate_plugin_text(plugin_id, note)
+                )
+                for version, note in history.items()
+            }
+    return plugin.model_copy(update={
+        "plugin_name": localize("name", plugin.plugin_name),
+        "plugin_desc": localize("description", plugin.plugin_desc),
+        "plugin_label": localize("label", plugin.plugin_label),
+        "history": history,
+    })
 
 
 def _plugin_source_identity_schema(identity: Any) -> _SchemaPluginSourceIdentity:
@@ -265,15 +329,9 @@ async def all_plugins(
         ) from error
     if query:
         plugins = [item["plugin"] for item in search_plugin_candidates(query, plugins)]
-    # 已安装插件的名称与描述按插件目录 i18n.json 精确匹配翻译，
-    # 只改响应副本，市场条目与检索仍使用中文原文。
-    plugins = [
-        plugin.model_copy(update={
-            "plugin_name": translate_plugin_text(plugin.id or "", plugin.plugin_name),
-            "plugin_desc": translate_plugin_text(plugin.id or "", plugin.plugin_desc),
-        }) if plugin.installed and plugin.id else plugin
-        for plugin in plugins
-    ]
+    # 展示字段按请求语言本地化：已安装读插件目录 i18n.json，
+    # 市场条目读索引 i18n；只改响应副本，检索仍使用中文原文。
+    plugins = [_localize_plugin_display(plugin) for plugin in plugins]
     if response is not None:
         response.headers[COLLECTION_TOTAL_HEADER] = str(len(plugins))
     if page is not None or count is not None:
@@ -375,7 +433,8 @@ async def plugin_history(
             status_code=status.HTTP_404_NOT_FOUND,
             detail=f"插件 {plugin_id} 不存在或未安装",
         )
-    return plugin
+    # 更新记录（changelog）与名称描述在展示时按请求语言本地化。
+    return _localize_plugin_display(plugin)
 
 
 @router.get(
@@ -687,7 +746,11 @@ def plugin_sidebar_nav(
     聚合已启用 Vue 插件声明的侧栏入口（get_sidebar_nav），供前端主界面侧栏展示。
     """
     return [
-        {**item, "title": translate_plugin_text(item.get("plugin_id") or "", item.get("title"))}
+        _translate_plugin_fields(
+            item,
+            item.get("plugin_id") or "",
+            ("title", "description", "subtitle"),
+        )
         for item in get_plugin_manager().get_plugin_sidebar_nav()
     ]
 
@@ -788,7 +851,11 @@ def plugin_dashboard_meta(
     获取所有插件仪表板元信息
     """
     return cast(List[dict[str, str]], [
-        {**item, "name": translate_plugin_text(item.get("id") or "", item.get("name"))}
+        _translate_plugin_fields(
+            item,
+            item.get("id") or "",
+            ("name", "description", "subtitle"),
+        )
         for item in get_plugin_manager().get_plugin_dashboard_meta()
     ])
 
@@ -878,7 +945,10 @@ def plugin_widget_data(
     """
     try:
         raw = get_plugin_manager().get_plugin_widget_data(plugin_id, key)
-        return dict(raw) if isinstance(raw, dict) else None
+        if not isinstance(raw, dict):
+            return None
+        # 小组件快照的展示文案与仪表板同规则本地化，值与键不碰。
+        return translate_plugin_payload(plugin_id, dict(raw))
     except PluginNotFoundError as error:
         raise HTTPException(status_code=404, detail=str(error)) from error
     except PluginDashboardError as error:
@@ -1002,7 +1072,10 @@ async def plugin_capabilities(
     commands = [
         _SchemaPluginRuntimeCommandCapability(
             cmd=str(command["cmd"]),
-            desc=str(command["desc"]) if command.get("desc") else None,
+            desc=translate_plugin_text(
+                str(command["pid"]) if command.get("pid") else "",
+                str(command["desc"]),
+            ) if command.get("desc") else None,
             plugin_id=str(command["pid"]) if command.get("pid") else None,
         )
         for command in (manager.get_plugin_commands(pid=plugin_id) or [])
@@ -1015,7 +1088,10 @@ async def plugin_capabilities(
         actions = [
             _SchemaPluginRuntimeActionCapability(
                 id=str(item["id"]),
-                name=str(item["name"]) if item.get("name") else None,
+                name=translate_plugin_text(
+                    str(group["plugin_id"]) if group.get("plugin_id") else "",
+                    str(item["name"]),
+                ) if item.get("name") else None,
             )
             for item in (group.get("actions") or [])
             if isinstance(item, dict) and item.get("id")
@@ -1024,14 +1100,20 @@ async def plugin_capabilities(
             action_groups.append(
                 _SchemaPluginRuntimeActionGroup(
                     plugin_id=str(group["plugin_id"]) if group.get("plugin_id") else None,
-                    plugin_name=str(group["plugin_name"]) if group.get("plugin_name") else None,
+                    plugin_name=translate_plugin_text(
+                        str(group["plugin_id"]) if group.get("plugin_id") else "",
+                        str(group["plugin_name"]),
+                    ) if group.get("plugin_name") else None,
                     actions=actions,
                 )
             )
     services = [
         _SchemaPluginRuntimeServiceCapability(
             id=str(service["id"]),
-            name=str(service["name"]) if service.get("name") else None,
+            name=translate_plugin_text(
+                str(service["plugin_id"]) if service.get("plugin_id") else plugin_id or "",
+                str(service["name"]),
+            ) if service.get("name") else None,
             trigger=str(service["trigger"]) if service.get("trigger") else None,
         )
         for service in (manager.get_plugin_services(pid=plugin_id) or [])

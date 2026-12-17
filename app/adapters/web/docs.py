@@ -16,6 +16,8 @@ from fastapi.openapi.docs import (
 from fastapi.responses import HTMLResponse, JSONResponse
 from fastapi.routing import APIRoute
 
+from app.runtime.localization import LocaleHelper
+
 DOCS_PATH = "/docs"
 DOCS_OAUTH2_REDIRECT_PATH = "/docs/oauth2-redirect"
 REDOC_PATH = "/redoc"
@@ -50,12 +52,16 @@ def install_api_docs_routes(
         """
         return str(request.scope.get("root_path", "")).rstrip("/")
 
-    def openapi(_: Request) -> JSONResponse:
+    def openapi(request: Request) -> JSONResponse:
         """
         返回 OpenAPI 文档；首次生成约需数秒 CPU，同步端点由 FastAPI 放进线程池，不阻塞事件循环。
+
+        操作摘要等供人阅读的导航文字按请求语言本地化，Schema 与
+        参数说明等开发者合同保持原文；缓存的原始文档不被修改。
         """
         ensure_enabled()
-        return JSONResponse(app.openapi())
+        locale = LocaleHelper.get_locale_from_request(request)
+        return JSONResponse(LocaleHelper.localize_openapi(app.openapi(), locale=locale))
 
     async def swagger_ui(request: Request) -> HTMLResponse:
         """

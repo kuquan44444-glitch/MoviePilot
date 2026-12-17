@@ -322,6 +322,82 @@ class LocaleHelper:
                 cls._localize_schema_node(child, key_prefix, locale)
 
     @classmethod
+    def translate_openapi_text(
+            cls,
+            text: Optional[str],
+            locale: Optional[str] = None,
+    ) -> str:
+        """
+        翻译 OpenAPI 中供人阅读的短文本（操作摘要等）。
+
+        优先查目录 ``openapi`` 段的原文表，其次存量消息表与动态
+        模式，未命中保留原文。
+
+        :param text: 原始中文文本
+        :param locale: 目标语言，未传入时使用当前请求上下文语言
+        :return: 翻译后的文本，缺失翻译时返回原文
+        """
+        if not text:
+            return ""
+        normalized_locale = cls.normalize_locale(locale) if locale else cls.get_current_locale()
+        catalog = cls._load_catalog(normalized_locale)
+        table = catalog.get("openapi")
+        if isinstance(table, dict):
+            translated = table.get(text)
+            if isinstance(translated, str) and translated:
+                return translated
+        return cls.translate_text(text, locale=normalized_locale)
+
+    @classmethod
+    def localize_openapi(
+            cls,
+            schema: dict[str, Any],
+            locale: Optional[str] = None,
+    ) -> dict[str, Any]:
+        """
+        为 OpenAPI 文档的人读部分生成本地化副本。
+
+        只翻译 ``info.description``、标签说明与每个操作的
+        ``summary``：这些是管理员在 Swagger/ReDoc 里阅读的导航
+        文字。Schema 字段、参数与请求体说明是面向开发者的 API
+        合同（且参与 MCP 工具合同生成），保持中文原文不本地化，
+        避免合同漂移。输入不会被就地修改，缓存文档不受影响。
+
+        :param schema: FastAPI 生成的 OpenAPI 文档
+        :param locale: 目标语言，未传入时使用当前请求上下文语言
+        :return: 本地化后的文档副本，简体中文时返回原文档
+        """
+        normalized_locale = cls.normalize_locale(locale) if locale else cls.get_current_locale()
+        if normalized_locale == cls.DEFAULT_LOCALE:
+            return schema
+        localized = copy.deepcopy(schema)
+        info = localized.get("info")
+        if isinstance(info, dict) and isinstance(info.get("description"), str):
+            info["description"] = cls.translate_openapi_text(
+                info["description"], locale=normalized_locale,
+            )
+        tags = localized.get("tags")
+        if isinstance(tags, list):
+            for tag in tags:
+                if isinstance(tag, dict) and isinstance(tag.get("description"), str):
+                    tag["description"] = cls.translate_openapi_text(
+                        tag["description"], locale=normalized_locale,
+                    )
+        paths = localized.get("paths")
+        if isinstance(paths, dict):
+            for operations in paths.values():
+                if not isinstance(operations, dict):
+                    continue
+                for operation in operations.values():
+                    if isinstance(operation, dict) and isinstance(
+                            operation.get("summary"), str,
+                    ):
+                        operation["summary"] = cls.translate_openapi_text(
+                            operation["summary"], locale=normalized_locale,
+                        )
+        return localized
+
+    @classmethod
     def notification_template(
             cls,
             scene: str,

@@ -9,6 +9,7 @@ from typing import Any, Optional
 
 from app.domain.plugin import normalize_plugin_documentation_url
 from app.runtime.extensions.plugin.contracts import supports_plugin_hook
+from app.runtime.extensions.plugin.i18n import normalize_plugin_market_i18n
 from app.schemas.plugin import Plugin
 
 
@@ -108,6 +109,9 @@ class PluginMetadataMapper:
             None,
         )
         plugin.history = self.normalize_history(info.get("history"))
+        # 市场索引可声明展示译文，宿主在响应层按请求语言本地化，
+        # 检索与合并仍使用上面的中文原文。
+        plugin.market_i18n = normalize_plugin_market_i18n(info.get("i18n"))
         plugin.release = bool(info.get("release"))
         plugin.repo_url = market
         plugin.package_version = package_version

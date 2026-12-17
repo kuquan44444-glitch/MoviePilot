@@ -30,6 +30,8 @@ from app.application.messaging.message import MessageQueryService, MessageViewer
 from app.application.notification import get_notification_configs, get_user_notification_types
 from app.application.webpush import WebPushConflictError, get_webpush_service
 from app.chain.message import MessageChain
+from app.runtime.extensions.plugin.i18n import translate_plugin_text
+from app.runtime.localization import LocaleHelper
 from app.runtime.log import logger
 from app.runtime.tasks import TaskRegistry
 from app.schemas.message import MessageClearBefore as _SchemaMessageClearBefore
@@ -47,6 +49,29 @@ router = ResponseAPIRouter()
 
 # WNS 未指定有效期时按一天发送，单位为秒。
 _WNS_DEFAULT_TTL = 86400
+
+
+def _history_items(messages: list[dict[str, Any]]) -> List[_SchemaMessageHistoryItem]:
+    """
+    把消息历史投影为响应模型，并为已发送通知补当前语言的并行字段。
+
+    插件通知先按来源插件的 i18n.json（含动态占位）翻译，未命中再
+    走宿主消息表；接收消息是用户原文，不翻译。原 title/text 不变。
+    """
+    items = []
+    for message in messages:
+        item = _SchemaMessageHistoryItem(**message)
+        if item.action == 1:
+            for field in ("title", "text"):
+                value = getattr(item, field)
+                if not value:
+                    continue
+                translated = translate_plugin_text(item.source or "", value)
+                if translated == value:
+                    translated = LocaleHelper.translate_text(value)
+                setattr(item, f"{field}_i18n", translated)
+        items.append(item)
+    return items
 
 
 def _message_viewer(token_data: _SchemaTokenPayload) -> MessageViewer:
@@ -270,7 +295,7 @@ async def get_message_history(
         count=count if count is not None else 20,
         viewer=_message_viewer(token_data),
     )
-    return [_SchemaMessageHistoryItem(**message) for message in messages]
+    return _history_items(messages)
 
 
 @router.get("/notification", summary="获取通知消息", response_model=List[_SchemaMessageHistoryItem])
@@ -300,7 +325,7 @@ async def get_notification_message(
         media_clear_before=_format_notification_clear_time(clear_before.media),
         viewer=_message_viewer(token_data),
     )
-    return [_SchemaMessageHistoryItem(**message) for message in messages]
+    return _history_items(messages)
 
 
 @router.delete(

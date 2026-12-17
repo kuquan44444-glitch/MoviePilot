@@ -206,9 +206,11 @@ class Plugin(BaseModel):
     插件信息。
 
     :ivar _package_version: 本地安装包版本的缓存值
+    :ivar _market_i18n: 市场索引声明的展示译文，仅供宿主本地化响应
     """
 
     _package_version: Optional[str] = _PrivateAttr(default=None)
+    _market_i18n: dict = _PrivateAttr(default_factory=dict)
 
     id: Optional[str] = Field(default=None, description="记录标识")
     plugin_name: Optional[str] = Field(default=None, description="插件名称")
@@ -275,6 +277,20 @@ class Plugin(BaseModel):
         保存插件包代际，但不把它暴露到 API 响应模型。
         """
         self._package_version = value
+
+    @property
+    def market_i18n(self) -> dict:
+        """
+        读取市场索引声明的展示译文，仅供宿主按请求语言本地化。
+        """
+        return self._market_i18n
+
+    @market_i18n.setter
+    def market_i18n(self, value: dict) -> None:
+        """
+        保存市场展示译文，但不把它暴露到 API 响应模型。
+        """
+        self._market_i18n = value or {}
 
 
 class PluginDocumentation(BaseModel):
