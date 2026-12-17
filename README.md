@@ -1,6 +1,6 @@
 # MoviePilot
 
-简体中文 | [English](README_EN.md)
+简体中文 | [English](README_EN.md) | [Tiếng Việt](README_VI.md)
 
 ![GitHub Repo stars](https://img.shields.io/github/stars/jxxghp/MoviePilot?style=for-the-badge)
 ![GitHub forks](https://img.shields.io/github/forks/jxxghp/MoviePilot?style=for-the-badge)

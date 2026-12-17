@@ -1004,3 +1004,58 @@ def test_plugin_i18n_translates_only_display_keys(tmp_path):
     assert translate_plugin_text(
         "../etc", "演示插件", locale="en-US", plugins_root=tmp_path,
     ) == "演示插件"
+
+
+def test_all_settings_value_schema_field_descriptions_have_en_vi():
+    """
+    全部设置的嵌套字段说明在英文与越南语下均不得回退中文原文。
+
+    覆盖 build_value_schema 递归生成的 description/title 并行字段，
+    包括 $defs 中的下载器、媒体服务器、通知渠道、订阅与分类模型。
+    """
+    from app.application.settings.contract import ALL_SETTING_SPECS, build_value_schema
+
+    samples = {
+        "下载器配置。": ("Downloader configuration.", "Cấu hình trình tải."),
+        "订阅名称": ("Subscription name", "Tên đăng ký theo dõi"),
+        "是否洗版": (
+            "Whether to upgrade to a better release (best-version upgrade)",
+            "Có nâng cấp lên bản phát hành tốt hơn hay không",
+        ),
+        "目标分类 ID": ("Target category ID", "ID danh mục đích"),
+    }
+    for text, (english, vietnamese) in samples.items():
+        assert LocaleHelper.translate_text(text, locale="en-US") == english
+        assert LocaleHelper.translate_text(text, locale="vi-VN") == vietnamese
+
+    def collect(node, spec_key, locale, untranslated):
+        """
+        递归收集并行字段仍含中文的说明节点。
+        """
+        if isinstance(node, dict):
+            for field in ("description", "title"):
+                value = node.get(field)
+                localized = node.get(f"{field}_i18n")
+                if (
+                    isinstance(value, str)
+                    and _has_chinese(value)
+                    and isinstance(localized, str)
+                    and _has_chinese(localized)
+                ):
+                    untranslated.append(f"{locale}:{spec_key}:{value}")
+            for name, child in node.items():
+                if not name.endswith("_i18n"):
+                    collect(child, spec_key, locale, untranslated)
+        elif isinstance(node, list):
+            for child in node:
+                collect(child, spec_key, locale, untranslated)
+
+    untranslated = []
+    for locale in ("en-US", "vi-VN"):
+        token = LocaleHelper.set_current_locale(locale)
+        try:
+            for spec_key, spec in ALL_SETTING_SPECS.items():
+                collect(build_value_schema(spec), spec_key, locale, untranslated)
+        finally:
+            LocaleHelper.reset_current_locale(token)
+    assert untranslated == []
