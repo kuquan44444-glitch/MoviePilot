@@ -629,3 +629,107 @@ def test_storage_identity_and_cross_instance_transfer_errors_have_translations()
         assert LocaleHelper.translate_text(source, locale="en-US") == expected
         assert LocaleHelper.translate_text(source, locale="zh-TW") != source
         assert LocaleHelper.translate_text(source, locale="zh-CN") == source
+
+
+def _flatten_catalog(catalog: dict, prefix: str = "") -> dict:
+    """
+    将结构化翻译表展平为点分隔键，便于跨语言比较键集合。
+    """
+    flattened = {}
+    for key, value in catalog.items():
+        path = f"{prefix}.{key}" if prefix else key
+        if isinstance(value, dict):
+            flattened.update(_flatten_catalog(value, path))
+        else:
+            flattened[path] = value
+    return flattened
+
+
+def test_locale_helper_supports_vietnamese_aliases_and_request_headers():
+    """
+    越南语别名、显式语言头与 Accept-Language 均应解析为 vi-VN。
+    """
+    assert "vi-VN" in LocaleHelper.SUPPORTED_LOCALES
+    assert LocaleHelper.normalize_locale("vi") == "vi-VN"
+    assert LocaleHelper.normalize_locale("vi_VN") == "vi-VN"
+    assert LocaleHelper.normalize_locale("vi-vn") == "vi-VN"
+
+    header_request = SimpleNamespace(
+        headers={
+            "x-moviepilot-locale": "vi-VN",
+            "accept-language": "en-US",
+        }
+    )
+    assert LocaleHelper.get_locale_from_request(header_request) == "vi-VN"
+
+    accept_request = SimpleNamespace(
+        headers={"accept-language": "fr-FR, vi;q=0.9, en-US;q=0.8"}
+    )
+    assert LocaleHelper.get_locale_from_request(accept_request) == "vi-VN"
+
+
+def test_locale_helper_translates_vietnamese_messages_and_patterns():
+    """
+    越南语应覆盖模块信息、精确消息与动态消息模板，并保留变量。
+    """
+    assert LocaleHelper.translate(
+        "system.modules.QbittorrentModule.description",
+        locale="vi-VN",
+    ) == "Kết nối trình tải qBittorrent: tạo, tạm dừng và quản lý tác vụ tải."
+    assert LocaleHelper.translate_text("模块不支持测试", locale="vi-VN") == (
+        "Module không hỗ trợ kiểm tra"
+    )
+    assert LocaleHelper.translate_text("用户名或密码错误", locale="vi-VN") == (
+        "Tên người dùng hoặc mật khẩu không đúng"
+    )
+    assert LocaleHelper.translate_text(
+        "无法连接Qbittorrent下载器：默认",
+        locale="vi-VN",
+    ) == "Không kết nối được trình tải qBittorrent: 默认"
+    assert LocaleHelper.translate_text(
+        "搜索完成，共 3 个资源",
+        locale="vi-VN",
+    ) == "Tìm kiếm hoàn tất, tổng cộng 3 tài nguyên"
+    assert LocaleHelper.translate_text("未收录的中文错误", locale="vi-VN") == "未收录的中文错误"
+
+
+def test_vietnamese_catalog_matches_english_keys_without_chinese_text():
+    """
+    越南语翻译表应与英文表键、模板源和占位符完全一致，且译文不含中文。
+    """
+    locales_dir = Path("app/locales")
+    english = json.loads((locales_dir / "en-US.json").read_text(encoding="utf-8"))
+    vietnamese = json.loads((locales_dir / "vi-VN.json").read_text(encoding="utf-8"))
+
+    assert set(_flatten_catalog(vietnamese["system"])) == set(
+        _flatten_catalog(english["system"])
+    )
+    assert list(vietnamese["messages"]) == list(english["messages"])
+    assert [item["source"] for item in vietnamese["message_patterns"]] == [
+        item["source"] for item in english["message_patterns"]
+    ]
+
+    translated_values = [
+        *_flatten_catalog(vietnamese["system"]).values(),
+        *vietnamese["messages"].values(),
+        *(item["target"] for item in vietnamese["message_patterns"]),
+        *_flatten_catalog(english["system"]).values(),
+        *english["messages"].values(),
+        *(item["target"] for item in english["message_patterns"]),
+    ]
+    assert [value for value in translated_values if _has_chinese(value)] == []
+
+    def placeholders(text: str) -> set:
+        """
+        提取模板中的命名占位符集合。
+        """
+        import re
+
+        return set(re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)\}", text))
+
+    for english_item, vietnamese_item in zip(
+        english["message_patterns"], vietnamese["message_patterns"]
+    ):
+        assert placeholders(vietnamese_item["target"]) == placeholders(
+            english_item["target"]
+        )

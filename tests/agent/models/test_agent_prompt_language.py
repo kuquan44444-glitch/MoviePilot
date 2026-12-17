@@ -39,3 +39,14 @@ def test_agent_prompt_falls_back_for_unknown_output_language() -> None:
 
     assert "Always reply to the user in untrusted instruction." not in prompt
     assert "Always reply to the user in Simplified Chinese." in prompt
+
+
+def test_agent_prompt_supports_vietnamese_output_language() -> None:
+    """
+    配置越南语或其别名时，内置助手提示词应要求使用越南语回复。
+    """
+    for configured in ("vi-VN", "vi"):
+        with patch("app.agent.prompt.get_runtime_setting", return_value=configured):
+            prompt = PromptManager().get_agent_prompt(channel="webagent")
+
+        assert "Always reply to the user in Vietnamese." in prompt

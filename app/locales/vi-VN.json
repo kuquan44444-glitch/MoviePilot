@@ -1,0 +1,1918 @@
+{
+  "system": {
+    "modules": {
+      "BangumiModule": {
+        "name": "Bangumi",
+        "description": "Nguồn dữ liệu anime Bangumi dùng để nhận diện, tìm kiếm và khám phá media."
+      },
+      "AmllModule": {
+        "name": "AMLL TTML",
+        "description": "Dùng dịch vụ AMLL TTML làm nguồn lời bài hát khi lấy thông tin nhạc."
+      },
+      "AniListModule": {
+        "name": "AniList",
+        "description": "Nguồn dữ liệu anime AniList dùng để nhận diện, tìm kiếm và khám phá media."
+      },
+      "DiscordModule": {
+        "name": "Discord",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới Discord."
+      },
+      "DoubanModule": {
+        "name": "Douban",
+        "description": "Nguồn dữ liệu Douban để nhận diện, tìm kiếm phim, chương trình truyền hình, nhạc và danh sách khám phá."
+      },
+      "EmbyModule": {
+        "name": "Emby",
+        "description": "Kết nối máy chủ media Emby: đồng bộ thư viện media, làm mới và điều khiển phát."
+      },
+      "FanartModule": {
+        "name": "Fanart",
+        "description": "Bổ sung poster, ảnh nền và hình ảnh từ Fanart.tv khi lấy thông tin phim."
+      },
+      "FeishuModule": {
+        "name": "Feishu",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới bot Feishu."
+      },
+      "FileManagerModule": {
+        "name": "Sắp xếp file",
+        "description": "Thực hiện đọc, sao chép, di chuyển, đổi tên và xóa file phục vụ sắp xếp media."
+      },
+      "FilterModule": {
+        "name": "Bộ lọc",
+        "description": "Áp dụng quy tắc lọc, từ khóa nhận diện và khớp nhóm phát hành khi tìm kiếm, tải xuống và sắp xếp."
+      },
+      "ImdbModule": {
+        "name": "IMDb",
+        "description": "Nguồn dữ liệu IMDb để nhận diện và tìm kiếm phim, chương trình truyền hình."
+      },
+      "IndexerModule": {
+        "name": "Chỉ mục trang nguồn",
+        "description": "Lập chỉ mục trang nguồn và tìm kiếm tài nguyên, cung cấp kết quả đã phân tích cho quy trình tải xuống."
+      },
+      "ListenBrainzModule": {
+        "name": "ListenBrainz",
+        "description": "Cung cấp bảng xếp hạng và dữ liệu gợi ý ListenBrainz cho trang khám phá nhạc."
+      },
+      "JellyfinModule": {
+        "name": "Jellyfin",
+        "description": "Kết nối máy chủ media Jellyfin: đồng bộ thư viện media, làm mới và điều khiển phát."
+      },
+      "VyoModule": {
+        "name": "Vyo",
+        "description": "Kết nối máy chủ media Vyo (dịch vụ media tích hợp của Muvyo) và đồng bộ thư viện media."
+      },
+      "LrclibModule": {
+        "name": "LRCLIB",
+        "description": "Tra cứu lời bài hát LRCLIB khi lấy thông tin nhạc."
+      },
+      "MusicBrainzModule": {
+        "name": "MusicBrainz",
+        "description": "Nguồn dữ liệu nhận diện nhạc cốt lõi cho tìm kiếm nhạc, bản ghi, bản phát hành, nghệ sĩ và metadata."
+      },
+      "PlexModule": {
+        "name": "Plex",
+        "description": "Kết nối máy chủ media Plex: đồng bộ thư viện media, làm mới và điều khiển phát."
+      },
+      "PostgreSQLModule": {
+        "name": "PostgreSQL",
+        "description": "Lưu cài đặt hệ thống, media, đăng ký theo dõi, tác vụ và dữ liệu ứng dụng khác."
+      },
+      "QbittorrentModule": {
+        "name": "qBittorrent",
+        "description": "Kết nối trình tải qBittorrent: tạo, tạm dừng và quản lý tác vụ tải."
+      },
+      "QQBotModule": {
+        "name": "QQ",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới bot QQ."
+      },
+      "RedisModule": {
+        "name": "Bộ nhớ đệm Redis",
+        "description": "Lưu bộ nhớ đệm, hàng đợi và trạng thái chạy giữa các tiến trình cho lập lịch và tiến trình trực tiếp."
+      },
+      "RtorrentModule": {
+        "name": "rTorrent",
+        "description": "Kết nối trình tải rTorrent: tạo, tạm dừng và quản lý tác vụ tải."
+      },
+      "SlackModule": {
+        "name": "Slack",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới Slack."
+      },
+      "SubtitleModule": {
+        "name": "Phụ đề trang nguồn",
+        "description": "Tìm phụ đề trên trang nguồn, tải xuống và đưa vào quá trình sắp xếp media."
+      },
+      "SynologyChatModule": {
+        "name": "Synology Chat",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới Synology Chat."
+      },
+      "TelegramModule": {
+        "name": "Telegram",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới bot Telegram."
+      },
+      "TheMovieDbModule": {
+        "name": "TheMovieDb",
+        "description": "Nguồn dữ liệu phim và chương trình truyền hình cốt lõi cho nhận diện, tìm kiếm, khám phá, gợi ý, nhân vật và bộ sưu tập."
+      },
+      "TheTvDbModule": {
+        "name": "TheTvDb",
+        "description": "Nguồn dữ liệu TheTvDb để nhận diện chương trình truyền hình và bổ sung metadata."
+      },
+      "TheAudioDbModule": {
+        "name": "TheAudioDB",
+        "description": "Nguồn dữ liệu phụ TheAudioDB để nhận diện nhạc và tìm kiếm nghệ sĩ."
+      },
+      "TransmissionModule": {
+        "name": "Transmission",
+        "description": "Kết nối trình tải Transmission: tạo, tạm dừng và quản lý tác vụ tải."
+      },
+      "TrimeMediaModule": {
+        "name": "Trime Media",
+        "description": "Kết nối máy chủ media Trime Media và đồng bộ thư viện media."
+      },
+      "UgreenModule": {
+        "name": "UGREEN",
+        "description": "Kết nối máy chủ media UGREEN Media và đồng bộ thư viện media."
+      },
+      "VoceChatModule": {
+        "name": "VoceChat",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới VoceChat."
+      },
+      "WebPushModule": {
+        "name": "WebPush",
+        "description": "Đẩy thông báo hệ thống tới người dùng qua Web Push của trình duyệt."
+      },
+      "WechatModule": {
+        "name": "WeCom",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới bot WeCom."
+      },
+      "WechatClawBotModule": {
+        "name": "WeChat ClawBot",
+        "description": "Gửi sự kiện hệ thống và kết quả tác vụ tới WeChat ClawBot."
+      },
+      "ZSpaceModule": {
+        "name": "Zspace",
+        "description": "Kết nối máy chủ media Zspace và đồng bộ thư viện media."
+      }
+    },
+    "module_test": {
+      "unsupported": "Module không hỗ trợ kiểm tra"
+    },
+    "storage": {
+      "local": "Cục bộ",
+      "alipan": "Aliyun Drive",
+      "u115": "115 Cloud",
+      "rclone": "RClone",
+      "alist": "OpenList",
+      "alistgo": "AList",
+      "smb": "Chia sẻ mạng SMB"
+    }
+  },
+  "messages": {
+    "不支持的 Agent 历史协议版本": "Phiên bản giao thức lịch sử Agent không được hỗ trợ",
+    "Agent 历史协议版本 2 尚未启用": "Phiên bản giao thức lịch sử Agent 2 chưa được bật",
+    "新增历史字段必须显式协商版本 2": "Trường lịch sử mới yêu cầu thương lượng rõ phiên bản 2",
+    "版本 2 的按钮回调尚未接入": "Callback nút bấm của phiên bản 2 chưa được triển khai",
+    "版本 2 需要严格按钮回调参数": "Phiên bản 2 yêu cầu tham số callback nút bấm hợp lệ",
+    "版本 2 需要严格轮次与实例参数": "Phiên bản 2 yêu cầu tham số lượt và phiên bản thể hiện hợp lệ",
+    "准备历史必须显式协商版本 2": "Chuẩn bị lịch sử yêu cầu thương lượng rõ phiên bản 2",
+    "会话不存在或无权操作": "Cuộc trò chuyện không tồn tại hoặc bạn không có quyền thao tác",
+    "会话历史已变化，请重新读取": "Lịch sử cuộc trò chuyện đã thay đổi, vui lòng đọc lại",
+    "输入回执查询必须显式协商版本 2": "Truy vấn biên nhận đầu vào yêu cầu thương lượng rõ phiên bản 2",
+    "版本 2 需要精确展示版本前置条件": "Phiên bản 2 yêu cầu điều kiện tiên quyết chính xác về phiên bản hiển thị",
+    "会话实例已变化，请重新读取": "Thể hiện cuộc trò chuyện đã thay đổi, vui lòng đọc lại",
+    "展示版本已变化，请重新读取": "Phiên bản hiển thị đã thay đổi, vui lòng đọc lại",
+    "保存此会话需要实例及展示版本前置条件": "Lưu cuộc trò chuyện này yêu cầu điều kiện tiên quyết về thể hiện và phiên bản hiển thị",
+    "输入身份已绑定另一组执行参数": "Danh tính đầu vào này đã gắn với bộ tham số thực thi khác",
+    "版本 2 的业务发送尚未接入": "Gửi nghiệp vụ của phiên bản 2 chưa được triển khai",
+    "音乐功能已关闭": "Tính năng nhạc đã tắt",
+    "整理任务已清理": "Tác vụ sắp xếp đã được dọn dẹp",
+    "暂无到期订阅，无需搜索": "Chưa có đăng ký theo dõi nào đến hạn tìm kiếm",
+    "调用工具失败": "Gọi công cụ thất bại",
+    "无效的媒体来源": "Nguồn media không hợp lệ",
+    "该媒体来源不支持此音乐接口": "Nguồn media này không hỗ trợ giao diện nhạc này",
+    "媒体来源和媒体 ID 必须同时提供": "Nguồn media và ID media phải được cung cấp cùng nhau",
+    "media_source 和 media_id 必须同时提供": "media_source và media_id phải được cung cấp cùng nhau",
+    "新增订阅时必须同时提供有效的 media_source 和 media_id": "Khi thêm đăng ký theo dõi phải cung cấp đồng thời media_source và media_id hợp lệ",
+    "更新媒体身份时必须同时提供有效的 media_source 和 media_id": "Khi cập nhật danh tính media phải cung cấp đồng thời media_source và media_id hợp lệ",
+    "目标媒体身份已有订阅，当前修改已取消": "Danh tính media đích đã có đăng ký theo dõi, thay đổi lần này đã bị hủy",
+    "分类策略已被其他会话更新，请刷新后重试": "Chính sách phân loại đã được phiên khác cập nhật, vui lòng làm mới rồi thử lại",
+    "分类策略已被其他会话更新，请重新加载或合并后再发布": "Chính sách phân loại đã được phiên khác cập nhật, vui lòng tải lại hoặc hợp nhất trước khi phát hành lại",
+    "分类策略校验失败": "Kiểm tra chính sách phân loại thất bại",
+    "分类策略转换失败": "Chuyển đổi chính sách phân loại thất bại",
+    "不支持的分类策略模板": "Mẫu chính sách phân loại không được hỗ trợ",
+    "模块不支持测试": "Module không hỗ trợ kiểm tra",
+    "模块无需探测": "Module không cần thăm dò",
+    "网络请求失败": "Yêu cầu mạng thất bại",
+    "TMDB请求失败": "Yêu cầu TMDB thất bại",
+    "无效的媒体类型": "Loại media không hợp lệ",
+    "ListenBrainz 来源只支持音乐媒体类型": "Nguồn ListenBrainz chỉ hỗ trợ loại media nhạc",
+    "无效的音乐实体类型": "Loại thực thể nhạc không hợp lệ",
+    "无效的榜单周期": "Chu kỳ bảng xếp hạng không hợp lệ",
+    "无效的榜单排序": "Thứ tự sắp xếp bảng xếp hạng không hợp lệ",
+    "新发行结果只支持专辑": "Kết quả phát hành mới chỉ hỗ trợ album",
+    "无效的新发行排序": "Thứ tự sắp xếp phát hành mới không hợp lệ",
+    "past 和 future 不能同时为 false": "past và future không thể cùng là false",
+    "音乐推荐需使用 ListenBrainz 来源": "Gợi ý nhạc cần dùng nguồn ListenBrainz",
+    "directory_type 无效": "directory_type không hợp lệ",
+    "存储配置项必须是对象": "Mỗi mục cấu hình lưu trữ phải là một đối tượng",
+    "存储实例 ID 必须是 1 至 48 位字母、数字、点、下划线或连字符": "ID thể hiện lưu trữ phải gồm 1 đến 48 ký tự chữ, số, dấu chấm, gạch dưới hoặc gạch ngang",
+    "本地存储实例 ID 必须是 local": "ID thể hiện lưu trữ cục bộ phải là local",
+    "授权状态已失效，请重新生成": "Trạng thái ủy quyền đã hết hiệu lực, vui lòng tạo lại",
+    "远程存储实例 ID 不能与存储类型相同": "ID thể hiện lưu trữ từ xa không được trùng với loại lưu trữ",
+    "存储配置必须是数组或 null": "Cấu hình lưu trữ phải là mảng hoặc null",
+    "存储实例的类型不能修改，请新增存储实例": "Không thể sửa loại của thể hiện lưu trữ, vui lòng thêm thể hiện lưu trữ mới",
+    "存储实例 ID 不能重复": "ID thể hiện lưu trữ không được trùng lặp",
+    "本地存储只能添加一个实例": "Chỉ được thêm một thể hiện lưu trữ cục bộ",
+    "存储实例不存在": "Thể hiện lưu trữ không tồn tại",
+    "存储配置保存失败": "Lưu cấu hình lưu trữ thất bại",
+    "storage_type 无效": "storage_type không hợp lệ",
+    "媒体服务器请求失败": "Yêu cầu tới máy chủ media thất bại",
+    "附件保存失败": "Lưu tệp đính kèm thất bại",
+    "请完成数据库升级后重新登录": "Vui lòng hoàn tất nâng cấp cơ sở dữ liệu rồi đăng nhập lại",
+    "通知配置保存成功": "Đã lưu cấu hình thông báo thành công",
+    "通知配置保存失败": "Lưu cấu hình thông báo thất bại",
+    "通知配置已保存，但缓存同步失败，请重试": "Đã lưu cấu hình thông báo nhưng đồng bộ bộ nhớ đệm thất bại, vui lòng thử lại",
+    "该选择已失效，请重新发起选择": "Lựa chọn này đã hết hiệu lực, vui lòng bắt đầu chọn lại",
+    "会话不存在或无权访问": "Cuộc trò chuyện không tồn tại hoặc bạn không có quyền truy cập",
+    "会话保存失败": "Lưu cuộc trò chuyện thất bại",
+    "后台服务不存在": "Dịch vụ nền không tồn tại",
+    "当前管理用户缺少可审计身份": "Người dùng quản trị hiện tại thiếu danh tính có thể kiểm toán",
+    "人工复核任务不存在": "Tác vụ rà soát thủ công không tồn tại",
+    "任务添加失败": "Thêm tác vụ thất bại",
+    "没有需要搜索的订阅": "Không có đăng ký theo dõi nào cần tìm kiếm",
+    "这个订阅已经在搜索中，请稍候": "Đăng ký theo dõi này đang được tìm kiếm, vui lòng chờ",
+    "已安排搜索，很快开始": "Đã lên lịch tìm kiếm, sẽ bắt đầu sớm",
+    "当前没有可检查的订阅资源": "Hiện không có tài nguyên đăng ký theo dõi nào để kiểm tra",
+    "正在整理订阅资源 ...": "Đang sắp xếp tài nguyên đăng ký theo dõi ...",
+    "订阅资源检查完成": "Kiểm tra tài nguyên đăng ký theo dõi hoàn tất",
+    "订阅资源检查已停止，部分订阅这次未检查": "Kiểm tra tài nguyên đăng ký theo dõi đã dừng, một số đăng ký theo dõi lần này chưa được kiểm tra",
+    "订阅资源检查结束，部分订阅没有完成": "Kiểm tra tài nguyên đăng ký theo dõi đã kết thúc, một số đăng ký theo dõi chưa hoàn thành",
+    "订阅资源检查完成，部分订阅这次未检查": "Kiểm tra tài nguyên đăng ký theo dõi hoàn tất, một số đăng ký theo dõi lần này chưa được kiểm tra",
+    "订阅搜索正在处理中，本次不再重复开始": "Tìm kiếm đăng ký theo dõi đang xử lý, lần này không bắt đầu lại",
+    "订阅资源检查正在进行，本次不再重复开始": "Kiểm tra tài nguyên đăng ký theo dõi đang diễn ra, lần này không bắt đầu lại",
+    "无法识别媒体信息": "Không nhận diện được thông tin media",
+    "未识别到媒体信息": "Chưa nhận diện được thông tin media",
+    "未识别到音乐信息": "Chưa nhận diện được thông tin nhạc",
+    "未识别到专辑信息": "Chưa nhận diện được thông tin album",
+    "具体发行版仅支持 MusicBrainz 专辑": "Bản phát hành cụ thể chỉ hỗ trợ album MusicBrainz",
+    "指定音乐发行版需要 MusicBrainz 专辑来源、Release Group ID 和 music_type=album": "Chỉ định bản phát hành nhạc cần nguồn album MusicBrainz, Release Group ID và music_type=album",
+    "音乐发行版不能用于影视整理": "Bản phát hành nhạc không thể dùng để sắp xếp phim hoặc chương trình truyền hình",
+    "指定音乐发行版需要 MusicBrainz 专辑身份": "Chỉ định bản phát hành nhạc cần danh tính album MusicBrainz",
+    "指定发行版需要读取本地音频并对齐曲目，请先将所选音乐下载到本地": "Chỉ định bản phát hành cần đọc âm thanh cục bộ và căn chỉnh track, vui lòng tải nhạc đã chọn về máy trước",
+    "未能读取所选发行版的曲目，或该版不属于所选专辑，请核对发行 ID 后重试": "Không đọc được track của bản phát hành đã chọn, hoặc bản này không thuộc album đã chọn, vui lòng kiểm tra Release ID rồi thử lại",
+    "未识别到艺术家信息": "Chưa nhận diện được thông tin nghệ sĩ",
+    "音乐实体类型无效，仅支持 recording 或 album": "Loại thực thể nhạc không hợp lệ, chỉ hỗ trợ recording hoặc album",
+    "音乐下载只能使用音乐元数据源": "Tải nhạc chỉ có thể dùng nguồn metadata nhạc",
+    "艺术家合集只能使用音乐元数据源": "Bộ sưu tập nghệ sĩ chỉ có thể dùng nguồn metadata nhạc",
+    "音乐重新识别只能使用音乐元数据源": "Nhận diện lại nhạc chỉ có thể dùng nguồn metadata nhạc",
+    "读取数据库备份列表失败，请查看日志": "Đọc danh sách sao lưu cơ sở dữ liệu thất bại, vui lòng xem nhật ký",
+    "创建数据库备份失败，请查看日志": "Tạo sao lưu cơ sở dữ liệu thất bại, vui lòng xem nhật ký",
+    "已有数据库备份任务正在执行": "Đã có tác vụ sao lưu cơ sở dữ liệu đang chạy",
+    "数据库备份文件名无效": "Tên file sao lưu cơ sở dữ liệu không hợp lệ",
+    "数据库备份不存在": "Sao lưu cơ sở dữ liệu không tồn tại",
+    "校验数据库备份失败，请查看日志": "Kiểm tra sao lưu cơ sở dữ liệu thất bại, vui lòng xem nhật ký",
+    "删除数据库备份失败，请查看日志": "Xóa sao lưu cơ sở dữ liệu thất bại, vui lòng xem nhật ký",
+    "数据库备份周期格式不正确": "Định dạng chu kỳ sao lưu cơ sở dữ liệu không đúng",
+    "数据库备份目录必须是路径字符串": "Thư mục sao lưu cơ sở dữ liệu phải là chuỗi đường dẫn",
+    "数据库备份过期天数必须是大于等于 0 的整数": "Số ngày hết hạn sao lưu cơ sở dữ liệu phải là số nguyên lớn hơn hoặc bằng 0",
+    "数据库备份最大保留份数必须是大于等于 0 的整数": "Số bản sao lưu cơ sở dữ liệu tối đa phải là số nguyên lớn hơn hoặc bằng 0",
+    "记录不存在": "Bản ghi không tồn tại",
+    "MoviePilot智能助手未启用": "Trợ lý AI MoviePilot chưa được bật",
+    "整理记录不存在": "Bản ghi sắp xếp không tồn tại",
+    "未提供有效的整理记录": "Chưa cung cấp bản ghi sắp xếp hợp lệ",
+    "请配置LLM提供商和模型": "Vui lòng cấu hình nhà cung cấp và mô hình LLM",
+    "请先配置 LLM 模型": "Vui lòng cấu hình mô hình LLM trước",
+    "请先启用智能助手": "Vui lòng bật trợ lý AI trước",
+    "请先配置 LLM API Key": "Vui lòng cấu hình LLM API Key trước",
+    "模型响应为空": "Phản hồi của mô hình trống",
+    "LLM 调用超时": "Gọi LLM quá thời gian chờ",
+    "刮削路径无效": "Đường dẫn lấy thông tin phim không hợp lệ",
+    "指定媒体ID时必须同时指定媒体数据源": "Khi chỉ định ID media phải chỉ định đồng thời nguồn dữ liệu media",
+    "媒体ID格式无效": "Định dạng ID media không hợp lệ",
+    "MusicBrainz 只能用于音乐刮削": "MusicBrainz chỉ có thể dùng để lấy thông tin nhạc",
+    "音乐元数据源只能用于音乐刮削": "Nguồn metadata nhạc chỉ có thể dùng để lấy thông tin nhạc",
+    "艺术家合集任务添加失败": "Thêm tác vụ bộ sưu tập nghệ sĩ thất bại",
+    "刮削失败，无法识别音乐信息": "Lấy thông tin nhạc thất bại, không nhận diện được thông tin nhạc",
+    "刮削失败，无法识别媒体信息": "Lấy thông tin phim thất bại, không nhận diện được thông tin media",
+    "刮削路径不存在": "Đường dẫn lấy thông tin phim không tồn tại",
+    "保存成功": "Đã lưu thành công",
+    "保存失败": "Lưu thất bại",
+    "保存MCP配置成功": "Đã lưu cấu hình MCP thành công",
+    "保存MCP配置失败": "Lưu cấu hình MCP thất bại",
+    "参数错误": "Tham số không hợp lệ",
+    "未配置媒体服务器": "Chưa cấu hình máy chủ media",
+    "未找到播放地址": "Không tìm thấy địa chỉ phát",
+    "未找到已入库媒体": "Không tìm thấy media đã có trong thư viện",
+    "未找到已入库音乐": "Không tìm thấy nhạc đã có trong thư viện",
+    "未找到已入库电视剧": "Không tìm thấy chương trình truyền hình đã có trong thư viện",
+    "未找到外挂字幕": "Không tìm thấy phụ đề rời",
+    "未找到音乐歌词": "Không tìm thấy lời bài hát",
+    "未找到同名字幕": "Không tìm thấy phụ đề trùng tên",
+    "媒体文件不可读取": "File media không đọc được",
+    "媒体文件路径无效": "Đường dẫn file media không hợp lệ",
+    "媒体服务器未提供文件路径": "Máy chủ media không cung cấp đường dẫn file",
+    "媒体服务器不支持文件流且本地文件不可读取": "Máy chủ media không hỗ trợ truyền trực tiếp file và thể hiện này không đọc được file cục bộ",
+    "当前实例无法访问媒体文件": "Thể hiện hiện tại không truy cập được file media",
+    "STRM 播放地址不受支持": "Địa chỉ phát STRM không được hỗ trợ",
+    "STRM 播放地址无法解析": "Không phân giải được địa chỉ phát STRM",
+    "STRM 播放地址目标不受支持": "Đích của địa chỉ phát STRM không được hỗ trợ",
+    "STRM 文件格式不受支持": "Định dạng file STRM không được hỗ trợ",
+    "STRM 文件不可读取": "File STRM không đọc được",
+    "STRM 文件内容无效": "Nội dung file STRM không hợp lệ",
+    "STRM 指向的媒体文件不存在": "File media mà STRM trỏ tới không tồn tại",
+    "请求的字节范围无效": "Khoảng byte yêu cầu không hợp lệ",
+    "请求的字节范围超出文件长度": "Khoảng byte yêu cầu vượt quá độ dài file",
+    "STRM 上游连接失败": "Kết nối tới nguồn STRM thất bại",
+    "STRM 上游重定向无效": "Nguồn STRM trả về chuyển hướng không hợp lệ",
+    "STRM 上游重定向次数过多": "Nguồn STRM chuyển hướng quá nhiều lần",
+    "STRM 上游媒体读取失败": "Đọc media từ nguồn STRM thất bại",
+    "STRM 上游不支持 Range，无法提供可靠跳转": "Nguồn STRM không hỗ trợ Range, không thể tua đáng tin cậy",
+    "该音乐格式不支持在线播放": "Định dạng nhạc này không hỗ trợ phát trực tuyến",
+    "仅支持本地媒体文件": "Chỉ hỗ trợ file media cục bộ",
+    "仅支持媒体文件": "Chỉ hỗ trợ file media",
+    "该文件格式不支持在线播放": "Định dạng file này không hỗ trợ phát trực tuyến",
+    "该文件格式不支持在线流式播放": "Định dạng file này không hỗ trợ phát trực tuyến dạng luồng",
+    "该存储暂不支持在线流式播放": "Lưu trữ này tạm thời không hỗ trợ phát trực tuyến dạng luồng",
+    "未找到远端媒体文件": "Không tìm thấy file media từ xa",
+    "媒体服务器剧集查询失败": "Máy chủ media truy vấn tập phim thất bại",
+    "未找到媒体服务器字幕": "Không tìm thấy phụ đề của máy chủ media",
+    "未找到章节缩略图": "Không tìm thấy ảnh thu nhỏ chương",
+    "媒体服务器浏览请求失败": "Yêu cầu duyệt máy chủ media thất bại",
+    "媒体服务器索引请求失败": "Yêu cầu chỉ mục máy chủ media thất bại",
+    "媒体服务器未提供名称索引": "Máy chủ media không cung cấp chỉ mục tên",
+    "未找到媒体服务器条目详情": "Không tìm thấy chi tiết mục của máy chủ media",
+    "媒体服务器季列表查询失败": "Truy vấn danh sách mùa của máy chủ media thất bại",
+    "媒体服务器分集列表查询失败": "Truy vấn danh sách tập của máy chủ media thất bại",
+    "过期或重复的播放事件已忽略": "Đã bỏ qua sự kiện phát đã cũ hoặc trùng lặp",
+    "媒体服务器账号凭据已失效，请在设置中重新绑定以恢复实时播放会话": "Thông tin đăng nhập máy chủ media đã hết hiệu lực, vui lòng liên kết lại tài khoản trong Cài đặt để khôi phục phiên phát trực tiếp",
+    "当前媒体服务器未记录播放进度": "Máy chủ media hiện tại không ghi tiến độ phát",
+    "当前登录身份缺少用户名": "Danh tính đăng nhập hiện tại thiếu tên người dùng",
+    "未找到对应的已启用媒体服务器": "Không tìm thấy máy chủ media đã bật tương ứng",
+    "当前媒体服务器无需单独绑定账号": "Máy chủ media hiện tại không cần liên kết tài khoản riêng",
+    "仅 Plex 支持直接提交访问令牌绑定": "Chỉ Plex hỗ trợ liên kết bằng cách gửi trực tiếp mã truy cập",
+    "请填写媒体服务器用户名": "Vui lòng nhập tên người dùng máy chủ media",
+    "请填写媒体服务器用户名和密码": "Vui lòng nhập tên người dùng và mật khẩu máy chủ media",
+    "媒体服务器账号验证失败，请核对凭据后重试": "Xác minh tài khoản máy chủ media thất bại, vui lòng kiểm tra thông tin đăng nhập rồi thử lại",
+    "保存媒体服务器账号绑定失败": "Lưu liên kết tài khoản máy chủ media thất bại",
+    "媒体服务器账号绑定成功": "Đã liên kết tài khoản máy chủ media thành công",
+    "已解除媒体服务器账号绑定": "Đã hủy liên kết tài khoản máy chủ media",
+    "当前服务器未绑定账号": "Máy chủ hiện tại chưa liên kết tài khoản",
+    "验证码错误": "Mã xác minh không đúng",
+    "密码错误": "Mật khẩu không đúng",
+    "注册请求已失效，请重新发起注册": "Yêu cầu đăng ký đã hết hiệu lực, vui lòng bắt đầu đăng ký lại",
+    "通行密钥注册成功": "Đã đăng ký passkey thành công",
+    "访问域名与系统配置不一致，请使用配置的域名重试": "Tên miền truy cập không khớp cấu hình hệ thống, vui lòng thử lại bằng tên miền đã cấu hình",
+    "通行密钥注册验证失败，请重新发起注册后重试": "Xác minh đăng ký passkey thất bại, vui lòng bắt đầu đăng ký lại rồi thử lại",
+    "通行密钥注册失败，请稍后重试": "Đăng ký passkey thất bại, vui lòng thử lại sau",
+    "认证失败": "Xác thực thất bại",
+    "认证请求已失效": "Yêu cầu xác thực đã hết hiệu lực",
+    "通行密钥已删除": "Đã xóa passkey",
+    "通行密钥不存在或无权删除": "Passkey không tồn tại hoặc bạn không có quyền xóa",
+    "验证失败": "Xác minh thất bại",
+    "没有传入仓库地址，无法正确安装插件，请检查配置": "Chưa truyền địa chỉ kho lưu trữ, không thể cài đặt plugin đúng cách, vui lòng kiểm tra cấu hình",
+    "插件分身创建成功": "Đã tạo bản sao plugin thành công",
+    "请至少选择一项要清理的内容": "Vui lòng chọn ít nhất một mục cần dọn dẹp",
+    "默认调用目标正被并发修改，请重试": "Đích gọi mặc định đang bị sửa đồng thời, vui lòng thử lại",
+    "未识别到豆瓣媒体信息": "Chưa nhận diện được thông tin media Douban",
+    "未识别到TMDB媒体信息": "Chưa nhận diện được thông tin media TMDB",
+    "未知的媒体ID": "ID media không xác định",
+    "未搜索到任何资源": "Không tìm thấy tài nguyên nào",
+    "未搜索到任何字幕": "Không tìm thấy phụ đề nào",
+    "没有可用的搜索结果": "Không có kết quả tìm kiếm khả dụng",
+    "站点地址不能为空": "Địa chỉ trang nguồn không được để trống",
+    "用户未通过认证，无法使用站点功能！": "Người dùng chưa qua xác thực, không thể dùng tính năng trang nguồn!",
+    "该站点不支持，请检查站点域名是否正确": "Trang nguồn này không được hỗ trợ, vui lòng kiểm tra tên miền trang nguồn có đúng không",
+    "站点不存在": "Trang nguồn không tồn tại",
+    "站点 {site} 未配置域名": "Trang nguồn {site} chưa cấu hình tên miền",
+    "CookieCloud同步任务已启动！": "Tác vụ đồng bộ CookieCloud đã bắt đầu!",
+    "站点已重置！": "Trang nguồn đã được đặt lại!",
+    "站点不支持索引或未通过用户认证！": "Trang nguồn không hỗ trợ lập chỉ mục hoặc người dùng chưa qua xác thực!",
+    "站点图标不存在！": "Biểu tượng trang nguồn không tồn tại!",
+    "请输入认证站点和认证参数": "Vui lòng nhập trang nguồn xác thực và tham số xác thực",
+    "新名称为空": "Tên mới trống",
+    "订阅不存在": "Đăng ký theo dõi không tồn tại",
+    "订阅分享参数不完整": "Tham số chia sẻ đăng ký theo dõi chưa đầy đủ",
+    "订阅不存在或无权查看": "Đăng ký theo dõi không tồn tại hoặc không có quyền xem",
+    "订阅历史不存在": "Lịch sử đăng ký theo dõi không tồn tại",
+    "无权删除该订阅历史": "Không có quyền xóa lịch sử đăng ký theo dõi này",
+    "无权删除该订阅": "Không có quyền xóa đăng ký theo dõi này",
+    "无效的订阅状态": "Trạng thái đăng ký theo dõi không hợp lệ",
+    "不支持的通知类型": "Loại thông báo không được hỗ trợ",
+    "不支持的媒体类型": "Loại media không được hỗ trợ",
+    "请求参数不正确": "Tham số yêu cầu không đúng",
+    "所有配置项更新成功": "Đã cập nhật tất cả mục cấu hình thành công",
+    "不支持的 Wiki 同步地址": "Địa chỉ đồng bộ Wiki không được hỗ trợ",
+    "无法访问 Wiki 插件仓库清单": "Không truy cập được danh sách kho plugin Wiki",
+    "未在 Wiki 中识别到插件仓库地址": "Không nhận diện được địa chỉ kho plugin trong Wiki",
+    "未识别到媒体信息！": "Không nhận diện được thông tin media!",
+    "不符合过滤规则！": "Không khớp quy tắc lọc!",
+    "测试目标不存在": "Đích kiểm tra không tồn tại",
+    "测试目标发生了未授权跳转": "Đích kiểm tra đã chuyển hướng không được phép",
+    "测试目标重定向次数过多": "Đích kiểm tra chuyển hướng quá nhiều lần",
+    "当前运行环境不支持重启操作！": "Môi trường chạy hiện tại không hỗ trợ thao tác khởi động lại!",
+    "当前运行环境不支持升级操作！": "Môi trường chạy hiện tại không hỗ trợ thao tác nâng cấp!",
+    "Release 更新请使用 /system/update/check、download 和 install 接口": "Cập nhật Release vui lòng dùng giao diện /system/update/check, download và install",
+    "命令不能为空！": "Lệnh không được để trống!",
+    "未找到指定的种子": "Không tìm thấy torrent đã chỉ định",
+    "种子删除成功": "Đã xóa torrent thành công",
+    "种子缓存清理完成": "Dọn dẹp bộ nhớ đệm torrent hoàn tất",
+    "TheMovieDb 识别缓存不存在": "Bộ nhớ đệm nhận diện TheMovieDb không tồn tại",
+    "TheMovieDb 识别缓存删除成功": "Đã xóa bộ nhớ đệm nhận diện TheMovieDb thành công",
+    "TheMovieDb 识别缓存清理完成": "Dọn dẹp bộ nhớ đệm nhận diện TheMovieDb hoàn tất",
+    "音乐识别缓存不存在": "Bộ nhớ đệm nhận diện nhạc không tồn tại",
+    "音乐识别缓存删除成功": "Đã xóa bộ nhớ đệm nhận diện nhạc thành công",
+    "音乐识别缓存清理完成": "Dọn dẹp bộ nhớ đệm nhận diện nhạc hoàn tất",
+    "重新识别完成": "Nhận diện lại hoàn tất",
+    "未识别到新名称": "Chưa nhận diện được tên mới",
+    "缺少参数": "Thiếu tham số",
+    "用户已存在": "Người dùng đã tồn tại",
+    "密码需要同时包含字母、数字、特殊字符中的至少两项，且长度大于6位": "Mật khẩu cần chứa ít nhất hai trong ba loại: chữ cái, chữ số, ký tự đặc biệt, và dài hơn 6 ký tự",
+    "用户名不能为空": "Tên người dùng không được để trống",
+    "用户名已被使用": "Tên người dùng đã được sử dụng",
+    "系统已经完成初始化": "Hệ thống đã hoàn tất khởi tạo",
+    "SUPERUSER 已由配置文件或环境变量固定，初始化用户名不能修改": "SUPERUSER đã được cố định bởi file cấu hình hoặc biến môi trường, không thể sửa tên người dùng khởi tạo",
+    "必须保留至少一个启用的超级管理员": "Phải giữ ít nhất một quản trị viên cấp cao đang bật",
+    "用户不存在": "Người dùng không tồn tại",
+    "已存在相同名称的工作流": "Đã tồn tại quy trình trùng tên",
+    "创建工作流成功": "Đã tạo quy trình thành công",
+    "请填写工作流ID、分享标题和分享人": "Vui lòng điền ID quy trình, tiêu đề chia sẻ và người chia sẻ",
+    "工作流名称不能为空": "Tên quy trình không được để trống",
+    "actions字段JSON格式错误": "Trường actions có định dạng JSON không đúng",
+    "flows字段JSON格式错误": "Trường flows có định dạng JSON không đúng",
+    "context字段JSON格式错误": "Trường context có định dạng JSON không đúng",
+    "event_conditions字段JSON格式错误": "Trường event_conditions có định dạng JSON không đúng",
+    "复用成功": "Đã tái sử dụng thành công",
+    "工作流不存在": "Quy trình không tồn tại",
+    "定时工作流缺少定时器配置": "Quy trình theo lịch thiếu cấu hình bộ hẹn giờ",
+    "工作流触发类型不支持": "Loại kích hoạt quy trình không được hỗ trợ",
+    "工作流ID不能为空": "ID quy trình không được để trống",
+    "工作流更新必须携带 expected_definition_revision": "Cập nhật quy trình phải kèm expected_definition_revision",
+    "工作流定义版本不能为空或无效": "Phiên bản định nghĩa quy trình không được để trống hoặc không hợp lệ",
+    "工作流已被其他操作修改，请重新读取后再保存": "Quy trình đã bị thao tác khác sửa đổi, vui lòng đọc lại rồi lưu",
+    "更新成功": "Đã cập nhật thành công",
+    "删除成功": "Đã xóa thành công",
+    "豆瓣网络连接失败": "Kết nối mạng Douban thất bại",
+    "Bangumi网络连接失败": "Kết nối mạng Bangumi thất bại",
+    "fanart网络连接失败": "Kết nối mạng fanart thất bại",
+    "未配置站点或未通过用户认证": "Chưa cấu hình trang nguồn hoặc người dùng chưa qua xác thực",
+    "Redis连接失败，请检查配置": "Kết nối Redis thất bại, vui lòng kiểm tra cấu hình",
+    "无法打开网站！": "Không mở được trang web!",
+    "无法获取Token": "Không lấy được Token",
+    "连接成功": "Kết nối thành công",
+    "请求超时": "Yêu cầu quá thời gian chờ",
+    "DNS 解析失败": "Phân giải DNS thất bại",
+    "代理连接失败": "Kết nối proxy thất bại",
+    "TLS 连接失败": "Kết nối TLS thất bại",
+    "网络连接失败": "Kết nối mạng thất bại",
+    "认证请求失败": "Yêu cầu xác thực thất bại",
+    "认证接口未收到响应": "Giao diện xác thực không nhận được phản hồi",
+    "认证接口返回内容为空": "Nội dung giao diện xác thực trả về trống",
+    "认证接口返回内容与预期不符（不是 JSON 对象）": "Nội dung giao diện xác thực trả về không đúng kỳ vọng (không phải đối tượng JSON)",
+    "认证接口返回内容与预期不符（不是有效 JSON）": "Nội dung giao diện xác thực trả về không đúng kỳ vọng (không phải JSON hợp lệ)",
+    "认证接口返回内容与预期不符（缺少认证状态）": "Nội dung giao diện xác thực trả về không đúng kỳ vọng (thiếu trạng thái xác thực)",
+    "认证未通过，请检查凭据和站点用户状态！": "Xác thực chưa được thông qua, vui lòng kiểm tra thông tin đăng nhập và trạng thái người dùng trang nguồn!",
+    "Cookie已失效": "Cookie đã hết hiệu lực",
+    "鉴权已过期或无效": "Xác thực đã hết hạn hoặc không hợp lệ",
+    "Cookie已过期": "Cookie đã hết hạn",
+    "APIKEY已过期": "APIKEY đã hết hạn",
+    "无法通过Cloudflare！": "Không vượt qua được Cloudflare!",
+    "仿真登录失败，Cookie已失效！": "Đăng nhập mô phỏng thất bại, Cookie đã hết hiệu lực!",
+    "系统正在停止，同步被中断": "Hệ thống đang dừng, đồng bộ đã bị gián đoạn",
+    "未找到下载目录": "Không tìm thấy thư mục tải xuống",
+    "下载字幕文件失败": "Tải file phụ đề thất bại",
+    "字幕文件保存成功": "Đã lưu file phụ đề thành công",
+    "未保存任何字幕文件": "Chưa lưu file phụ đề nào",
+    "字幕下载链接为空": "Liên kết tải phụ đề trống",
+    "下载字幕文件失败：未收到站点响应": "Tải file phụ đề thất bại: chưa nhận được phản hồi từ trang nguồn",
+    "字幕下载成功": "Đã tải phụ đề thành công",
+    "下载被事件取消": "Tải xuống đã bị sự kiện hủy",
+    "下载种子内容为空": "Nội dung torrent tải xuống trống",
+    "媒体信息识别失败": "Nhận diện thông tin media thất bại",
+    "媒体信息中没有季集信息": "Thông tin media không có thông tin mùa và tập",
+    "文件整理模块运行失败": "Module sắp xếp file chạy thất bại",
+    "已提交重新整理，后台将自动处理": "Đã gửi sắp xếp lại, nền sẽ tự động xử lý",
+    "整理任务已在等待重新处理": "Tác vụ sắp xếp đã đang chờ xử lý lại",
+    "这条整理任务需要先完成人工确认，再重试": "Tác vụ sắp xếp này cần hoàn tất xác nhận thủ công trước rồi mới thử lại",
+    "这条整理任务当前无法重试，请刷新后再试": "Tác vụ sắp xếp này hiện không thể thử lại, vui lòng làm mới rồi thử lại",
+    "整理任务已提交重试，请勿重复操作": "Tác vụ sắp xếp đã được gửi thử lại, vui lòng không thao tác lặp",
+    "整理任务状态已变化，请刷新后重试": "Trạng thái tác vụ sắp xếp đã thay đổi, vui lòng làm mới rồi thử lại",
+    "整理任务已被其他操作放弃": "Tác vụ sắp xếp đã bị thao tác khác từ bỏ",
+    "没有找到对应的整理任务，请刷新后重试": "Không tìm thấy tác vụ sắp xếp tương ứng, vui lòng làm mới rồi thử lại",
+    "这条整理任务当前无法放弃，请刷新后重试": "Tác vụ sắp xếp này hiện không thể từ bỏ, vui lòng làm mới rồi thử lại",
+    "整理任务正在处理中，暂时无法放弃，请稍后重试": "Tác vụ sắp xếp đang xử lý, tạm thời không thể từ bỏ, vui lòng thử lại sau",
+    "已放弃这条失败的整理任务": "Đã từ bỏ tác vụ sắp xếp thất bại này",
+    "整理服务没有返回有效结果，请稍后重试": "Dịch vụ sắp xếp không trả về kết quả hợp lệ, vui lòng thử lại sau",
+    "整理服务暂时无法生成有效计划，请稍后重试": "Dịch vụ sắp xếp tạm thời không tạo được kế hoạch hợp lệ, vui lòng thử lại sau",
+    "未识别到媒体信息，请检查媒体来源和媒体 ID 后重试": "Chưa nhận diện được thông tin media, vui lòng kiểm tra nguồn media và ID media rồi thử lại",
+    "整理结果确认失败，后台将自动重试": "Xác nhận kết quả sắp xếp thất bại, nền sẽ tự động thử lại",
+    "整理任务处理失败，请稍后重试": "Xử lý tác vụ sắp xếp thất bại, vui lòng thử lại sau",
+    "整理操作多次失败，请稍后重试": "Thao tác sắp xếp thất bại nhiều lần, vui lòng thử lại sau",
+    "整理任务结果暂未确认，后台将自动重试": "Kết quả tác vụ sắp xếp tạm thời chưa được xác nhận, nền sẽ tự động thử lại",
+    "提交后的相关处理未完成，系统将自动重试": "Xử lý liên quan sau khi gửi chưa hoàn thành, hệ thống sẽ tự động thử lại",
+    "后台任务暂未完成，系统会自动重试": "Tác vụ nền tạm thời chưa hoàn thành, hệ thống sẽ tự động thử lại",
+    "整理失败，请刷新后重试": "Sắp xếp thất bại, vui lòng làm mới rồi thử lại",
+    "整理任务暂时无法重试，请稍后重试": "Tác vụ sắp xếp tạm thời không thể thử lại, vui lòng thử lại sau",
+    "订阅分类设置无效，请重新选择分类后重试": "Cài đặt phân loại đăng ký theo dõi không hợp lệ, vui lòng chọn lại phân loại rồi thử lại",
+    "订阅操作失败，请刷新后重试": "Thao tác đăng ký theo dõi thất bại, vui lòng làm mới rồi thử lại",
+    "智能助手执行失败，请稍后重试": "Trợ lý AI thực thi thất bại, vui lòng thử lại sau",
+    "消息处理失败，请稍后重试": "Xử lý tin nhắn thất bại, vui lòng thử lại sau",
+    "消息验证失败，请稍后重试": "Xác minh tin nhắn thất bại, vui lòng thử lại sau",
+    "附件读取失败，请稍后重试": "Đọc tệp đính kèm thất bại, vui lòng thử lại sau",
+    "搜索失败，请稍后重试": "Tìm kiếm thất bại, vui lòng thử lại sau",
+    "MCP 服务测试失败，请检查服务配置后重试": "Kiểm tra dịch vụ MCP thất bại, vui lòng kiểm tra cấu hình dịch vụ rồi thử lại",
+    "没有可发送的浏览器通知": "Không có thông báo trình duyệt nào để gửi",
+    "未配置有效的 WebPush VAPID 公钥": "Chưa cấu hình khóa công khai WebPush VAPID hợp lệ",
+    "消息发送失败，请检查浏览器通知权限后重试": "Gửi tin nhắn thất bại, vui lòng kiểm tra quyền thông báo trình duyệt rồi thử lại",
+    "缺少目录参数": "Thiếu tham số thư mục",
+    "目录不存在": "Thư mục không tồn tại",
+    "没有可用于识别的样本文件": "Không có file mẫu nào để nhận diện",
+    "当前选择不满足智能识别条件": "Lựa chọn hiện tại không đáp ứng điều kiện nhận diện thông minh",
+    "工作流无动作": "Quy trình không có hành động",
+    "工作流无流程": "Quy trình không có luồng",
+    "工作流已停止": "Quy trình đã dừng",
+    "未设置任何目录": "Chưa cài đặt thư mục nào",
+    "网络错误": "Lỗi mạng",
+    "生成二维码失败": "Tạo mã QR thất bại",
+    "无法连接到授权服务器": "Không kết nối được tới máy chủ ủy quyền",
+    "授权服务器返回数据不完整": "Dữ liệu máy chủ ủy quyền trả về chưa đầy đủ",
+    "获取授权URL失败": "Lấy URL ủy quyền thất bại",
+    "state为空": "state trống",
+    "授权成功": "Ủy quyền thành công",
+    "授权已过期": "Ủy quyền đã hết hạn",
+    "等待用户授权": "Đang chờ người dùng ủy quyền",
+    "此存储不支持 OAuth2 授权": "Lưu trữ này không hỗ trợ ủy quyền OAuth2",
+    "未知错误": "Lỗi không xác định",
+    "下载内容为空": "Nội dung tải xuống trống",
+    "添加种子任务失败：无法读取种子文件": "Thêm tác vụ torrent thất bại: không đọc được file torrent",
+    "无法连接qbittorrent下载器": "Không kết nối được trình tải qBittorrent",
+    "无法连接transmission下载器": "Không kết nối được trình tải Transmission",
+    "无法连接rTorrent下载器": "Không kết nối được trình tải rTorrent",
+    "下载任务已存在": "Tác vụ tải xuống đã tồn tại",
+    "获取种子文件失败，下载任务可能在暂停状态": "Lấy file torrent thất bại, tác vụ tải xuống có thể đang tạm dừng",
+    "添加下载成功": "Đã thêm tải xuống thành công",
+    "添加下载任务成功": "Đã thêm tác vụ tải xuống thành công",
+    "消息客户端未就绪": "Ứng dụng khách tin nhắn chưa sẵn sàng",
+    "Github Token已失效，请检查配置": "GitHub Token đã hết hiệu lực, vui lòng kiểm tra cấu hình",
+    "触发限流，请配置Github Token": "Đã kích hoạt giới hạn tần suất, vui lòng cấu hình GitHub Token",
+    "删除失败": "Xóa thất bại",
+    "已停止": "Đã dừng",
+    "当前没有正在执行的任务": "Hiện không có tác vụ nào đang chạy",
+    "无效响应": "Phản hồi không hợp lệ",
+    "字幕站点信息为空": "Thông tin trang nguồn phụ đề trống",
+    "字幕下载链接签名无效": "Chữ ký liên kết tải phụ đề không hợp lệ",
+    "字幕站点信息不存在": "Thông tin trang nguồn phụ đề không tồn tại",
+    "附件不存在或已过期": "Tệp đính kèm không tồn tại hoặc đã hết hạn",
+    "附件超过 32MB，无法发送给智能助手": "Tệp đính kèm vượt quá 32MB, không thể gửi cho trợ lý AI",
+    "认证票据无效或已过期": "Vé xác thực không hợp lệ hoặc đã hết hạn",
+    "用户不存在或已禁用": "Người dùng không tồn tại hoặc đã bị vô hiệu hóa",
+    "用户权限不足": "Quyền người dùng không đủ",
+    "用户名或密码错误": "Tên người dùng hoặc mật khẩu không đúng",
+    "需要二次验证": "Cần xác minh hai bước",
+    "登录尝试过于频繁，请稍后重试": "Thử đăng nhập quá thường xuyên, vui lòng thử lại sau",
+    "图片读取出错": "Đọc hình ảnh bị lỗi",
+    "授权失败": "Ủy quyền thất bại",
+    "报文内容为空": "Nội dung gói tin trống",
+    "配置项不存在": "Mục cấu hình không tồn tại",
+    "智能助手未启用，请先在系统设置中开启。": "Trợ lý AI chưa được bật, vui lòng bật trong cài đặt hệ thống trước.",
+    "语音识别失败，请稍后重试。": "Nhận diện giọng nói thất bại, vui lòng thử lại sau.",
+    "请输入要发送给智能助手的内容或选择附件。": "Vui lòng nhập nội dung muốn gửi cho trợ lý AI hoặc chọn tệp đính kèm.",
+    "微信 ClawBot 通知未启用或配置尚未保存，请先保存并启用当前渠道": "Thông báo WeChat ClawBot chưa được bật hoặc cấu hình chưa được lưu, vui lòng lưu và bật kênh hiện tại trước",
+    "请输入至少一个有效的站点 ID": "Vui lòng nhập ít nhất một ID trang nguồn hợp lệ",
+    "所有订阅搜索完成": "Tất cả tìm kiếm đăng ký theo dõi đã hoàn tất",
+    "没有找到这次搜索，请刷新后重试": "Không tìm thấy lần tìm kiếm này, vui lòng làm mới rồi thử lại",
+    "这次搜索已经结束，暂时无法停止": "Lần tìm kiếm này đã kết thúc, tạm thời không thể dừng",
+    "订阅搜索锁等待超时，已跳过本轮": "Chờ khóa tìm kiếm đăng ký theo dõi quá thời gian, đã bỏ qua vòng này",
+    "订阅匹配锁等待超时，已跳过本轮": "Chờ khóa khớp đăng ký theo dõi quá thời gian, đã bỏ qua vòng này",
+    "请输入订阅 ID，多个 ID 用空格分隔，或输入 all": "Vui lòng nhập ID đăng ký theo dõi, nhiều ID cách nhau bằng dấu cách, hoặc nhập all",
+    "请输入至少一个有效的订阅 ID": "Vui lòng nhập ít nhất một ID đăng ký theo dõi hợp lệ",
+    "格式错误，请输入：cookie <id> <username> <password> [2fa_code/secret]": "Định dạng sai, vui lòng nhập: cookie <id> <username> <password> [2fa_code/secret]",
+    "认证凭证无效": "Thông tin xác thực không hợp lệ",
+    "不支持的认证类型": "Loại xác thực không được hỗ trợ",
+    "CookieCloud参数不正确": "Tham số CookieCloud không đúng",
+    "未获取到cookie密文": "Chưa lấy được bản mã cookie",
+    "cookie解密为空": "Giải mã cookie cho kết quả trống",
+    "未从本地CookieCloud服务加载到cookie数据，请检查服务器设置、用户KEY及加密密码是否正确": "Không tải được dữ liệu cookie từ dịch vụ CookieCloud cục bộ, vui lòng kiểm tra cài đặt máy chủ, KEY người dùng và mật khẩu mã hóa có đúng không",
+    "CookieCloud请求失败，请检查服务器地址、用户KEY及加密密码是否正确": "Yêu cầu CookieCloud thất bại, vui lòng kiểm tra địa chỉ máy chủ, KEY người dùng và mật khẩu mã hóa có đúng không",
+    "目录中没有可用于识别的媒体文件": "Trong thư mục không có file media nào để nhận diện",
+    "无匹配自定义定位规则，智能生成失败": "Không có quy tắc định vị tùy chỉnh khớp, tạo thông minh thất bại",
+    "样本命名与原生识别结果冲突，建议补充集数定位规则": "Cách đặt tên mẫu xung đột với kết quả nhận diện gốc, nên bổ sung quy tắc định vị tập",
+    "有效正片样本覆盖率不足，建议补充集数定位规则": "Độ bao phủ mẫu video chính hợp lệ chưa đủ, nên bổ sung quy tắc định vị tập",
+    "样本命名差异过大，建议补充集数定位规则": "Sự khác biệt cách đặt tên mẫu quá lớn, nên bổ sung quy tắc định vị tập",
+    "样本不足，仅基于单文件智能生成（仅供参考）": "Mẫu chưa đủ, chỉ tạo thông minh dựa trên một file (chỉ để tham khảo)",
+    "已放宽体积限制智能生成模板（仅供参考）": "Đã nới lỏng giới hạn dung lượng để tạo mẫu thông minh (chỉ để tham khảo)",
+    "已结合原生集数识别智能生成模板（仅供参考）": "Đã kết hợp nhận diện tập gốc để tạo mẫu thông minh (chỉ để tham khảo)",
+    "已根据多数派样本智能生成模板（仅供参考）": "Đã tạo mẫu thông minh dựa trên mẫu chiếm đa số (chỉ để tham khảo)",
+    "无匹配自定义定位规则，已智能生成（仅供参考）": "Không có quy tắc định vị tùy chỉnh khớp, đã tạo thông minh (chỉ để tham khảo)",
+    "样本未识别到有效集数，智能生成失败": "Mẫu chưa nhận diện được số tập hợp lệ, tạo thông minh thất bại",
+    "不存在依赖": "Không có phụ thuộc",
+    "主运行环境已恢复": "Môi trường chạy chính đã khôi phục",
+    "[UV] 所有策略均安装依赖失败，请检查网络连接、包源配置或插件依赖约束": "[UV] Mọi chiến lược cài đặt phụ thuộc đều thất bại, vui lòng kiểm tra kết nối mạng, cấu hình nguồn gói hoặc ràng buộc phụ thuộc của plugin",
+    "可执行文件模式下，只能安装本地插件": "Ở chế độ file thực thi, chỉ có thể cài đặt plugin cục bộ",
+    "不支持的插件仓库地址格式": "Định dạng địa chỉ kho plugin không được hỗ trợ",
+    "本地插件来源与插件ID不匹配": "Nguồn plugin cục bộ không khớp ID plugin",
+    "本地插件来源不能与运行目录相同": "Nguồn plugin cục bộ không được trùng thư mục chạy",
+    "本地插件来源路径无效": "Đường dẫn nguồn plugin cục bộ không hợp lệ",
+    "连接仓库失败": "Kết nối kho lưu trữ thất bại",
+    "文件列表为空": "Danh sách file trống",
+    "requirements.txt 文件下载失败": "Tải file requirements.txt thất bại",
+    "插件在仓库中不存在或返回数据格式不正确": "Plugin không tồn tại trong kho hoặc định dạng dữ liệu trả về không đúng",
+    "未找到该插件的仓库绑定信息": "Không tìm thấy thông tin liên kết kho của plugin này",
+    "插件数据解析失败": "Phân tích dữ liệu plugin thất bại",
+    "没有传入需要安装的依赖项": "Chưa truyền mục phụ thuộc cần cài đặt",
+    "资产缺少ID信息": "Tài sản thiếu thông tin ID",
+    "压缩包内容为空": "Nội dung gói nén trống",
+    "压缩包中无可写入文件": "Trong gói nén không có file nào ghi được",
+    "连接MoviePilot服务器失败": "Kết nối máy chủ MoviePilot thất bại",
+    "当前没有开启订阅数据共享功能": "Hiện chưa bật tính năng chia sẻ dữ liệu đăng ký theo dõi",
+    "当前没有开启工作流数据共享功能": "Hiện chưa bật tính năng chia sẻ dữ liệu quy trình",
+    "请分享有动作和流程的工作流": "Vui lòng chia sẻ quy trình có hành động và luồng",
+    "升级模式仅支持 release 或 dev": "Chế độ nâng cấp chỉ hỗ trợ release hoặc dev",
+    "当前实例不是由 moviepilot CLI 启动，无法执行内建重启！": "Thể hiện hiện tại không được khởi động bởi moviepilot CLI, không thể khởi động lại tích hợp!",
+    "已检测到自动升级模式 dev，正在重启并执行升级": "Đã phát hiện chế độ tự động nâng cấp dev, đang khởi động lại và thực hiện nâng cấp",
+    "已检测到自动升级已开启，正在重启并执行升级": "Đã phát hiện tự động nâng cấp đã bật, đang khởi động lại và thực hiện nâng cấp",
+    "获取容器ID失败！": "Lấy ID vùng chứa thất bại!",
+    "未登录，缺少 bot token": "Chưa đăng nhập, thiếu bot token",
+    "连接正常": "Kết nối bình thường",
+    "未登录，请先扫码完成绑定": "Chưa đăng nhập, vui lòng quét mã để hoàn tất liên kết trước",
+    "旧名称或新名称不能为空": "Tên cũ hoặc tên mới không được để trống",
+    "通知名称未变化，无需迁移登录缓存": "Tên thông báo không thay đổi, không cần di chuyển bộ nhớ đệm đăng nhập",
+    "未找到可迁移的微信 ClawBot 登录缓存": "Không tìm thấy bộ nhớ đệm đăng nhập WeChat ClawBot có thể di chuyển",
+    "新名称下已存在登录缓存，跳过迁移": "Đã tồn tại bộ nhớ đệm đăng nhập dưới tên mới, bỏ qua di chuyển",
+    "[系统]": "[Hệ thống]",
+    "工作流": "Quy trình",
+    "正在运行": "Đang chạy",
+    "等待": "Đang chờ",
+    "执行完成": "đã hoàn thành",
+    "执行中": "đang chạy",
+    "执行失败": "đã thất bại",
+    "同步CookieCloud站点": "Đồng bộ trang nguồn CookieCloud",
+    "同步媒体服务器": "Đồng bộ máy chủ media",
+    "订阅元数据更新": "Cập nhật metadata đăng ký theo dõi",
+    "订阅搜索补全": "Bổ sung tìm kiếm đăng ký theo dõi",
+    "新增订阅搜索": "Tìm kiếm đăng ký theo dõi mới",
+    "订阅刷新": "Làm mới đăng ký theo dõi",
+    "关注的订阅分享": "Chia sẻ đăng ký theo dõi đang theo dõi",
+    "下载文件整理": "Sắp xếp file đã tải xuống",
+    "缓存清理": "Dọn dẹp bộ nhớ đệm",
+    "数据表清理": "Dọn dẹp bảng dữ liệu",
+    "用户认证检查": "Kiểm tra xác thực người dùng",
+    "公共定时服务": "Dịch vụ theo lịch chung",
+    "壁纸缓存": "Bộ nhớ đệm hình nền",
+    "站点数据刷新": "Làm mới dữ liệu trang nguồn",
+    "推荐缓存": "Bộ nhớ đệm gợi ý",
+    "插件市场缓存": "Bộ nhớ đệm chợ plugin",
+    "订阅日历缓存": "Bộ nhớ đệm lịch đăng ký theo dõi",
+    "主动内存回收": "Thu hồi bộ nhớ chủ động",
+    "智能体定时任务": "Tác vụ theo lịch của Agent",
+    "安装版本统计上报": "Báo cáo thống kê phiên bản cài đặt",
+    "开始清理数据表 ...": "Bắt đầu dọn dẹp bảng dữ liệu ...",
+    "站点资源刷新完成": "Làm mới tài nguyên trang nguồn hoàn tất",
+    "未配置媒体服务器，跳过同步": "Chưa cấu hình máy chủ media, bỏ qua đồng bộ",
+    "没有已启用的媒体服务器": "Không có máy chủ media nào đã bật",
+    "媒体服务器同步完成": "Đồng bộ máy chủ media hoàn tất",
+    "站点数据刷新完成": "Làm mới dữ liệu trang nguồn hoàn tất",
+    "开始下载 CookieCloud 数据 ...": "Bắt đầu tải dữ liệu CookieCloud ...",
+    "推荐数据刷新完成，正在缓存海报 ...": "Làm mới dữ liệu gợi ý hoàn tất, đang lưu đệm poster ...",
+    "推荐缓存刷新完成": "Làm mới bộ nhớ đệm gợi ý hoàn tất",
+    "未配置下载器监控目录，跳过整理": "Chưa cấu hình thư mục giám sát của trình tải, bỏ qua sắp xếp",
+    "正在查询已完成下载任务 ...": "Đang truy vấn tác vụ tải xuống đã hoàn thành ...",
+    "没有已完成下载但未整理的任务": "Không có tác vụ đã tải xong nhưng chưa sắp xếp",
+    "未开启任何有效站点，无法搜索资源": "Chưa bật trang nguồn hợp lệ nào, không thể tìm kiếm tài nguyên",
+    "未开启任何支持字幕搜索的有效站点，无法搜索字幕": "Chưa bật trang nguồn hợp lệ nào hỗ trợ tìm kiếm phụ đề, không thể tìm kiếm phụ đề",
+    "订阅搜索完成": "Tìm kiếm đăng ký theo dõi hoàn tất",
+    "没有订阅需要刷新": "Không có đăng ký theo dõi nào cần làm mới",
+    "订阅刷新完成": "Làm mới đăng ký theo dõi hoàn tất",
+    "没有缓存资源，跳过订阅匹配": "Không có tài nguyên đệm, bỏ qua khớp đăng ký theo dõi",
+    "正在预处理订阅资源 ...": "Đang tiền xử lý tài nguyên đăng ký theo dõi ...",
+    "订阅资源匹配完成": "Khớp tài nguyên đăng ký theo dõi hoàn tất",
+    "订阅元数据更新完成": "Cập nhật metadata đăng ký theo dõi hoàn tất",
+    "未配置 Follow 订阅用户，跳过刷新": "Chưa cấu hình người dùng đăng ký theo dõi Follow, bỏ qua làm mới",
+    "订阅日历预缓存完成": "Lưu đệm trước lịch đăng ký theo dõi hoàn tất",
+    "订阅活动暂时不可用": "Hoạt động đăng ký theo dõi tạm thời không khả dụng",
+    "起始时间和截止时间必须成对提供，且不能与最近天数同时使用": "Thời gian bắt đầu và thời gian kết thúc phải cung cấp theo cặp, và không thể dùng cùng số ngày gần đây",
+    "起始时间和截止时间必须包含时区": "Thời gian bắt đầu và thời gian kết thúc phải chứa múi giờ",
+    "截止时间必须晚于起始时间": "Thời gian kết thúc phải muộn hơn thời gian bắt đầu",
+    "TMDB 链接查找服务尚未就绪": "Dịch vụ tìm liên kết TMDB chưa sẵn sàng",
+    "同时查找的条目过多，请稍后重试": "Quá nhiều mục đang tìm đồng thời, vui lòng thử lại sau",
+    "查找 TMDB 链接失败，请稍后重试": "Tìm liên kết TMDB thất bại, vui lòng thử lại sau",
+    "TMDB 链接查找服务暂不可用": "Dịch vụ tìm liên kết TMDB tạm thời không khả dụng",
+    "活动不存在或无权查看": "Hoạt động không tồn tại hoặc không có quyền xem",
+    "文件路径为空": "Đường dẫn file trống",
+    "目录名不能包含路径分隔符": "Tên thư mục không được chứa dấu phân cách đường dẫn",
+    "名称不能包含路径分隔符": "Tên không được chứa dấu phân cách đường dẫn",
+    "管理用户只能操作已配置的存储目录": "Người dùng quản lý chỉ có thể thao tác trong thư mục lưu trữ đã cấu hình",
+    "Agent 只能浏览已配置的存储目录": "Agent chỉ có thể duyệt thư mục lưu trữ đã cấu hình",
+    "无法验证存储对象或对象不在允许范围内": "Không xác minh được đối tượng lưu trữ hoặc đối tượng nằm ngoài phạm vi cho phép",
+    "Agent 只能浏览已验证的存储目录": "Agent chỉ có thể duyệt thư mục lưu trữ đã xác minh",
+    "源文件路径为空": "Đường dẫn file nguồn trống",
+    "未识别到媒体类型": "Chưa nhận diện được loại media",
+    "站点域名未配置": "Tên miền trang nguồn chưa được cấu hình",
+    "站点配置不完整": "Cấu hình trang nguồn chưa đầy đủ",
+    "插件后台服务尚未停止，已保留实例和数据供重试": "Dịch vụ nền của plugin chưa dừng, đã giữ lại thể hiện và dữ liệu để thử lại",
+    "该源地址已有内部整理或失败历史，不能覆盖": "Địa chỉ nguồn này đã có lịch sử sắp xếp nội bộ hoặc thất bại, không thể ghi đè",
+    "该源地址的历史不属于可重复的外部登记": "Lịch sử của địa chỉ nguồn này không thuộc đăng ký bên ngoài có thể lặp lại",
+    "该源地址已有不同目标或媒体声明的历史，不能覆盖": "Địa chỉ nguồn này đã có lịch sử với đích hoặc khai báo media khác, không thể ghi đè",
+    "存储返回的文件地址或类型与登记声明不一致": "Địa chỉ file hoặc loại lưu trữ trả về không khớp khai báo đăng ký",
+    "存储未返回有效文件大小": "Lưu trữ không trả về kích thước file hợp lệ",
+    "存储返回的文件标识过长": "Định danh file lưu trữ trả về quá dài",
+    "存储返回的文件时间无效": "Thời gian file lưu trữ trả về không hợp lệ",
+    "文件状态在核验期间发生变化，请重试": "Trạng thái file thay đổi trong lúc kiểm tra, vui lòng thử lại",
+    "外部登记只接受普通文件，不接受符号链接或目录": "Đăng ký bên ngoài chỉ chấp nhận file thường, không chấp nhận liên kết tượng trưng hoặc thư mục",
+    "源与目标指向同一或大小写含糊的目录项": "Nguồn và đích trỏ tới cùng một mục thư mục hoặc bí danh phân biệt hoa thường mơ hồ",
+    "无法确认存储文件状态，请检查存储后重试": "Không xác nhận được trạng thái file lưu trữ, vui lòng kiểm tra lưu trữ rồi thử lại",
+    "目标文件不存在，不能登记成功历史": "File đích không tồn tại, không thể đăng ký lịch sử thành công",
+    "移动登记要求源文件已经不存在": "Đăng ký di chuyển yêu cầu file nguồn đã không còn tồn tại",
+    "源文件不存在，不能核验复制或硬链接": "File nguồn không tồn tại, không thể kiểm tra sao chép hoặc liên kết cứng",
+    "源文件与目标文件大小不一致": "Kích thước file nguồn và file đích không khớp",
+    "当前仅支持核验本地存储的原生硬链接": "Hiện chỉ hỗ trợ kiểm tra liên kết cứng gốc của lưu trữ cục bộ",
+    "源文件与目标文件不是同一原生硬链接": "File nguồn và file đích không phải cùng một liên kết cứng gốc",
+    "登记路径必须为不含父目录跳转的绝对路径": "Đường dẫn đăng ký phải là đường dẫn tuyệt đối không chứa nhảy thư mục cha",
+    "登记字段不能包含控制字符": "Trường đăng ký không được chứa ký tự điều khiển",
+    "源文件与目标文件不能是同一地址": "File nguồn và file đích không được cùng địa chỉ",
+    "电影登记不能包含季集信息": "Đăng ký phim không được chứa thông tin mùa và tập",
+    "请登录 MoviePilot 网页账号生成关联码": "Vui lòng đăng nhập tài khoản web MoviePilot để tạo mã liên kết",
+    "请登录 MoviePilot 网页账号管理个人 MCP API 密钥": "Vui lòng đăng nhập tài khoản web MoviePilot để quản lý khóa API MCP cá nhân",
+    "请使用 MoviePilot 系统管理员账号管理用户 MCP API 密钥": "Vui lòng dùng tài khoản quản trị viên hệ thống MoviePilot để quản lý khóa API MCP của người dùng",
+    "请使用 MoviePilot 系统管理员网页登录会话查看 MCP 审计日志，不支持 API_TOKEN 访问": "Vui lòng dùng phiên đăng nhập web của quản trị viên hệ thống MoviePilot để xem nhật ký kiểm toán MCP, không hỗ trợ truy cập bằng API_TOKEN",
+    "请使用 MoviePilot 系统管理员网页账号查看 MCP 审计日志": "Vui lòng dùng tài khoản web quản trị viên hệ thống MoviePilot để xem nhật ký kiểm toán MCP",
+    "since 必须是有效的 ISO-8601 时间戳": "since phải là dấu thời gian ISO-8601 hợp lệ",
+    "MCP 请求来源不受信任": "Nguồn yêu cầu MCP không đáng tin cậy",
+    "个人 MCP API 密钥请求过于频繁，请稍后重试": "Yêu cầu khóa API MCP cá nhân quá thường xuyên, vui lòng thử lại sau",
+    "渠道授权服务尚未就绪": "Dịch vụ ủy quyền kênh chưa sẵn sàng",
+    "请使用 MoviePilot 系统管理员账号管理渠道授权": "Vui lòng dùng tài khoản quản trị viên hệ thống MoviePilot để quản lý ủy quyền kênh",
+    "目标渠道不存在或尚未启用": "Kênh đích không tồn tại hoặc chưa được bật",
+    "渠道授权服务不可用": "Dịch vụ ủy quyền kênh không khả dụng",
+    "用户未激活": "Người dùng chưa kích hoạt",
+    "渠道资源不存在或当前平台不支持此功能": "Tài nguyên kênh không tồn tại hoặc nền tảng hiện tại không hỗ trợ tính năng này",
+    "连接不存在或已移除": "Kết nối không tồn tại hoặc đã bị gỡ",
+    "渠道连接不存在": "Kết nối kênh không tồn tại",
+    "暂时无法读取连接引用": "Tạm thời không đọc được tham chiếu kết nối",
+    "连接已移除，请重新读取设置": "Kết nối đã bị gỡ, vui lòng đọc lại cài đặt",
+    "渠道配置无效，请检查名称、类型和配置": "Cấu hình kênh không hợp lệ, vui lòng kiểm tra tên, loại và cấu hình",
+    "现有渠道配置无法导入，请检查名称、类型和稳定 ID": "Không nhập được cấu hình kênh hiện có, vui lòng kiểm tra tên, loại và ID ổn định",
+    "通知配置必须为列表": "Cấu hình thông báo phải là danh sách",
+    "该连接无法验证所选接入方式": "Kết nối này không xác minh được cách truy cập đã chọn",
+    "该连接无法验证所选规则条件": "Kết nối này không xác minh được điều kiện quy tắc đã chọn",
+    "通知配置保存失败，请核对名称、类型和稳定 ID": "Lưu cấu hình thông báo thất bại, vui lòng kiểm tra tên, loại và ID ổn định",
+    "共享连接仍有关联设置，请在新版连接设置中管理": "Kết nối dùng chung vẫn có cài đặt liên quan, vui lòng quản lý trong cài đặt kết nối phiên bản mới",
+    "重复渠道 ID 的每项配置都需要使用新的唯一 ID": "Mỗi cấu hình có ID kênh trùng lặp đều cần dùng ID duy nhất mới",
+    "修复重复 ID 时请保留原连接参数": "Khi sửa ID trùng lặp vui lòng giữ nguyên tham số kết nối gốc",
+    "更换渠道账号或连接凭据需要使用新版连接设置": "Đổi tài khoản kênh hoặc thông tin đăng nhập kết nối cần dùng cài đặt kết nối phiên bản mới",
+    "通知投递设置已更新，请在新版页面中读取并保存": "Cài đặt gửi thông báo đã cập nhật, vui lòng đọc và lưu trong trang phiên bản mới",
+    "连接配置已更新，请在新版页面中读取并保存": "Cấu hình kết nối đã cập nhật, vui lòng đọc và lưu trong trang phiên bản mới",
+    "请在新版设置中分别切换主动通知、机器人交互或连接": "Vui lòng chuyển đổi riêng thông báo chủ động, tương tác bot hoặc kết nối trong cài đặt phiên bản mới",
+    "配置已更新，请重新读取后再保存": "Cấu hình đã cập nhật, vui lòng đọc lại rồi lưu",
+    "平台身份待核验，连接已暂停。请刷新设置后重新核验。": "Danh tính nền tảng đang chờ kiểm tra, kết nối đã tạm dừng. Vui lòng làm mới cài đặt rồi kiểm tra lại.",
+    "该连接暂不支持核验账号身份，请新建连接以切换": "Kết nối này tạm thời không hỗ trợ kiểm tra danh tính tài khoản, vui lòng tạo kết nối mới để chuyển đổi",
+    "新凭据属于另一个平台账号，请新建连接": "Thông tin đăng nhập mới thuộc về tài khoản nền tảng khác, vui lòng tạo kết nối mới",
+    "请通过通知投递或机器人交互设置保存渠道配置": "Vui lòng lưu cấu hình kênh qua cài đặt gửi thông báo hoặc tương tác bot",
+    "需要使用网页登录的管理员账号": "Cần dùng tài khoản quản trị viên đăng nhập qua web",
+    "目标账号已变化或停用，请刷新后重试": "Tài khoản đích đã thay đổi hoặc bị vô hiệu hóa, vui lòng làm mới rồi thử lại",
+    "记录已变化、已确认归属或目标账号已有相同订阅，请刷新后核对": "Bản ghi đã thay đổi, đã xác nhận thuộc về ai hoặc tài khoản đích đã có đăng ký theo dõi giống vậy, vui lòng làm mới rồi kiểm tra",
+    "渠道账号缺少下载归属标识": "Tài khoản kênh thiếu định danh thuộc về tải xuống",
+    "媒体服务器账号绑定已失效，请重新绑定": "Liên kết tài khoản máy chủ media đã hết hiệu lực, vui lòng liên kết lại",
+    "请先绑定有效的媒体服务器账号": "Vui lòng liên kết tài khoản máy chủ media hợp lệ trước",
+    "媒体服务器未确认修改，请检查账号权限与服务支持": "Máy chủ media chưa xác nhận thay đổi, vui lòng kiểm tra quyền tài khoản và hỗ trợ của dịch vụ",
+    "原生通行密钥注册成功": "Đã đăng ký passkey gốc thành công",
+    "该平台的原生通行密钥尚未配置": "Passkey gốc của nền tảng này chưa được cấu hình",
+    "请将当前实例地址加入 APP_DOMAIN 或 PASSKEY_NATIVE_INSTANCE_URLS": "Vui lòng thêm địa chỉ thể hiện hiện tại vào APP_DOMAIN hoặc PASSKEY_NATIVE_INSTANCE_URLS",
+    "生成注册选项失败，请稍后重试": "Tạo tùy chọn đăng ký thất bại, vui lòng thử lại sau",
+    "原生认证器来源不受信任，无法完成注册": "Nguồn xác thực gốc không đáng tin cậy, không thể hoàn tất đăng ký",
+    "当前平台尚未启用原生通行密钥": "Nền tảng hiện tại chưa bật passkey gốc",
+    "原生通行密钥入口配置无效": "Cấu hình lối vào passkey gốc không hợp lệ",
+    "允许入口已达上限，请先由管理员清理旧地址": "Lối vào cho phép đã đạt giới hạn, vui lòng để quản trị viên dọn địa chỉ cũ trước",
+    "无效实例地址": "Địa chỉ thể hiện không hợp lệ",
+    "无效实例主机": "Máy chủ thể hiện không hợp lệ",
+    "无效实例路径": "Đường dẫn thể hiện không hợp lệ",
+    "无效实例端口": "Cổng thể hiện không hợp lệ",
+    "存储实例 ID 不能是单个英文字母，避免与 Windows 盘符冲突": "ID thể hiện lưu trữ không được là một chữ cái tiếng Anh đơn lẻ, tránh xung đột ký tự ổ đĩa Windows",
+    "保存路径匹配多个存储，请选择明确的存储目录": "Đường dẫn lưu khớp nhiều lưu trữ, vui lòng chọn thư mục lưu trữ rõ ràng",
+    "整理存储身份快照版本无效": "Phiên bản ảnh chụp danh tính lưu trữ sắp xếp không hợp lệ",
+    "整理存储身份快照必须包含字符串映射": "Ảnh chụp danh tính lưu trữ sắp xếp phải chứa ánh xạ chuỗi",
+    "整理存储身份快照的身份与类型不完整": "Danh tính và loại của ảnh chụp danh tính lưu trữ sắp xếp chưa đầy đủ",
+    "整理存储身份快照的首项或提供方关系无效": "Quan hệ mục đầu hoặc nhà cung cấp của ảnh chụp danh tính lưu trữ sắp xếp không hợp lệ",
+    "获取 Release 列表失败，请稍后重试": "Lấy danh sách Release thất bại, vui lòng thử lại sau"
+  },
+  "message_patterns": [
+    {
+      "source": "认证接口返回 HTTP {status}",
+      "target": "Giao diện xác thực trả về HTTP {status}"
+    },
+    {
+      "source": "用户认证出错（{error_type}）",
+      "target": "Xác thực người dùng bị lỗi ({error_type})"
+    },
+    {
+      "source": "{name} 未能加入整理队列，请稍后重试",
+      "target": "Không thêm được {name} vào hàng đợi sắp xếp, vui lòng thử lại sau"
+    },
+    {
+      "source": "已提交 {count} 个整理任务，后台将自动处理",
+      "target": "Đã gửi {count} tác vụ sắp xếp, nền sẽ tự động xử lý"
+    },
+    {
+      "source": "以下整理记录未能提交重试：{reason}",
+      "target": "Các bản ghi sắp xếp sau không gửi thử lại được: {reason}"
+    },
+    {
+      "source": "第 {history_id} 条：{reason}",
+      "target": "Bản ghi {history_id}: {reason}"
+    },
+    {
+      "source": "已提交 {count} 条旧历史给智能助手处理",
+      "target": "Đã gửi {count} bản ghi lịch sử cũ cho trợ lý AI xử lý"
+    },
+    {
+      "source": "消息已发送到 {success_count} 个设备",
+      "target": "Tin nhắn đã gửi tới {success_count} thiết bị"
+    },
+    {
+      "source": "消息已发送到 {success_count} 个设备，{failure_count} 个设备发送失败",
+      "target": "Tin nhắn đã gửi tới {success_count} thiết bị, {failure_count} thiết bị gửi thất bại"
+    },
+    {
+      "source": "订阅分类无效：{reason}",
+      "target": "Phân loại đăng ký theo dõi không hợp lệ: {reason}"
+    },
+    {
+      "source": "订阅媒体类型无效：{type}",
+      "target": "Loại media đăng ký theo dõi không hợp lệ: {type}"
+    },
+    {
+      "source": "不支持的推荐来源: {source}",
+      "target": "Nguồn gợi ý không được hỗ trợ: {source}"
+    },
+    {
+      "source": "工具 '{tool}' 未找到",
+      "target": "Không tìm thấy công cụ '{tool}'"
+    },
+    {
+      "source": "获取工具列表失败: {reason}",
+      "target": "Lấy danh sách công cụ thất bại: {reason}"
+    },
+    {
+      "source": "获取工具信息失败: {reason}",
+      "target": "Lấy thông tin công cụ thất bại: {reason}"
+    },
+    {
+      "source": "获取工具Schema失败: {reason}",
+      "target": "Lấy Schema công cụ thất bại: {reason}"
+    },
+    {
+      "source": "测试MCP服务器失败: {reason}",
+      "target": "Kiểm tra máy chủ MCP thất bại: {reason}"
+    },
+    {
+      "source": "插件 {plugin} 不存在或未安装",
+      "target": "Plugin {plugin} không tồn tại hoặc chưa cài đặt"
+    },
+    {
+      "source": "插件 {plugin} 未安装，无法评分",
+      "target": "Plugin {plugin} chưa cài đặt, không thể đánh giá"
+    },
+    {
+      "source": "插件 {plugin} 不存在或未加载",
+      "target": "Plugin {plugin} không tồn tại hoặc chưa tải"
+    },
+    {
+      "source": "站点 {site} 不存在！",
+      "target": "Trang nguồn {site} không tồn tại!"
+    },
+    {
+      "source": "站点 {site} 不存在",
+      "target": "Trang nguồn {site} không tồn tại"
+    },
+    {
+      "source": "站点 {site} 未配置域名",
+      "target": "Trang nguồn {site} chưa cấu hình tên miền"
+    },
+    {
+      "source": "站点 {site} 不支持",
+      "target": "Trang nguồn {site} không được hỗ trợ"
+    },
+    {
+      "source": "{path} 不是文件",
+      "target": "{path} không phải file"
+    },
+    {
+      "source": "智能助手执行失败: {reason}",
+      "target": "Trợ lý AI thực thi thất bại: {reason}"
+    },
+    {
+      "source": "无法连接Qbittorrent下载器：{name}",
+      "target": "Không kết nối được trình tải qBittorrent: {name}"
+    },
+    {
+      "source": "无法连接Transmission下载器：{name}",
+      "target": "Không kết nối được trình tải Transmission: {name}"
+    },
+    {
+      "source": "无法连接rTorrent下载器：{name}",
+      "target": "Không kết nối được trình tải rTorrent: {name}"
+    },
+    {
+      "source": "无法连接Emby服务器：{name}",
+      "target": "Không kết nối được máy chủ Emby: {name}"
+    },
+    {
+      "source": "无法连接Jellyfin服务器：{name}",
+      "target": "Không kết nối được máy chủ Jellyfin: {name}"
+    },
+    {
+      "source": "无法连接Plex服务器：{name}",
+      "target": "Không kết nối được máy chủ Plex: {name}"
+    },
+    {
+      "source": "飞牛影视配置不完整：{name}",
+      "target": "Cấu hình Trime Media chưa đầy đủ: {name}"
+    },
+    {
+      "source": "无法连接飞牛影视：{name}",
+      "target": "Không kết nối được Trime Media: {name}"
+    },
+    {
+      "source": "绿联影视配置不完整：{name}",
+      "target": "Cấu hình UGREEN chưa đầy đủ: {name}"
+    },
+    {
+      "source": "无法连接绿联影视：{name}",
+      "target": "Không kết nối được UGREEN: {name}"
+    },
+    {
+      "source": "无法连接极影视服务器：{name}",
+      "target": "Không kết nối được máy chủ Zspace: {name}"
+    },
+    {
+      "source": "Telegram {name} 未就绪",
+      "target": "Telegram {name} chưa sẵn sàng"
+    },
+    {
+      "source": "飞书 {name} 未就绪",
+      "target": "Feishu {name} chưa sẵn sàng"
+    },
+    {
+      "source": "Discord {name} Bot 未就绪",
+      "target": "Bot Discord {name} chưa sẵn sàng"
+    },
+    {
+      "source": "Slack {name} 未就绪",
+      "target": "Slack {name} chưa sẵn sàng"
+    },
+    {
+      "source": "QQ Bot {name} 未就绪",
+      "target": "QQ Bot {name} chưa sẵn sàng"
+    },
+    {
+      "source": "VoceChat {name} 未就绪",
+      "target": "VoceChat {name} chưa sẵn sàng"
+    },
+    {
+      "source": "企业微信 {name} 未就绪",
+      "target": "WeCom {name} chưa sẵn sàng"
+    },
+    {
+      "source": "微信 ClawBot {name} 未就绪：{reason}",
+      "target": "WeChat ClawBot {name} chưa sẵn sàng: {reason}"
+    },
+    {
+      "source": "Synology Chat {name} 未就绪",
+      "target": "Synology Chat {name} chưa sẵn sàng"
+    },
+    {
+      "source": "无法连接Bangumi，错误码：{code}",
+      "target": "Không kết nối được Bangumi, mã lỗi: {code}"
+    },
+    {
+      "source": "无法连接fanart，错误码：{code}",
+      "target": "Không kết nối được fanart, mã lỗi: {code}"
+    },
+    {
+      "source": "无法连接 {domain}，错误码：{code}",
+      "target": "Không kết nối được {domain}, mã lỗi: {code}"
+    },
+    {
+      "source": "{domain} 网络连接失败",
+      "target": "Kết nối mạng {domain} thất bại"
+    },
+    {
+      "source": "{item} 删除失败",
+      "target": "Xóa {item} thất bại"
+    },
+    {
+      "source": "错误：{code} {reason}",
+      "target": "Lỗi: {code} {reason}"
+    },
+    {
+      "source": "错误：{code} {reason}！",
+      "target": "Lỗi: {code} {reason}!"
+    },
+    {
+      "source": "站点【{url}】不存在",
+      "target": "Trang nguồn [{url}] không tồn tại"
+    },
+    {
+      "source": "站点编号 {site_id} 不存在",
+      "target": "ID trang nguồn {site_id} không tồn tại"
+    },
+    {
+      "source": "未找到站点：{names}",
+      "target": "Không tìm thấy trang nguồn: {names}"
+    },
+    {
+      "source": "【{name}】Cookie&UA 更新失败：{reason}",
+      "target": "[{name}] Cập nhật Cookie & UA thất bại: {reason}"
+    },
+    {
+      "source": "【{name}】Cookie&UA 更新成功",
+      "target": "[{name}] Đã cập nhật Cookie & UA thành công"
+    },
+    {
+      "source": "下载目录获取失败，无法保存字幕：{path} - {reason}",
+      "target": "Lấy thư mục tải xuống thất bại, không lưu được phụ đề: {path} - {reason}"
+    },
+    {
+      "source": "下载目录不存在，无法保存字幕：{path}",
+      "target": "Thư mục tải xuống không tồn tại, không lưu được phụ đề: {path}"
+    },
+    {
+      "source": "保存字幕文件失败：{path}",
+      "target": "Lưu file phụ đề thất bại: {path}"
+    },
+    {
+      "source": "下载字幕文件失败，状态码：{code}",
+      "target": "Tải file phụ đề thất bại, mã trạng thái: {code}"
+    },
+    {
+      "source": "下载字幕文件失败，状态码：{code} {reason}",
+      "target": "Tải file phụ đề thất bại, mã trạng thái: {code} {reason}"
+    },
+    {
+      "source": "下载字幕文件失败，状态码：{code} {reason}：{detail}",
+      "target": "Tải file phụ đề thất bại, mã trạng thái: {code} {reason}: {detail}"
+    },
+    {
+      "source": "下载链接不是支持的字幕文件：{name}",
+      "target": "Liên kết tải không phải file phụ đề được hỗ trợ: {name}"
+    },
+    {
+      "source": "字幕压缩包解压失败：{reason}",
+      "target": "Giải nén gói phụ đề thất bại: {reason}"
+    },
+    {
+      "source": "未获取到第 {season} 季的总集数",
+      "target": "Chưa lấy được tổng số tập của mùa {season}"
+    },
+    {
+      "source": "所有订阅搜索完成",
+      "target": "Tất cả tìm kiếm đăng ký theo dõi đã hoàn tất"
+    },
+    {
+      "source": "请输入订阅 ID，多个 ID 用空格分隔，或输入 all",
+      "target": "Vui lòng nhập ID đăng ký theo dõi, nhiều ID cách nhau bằng dấu cách, hoặc nhập all"
+    },
+    {
+      "source": "未找到订阅：{ids}",
+      "target": "Không tìm thấy đăng ký theo dõi: {ids}"
+    },
+    {
+      "source": "已完成 {count} 个订阅搜索",
+      "target": "Đã hoàn thành tìm kiếm {count} đăng ký theo dõi"
+    },
+    {
+      "source": "{count} 个订阅已经在搜索中，无需重复提交",
+      "target": "{count} đăng ký theo dõi đang được tìm kiếm, không cần gửi lại"
+    },
+    {
+      "source": "已安排 {queued} 个订阅搜索，另有 {ongoing} 个正在处理中",
+      "target": "Đã lên lịch tìm kiếm {queued} đăng ký theo dõi, còn {ongoing} đang xử lý"
+    },
+    {
+      "source": "已安排 {count} 个订阅搜索，系统会依次处理",
+      "target": "Đã lên lịch tìm kiếm {count} đăng ký theo dõi, hệ thống sẽ xử lý lần lượt"
+    },
+    {
+      "source": "请输入至少一个有效的订阅 ID",
+      "target": "Vui lòng nhập ít nhất một ID đăng ký theo dõi hợp lệ"
+    },
+    {
+      "source": "已删除 {count} 个订阅",
+      "target": "Đã xóa {count} đăng ký theo dõi"
+    },
+    {
+      "source": "{name} 已在整理队列中",
+      "target": "{name} đã có trong hàng đợi sắp xếp"
+    },
+    {
+      "source": "{name} 已取消",
+      "target": "{name} đã bị hủy"
+    },
+    {
+      "source": "{name} 没有找到可整理的媒体文件",
+      "target": "{name} không tìm thấy file media nào để sắp xếp"
+    },
+    {
+      "source": "{name} 已整理过",
+      "target": "{name} đã được sắp xếp rồi"
+    },
+    {
+      "source": "{name} 无法识别有效信息",
+      "target": "{name} không nhận diện được thông tin hợp lệ"
+    },
+    {
+      "source": "源目录不存在：{path}",
+      "target": "Thư mục nguồn không tồn tại: {path}"
+    },
+    {
+      "source": "未识别到媒体信息，类型：{type}，id：{id}",
+      "target": "Chưa nhận diện được thông tin media, loại: {type}, id: {id}"
+    },
+    {
+      "source": "媒体信息识别失败，tmdbid：{tmdbid}，doubanid：{doubanid}，type: {type}",
+      "target": "Nhận diện thông tin media thất bại, tmdbid: {tmdbid}, doubanid: {doubanid}, type: {type}"
+    },
+    {
+      "source": "{name} 的下载目录未设置",
+      "target": "Thư mục tải xuống của {name} chưa được cài đặt"
+    },
+    {
+      "source": "{name} 的下载目录 {path} 不存在",
+      "target": "Thư mục tải xuống của {name} không tồn tại: {path}"
+    },
+    {
+      "source": "{name} 的媒体库目录未设置",
+      "target": "Thư mục thư viện media của {name} chưa được cài đặt"
+    },
+    {
+      "source": "{name} 的媒体库目录 {path} 不存在",
+      "target": "Thư mục thư viện media của {name} không tồn tại: {path}"
+    },
+    {
+      "source": "{name} 的下载目录 {download_path} 与媒体库目录 {library_path} 不在同一磁盘，无法硬链接",
+      "target": "Thư mục tải xuống {download_path} và thư mục thư viện media {library_path} của {name} không cùng ổ đĩa, không thể tạo liên kết cứng"
+    },
+    {
+      "source": "{name} 的存储测试不通过",
+      "target": "Kiểm tra lưu trữ của {name} không đạt"
+    },
+    {
+      "source": "{name} 的存储不支持 {transfer_type} 整理方式",
+      "target": "Lưu trữ của {name} không hỗ trợ cách sắp xếp {transfer_type}"
+    },
+    {
+      "source": "不支持 {storage} 的 OAuth2 授权",
+      "target": "Ủy quyền OAuth2 không được hỗ trợ cho {storage}"
+    },
+    {
+      "source": "不支持 {source_storage} 到 {target_storage} 的文件整理",
+      "target": "Sắp xếp file từ {source_storage} tới {target_storage} không được hỗ trợ"
+    },
+    {
+      "source": "不支持的整理方式：{transfer_type}",
+      "target": "Cách sắp xếp không được hỗ trợ: {transfer_type}"
+    },
+    {
+      "source": "{path} {transfer_type} 失败",
+      "target": "{path} {transfer_type} thất bại"
+    },
+    {
+      "source": "文件 {path} 不存在",
+      "target": "File {path} không tồn tại"
+    },
+    {
+      "source": "{path} 上传 {storage} 失败",
+      "target": "Tải {path} lên {storage} thất bại"
+    },
+    {
+      "source": "{path} {storage} 下载失败",
+      "target": "Tải {path} từ {storage} xuống thất bại"
+    },
+    {
+      "source": "存储 {storage} 不支持 {transfer_type} 整理方式",
+      "target": "Lưu trữ {storage} không hỗ trợ cách sắp xếp {transfer_type}"
+    },
+    {
+      "source": "【{storage}】{path} 复制文件失败",
+      "target": "[{storage}] sao chép file {path} thất bại"
+    },
+    {
+      "source": "【{storage}】{path} 移动文件失败",
+      "target": "[{storage}] di chuyển file {path} thất bại"
+    },
+    {
+      "source": "【{storage}】{path} 创建硬链接失败",
+      "target": "[{storage}] tạo liên kết cứng cho {path} thất bại"
+    },
+    {
+      "source": "【{storage}】{path} 目录获取失败",
+      "target": "[{storage}] lấy thư mục {path} thất bại"
+    },
+    {
+      "source": "获取目标目录失败：{path}",
+      "target": "Lấy thư mục đích thất bại: {path}"
+    },
+    {
+      "source": "{path} 已存在",
+      "target": "{path} đã tồn tại"
+    },
+    {
+      "source": "【{storage}】{path} 已存在",
+      "target": "[{storage}] {path} đã tồn tại"
+    },
+    {
+      "source": "添加种子任务失败：{reason}",
+      "target": "Thêm tác vụ torrent thất bại: {reason}"
+    },
+    {
+      "source": "下载任务添加成功，但获取Qbittorrent任务信息失败：{reason}",
+      "target": "Đã thêm tác vụ tải xuống thành công nhưng lấy thông tin tác vụ qBittorrent thất bại: {reason}"
+    },
+    {
+      "source": "添加下载成功，已选择集数：{episodes}",
+      "target": "Đã thêm tải xuống thành công, tập đã chọn: {episodes}"
+    },
+    {
+      "source": "获取授权 URL 失败: {reason}",
+      "target": "Lấy URL ủy quyền thất bại: {reason}"
+    },
+    {
+      "source": "检查授权状态失败: {reason}",
+      "target": "Kiểm tra trạng thái ủy quyền thất bại: {reason}"
+    },
+    {
+      "source": "{path} 刮削完成",
+      "target": "{path} đã lấy thông tin phim hoàn tất"
+    },
+    {
+      "source": "生成注册选项失败: {reason}",
+      "target": "Tạo tùy chọn đăng ký thất bại: {reason}"
+    },
+    {
+      "source": "注册失败: {reason}",
+      "target": "Đăng ký thất bại: {reason}"
+    },
+    {
+      "source": "获取列表失败: {reason}",
+      "target": "Lấy danh sách thất bại: {reason}"
+    },
+    {
+      "source": "删除失败: {reason}",
+      "target": "Xóa thất bại: {reason}"
+    },
+    {
+      "source": "文件夹 '{folder}' 创建成功",
+      "target": "Đã tạo thư mục '{folder}' thành công"
+    },
+    {
+      "source": "文件夹 '{folder}' 已存在",
+      "target": "Thư mục '{folder}' đã tồn tại"
+    },
+    {
+      "source": "文件夹 '{folder}' 删除成功",
+      "target": "Đã xóa thư mục '{folder}' thành công"
+    },
+    {
+      "source": "文件夹 '{folder}' 不存在",
+      "target": "Thư mục '{folder}' không tồn tại"
+    },
+    {
+      "source": "文件夹 '{folder}' 中的插件已更新",
+      "target": "Plugin trong thư mục '{folder}' đã được cập nhật"
+    },
+    {
+      "source": "创建插件分身失败：{reason}",
+      "target": "Tạo bản sao plugin thất bại: {reason}"
+    },
+    {
+      "source": "实例 ID 非法：{reason}",
+      "target": "ID thể hiện không hợp lệ: {reason}"
+    },
+    {
+      "source": "请先卸载该插件的分身：{instances}",
+      "target": "Vui lòng gỡ cài đặt các bản sao của plugin này trước: {instances}"
+    },
+    {
+      "source": "{domain} 站点己存在",
+      "target": "Trang nguồn {domain} đã tồn tại"
+    },
+    {
+      "source": "获取映射失败：{reason}",
+      "target": "Lấy ánh xạ thất bại: {reason}"
+    },
+    {
+      "source": "{name} 未识别到媒体信息",
+      "target": "{name}: chưa nhận diện được thông tin media"
+    },
+    {
+      "source": "{name} 未识别到新名称",
+      "target": "{name}: chưa nhận diện được tên mới"
+    },
+    {
+      "source": "{name} 重命名失败！",
+      "target": "{name} đổi tên thất bại!"
+    },
+    {
+      "source": "访问 Wiki 插件仓库清单失败，状态码：{code}",
+      "target": "Truy cập danh sách kho plugin Wiki thất bại, mã trạng thái: {code}"
+    },
+    {
+      "source": "配置项 '{key}' 不存在",
+      "target": "Mục cấu hình '{key}' không tồn tại"
+    },
+    {
+      "source": "过滤规则组 {name} 不存在！",
+      "target": "Nhóm quy tắc lọc {name} không tồn tại!"
+    },
+    {
+      "source": "{target}无法连接",
+      "target": "Không kết nối được {target}"
+    },
+    {
+      "source": "站点 {domain} 缓存不存在",
+      "target": "Bộ nhớ đệm trang nguồn {domain} không tồn tại"
+    },
+    {
+      "source": "删除失败：{reason}",
+      "target": "Xóa thất bại: {reason}"
+    },
+    {
+      "source": "清理失败：{reason}",
+      "target": "Dọn dẹp thất bại: {reason}"
+    },
+    {
+      "source": "缓存刷新完成，共刷新 {site_count} 个站点，{torrent_count} 个种子",
+      "target": "Làm mới bộ nhớ đệm hoàn tất, đã làm mới {site_count} trang nguồn, {torrent_count} torrent"
+    },
+    {
+      "source": "刷新失败：{reason}",
+      "target": "Làm mới thất bại: {reason}"
+    },
+    {
+      "source": "重新识别失败：{reason}",
+      "target": "Nhận diện lại thất bại: {reason}"
+    },
+    {
+      "source": "整理记录不存在，ID：{id}",
+      "target": "Bản ghi sắp xếp không tồn tại, ID: {id}"
+    },
+    {
+      "source": "不支持的媒体类型：{type}",
+      "target": "Loại media không được hỗ trợ: {type}"
+    },
+    {
+      "source": "整理记录不存在: {ids}",
+      "target": "Bản ghi sắp xếp không tồn tại: {ids}"
+    },
+    {
+      "source": "未找到名为 {name} 的微信 ClawBot 通知配置",
+      "target": "Không tìm thấy cấu hình thông báo WeChat ClawBot tên {name}"
+    },
+    {
+      "source": "下载字幕文件失败：{reason}",
+      "target": "Tải file phụ đề thất bại: {reason}"
+    },
+    {
+      "source": "更新了{updated}个站点，新增了{created}个站点",
+      "target": "Đã cập nhật {updated} trang nguồn, thêm mới {created} trang nguồn"
+    },
+    {
+      "source": "已{action} {count} 个站点",
+      "target": "Đã xử lý {count} trang nguồn: {action}"
+    },
+    {
+      "source": "认证类型：{type}，辅助认证事件失败或无效",
+      "target": "Loại xác thực: {type}, sự kiện xác thực phụ trợ thất bại hoặc không hợp lệ"
+    },
+    {
+      "source": "远程同步CookieCloud失败，错误码：{code}",
+      "target": "Đồng bộ CookieCloud từ xa thất bại, mã lỗi: {code}"
+    },
+    {
+      "source": "未从{server}下载到cookie数据",
+      "target": "Chưa tải được dữ liệu cookie từ {server}"
+    },
+    {
+      "source": "从{server}下载cookie数据错误：{reason}",
+      "target": "Tải dữ liệu cookie từ {server} bị lỗi: {reason}"
+    },
+    {
+      "source": "cookie解密失败：{reason}",
+      "target": "Giải mã cookie thất bại: {reason}"
+    },
+    {
+      "source": "插件限定的系统版本范围 {range} 必须是字符串，请使用 PEP 440 版本范围格式，例如 >=2.12.0,<3",
+      "target": "Phạm vi phiên bản hệ thống plugin giới hạn {range} phải là chuỗi, vui lòng dùng định dạng phạm vi phiên bản PEP 440, ví dụ >=2.12.0,<3"
+    },
+    {
+      "source": "插件限定的系统版本范围格式不正确：{range}，请使用 PEP 440 版本范围格式，例如 >=2.12.0,<3",
+      "target": "Định dạng phạm vi phiên bản hệ thống plugin giới hạn không đúng: {range}, vui lòng dùng định dạng phạm vi phiên bản PEP 440, ví dụ >=2.12.0,<3"
+    },
+    {
+      "source": "当前 MoviePilot 版本 {version} 无法解析，已拒绝安装带版本限制的插件",
+      "target": "Phiên bản MoviePilot hiện tại {version} không phân tích được, đã từ chối cài đặt plugin có giới hạn phiên bản"
+    },
+    {
+      "source": "插件要求 MoviePilot 版本 {range}，当前版本 {version} 不满足，已拒绝安装",
+      "target": "Plugin yêu cầu phiên bản MoviePilot {range}, phiên bản hiện tại {version} không đáp ứng, đã từ chối cài đặt"
+    },
+    {
+      "source": "插件依赖与当前运行环境的{dependency}冲突：{reason}。为避免共享运行环境被污染，已拒绝安装。",
+      "target": "Phụ thuộc plugin xung đột với {dependency} của môi trường chạy hiện tại: {reason}. Để tránh làm nhiễm môi trường chạy dùng chung, đã từ chối cài đặt."
+    },
+    {
+      "source": "插件依赖安装失败后主运行环境异常，且恢复失败：{health}; {repair}",
+      "target": "Sau khi cài đặt phụ thuộc plugin thất bại, môi trường chạy chính bất thường và khôi phục thất bại: {health}; {repair}"
+    },
+    {
+      "source": "插件依赖安装失败后主运行环境异常，恢复后仍异常：{reason}",
+      "target": "Sau khi cài đặt phụ thuộc plugin thất bại, môi trường chạy chính bất thường, khôi phục xong vẫn bất thường: {reason}"
+    },
+    {
+      "source": "{check_name}失败：{message}",
+      "target": "{check_name} thất bại: {message}"
+    },
+    {
+      "source": "恢复依赖文件不存在：{path}",
+      "target": "File khôi phục phụ thuộc không tồn tại: {path}"
+    },
+    {
+      "source": "恢复{desc}失败",
+      "target": "Khôi phục {desc} thất bại"
+    },
+    {
+      "source": "[UV] 所有策略均安装依赖失败：{reason}",
+      "target": "[UV] Mọi chiến lược cài đặt phụ thuộc đều thất bại: {reason}"
+    },
+    {
+      "source": "{pid} 未声明 Release 安装，无法安装指定版本",
+      "target": "{pid} chưa khai báo cài đặt Release, không thể cài đặt phiên bản chỉ định"
+    },
+    {
+      "source": "{pid} 未找到可安装的 Release 版本：{version}",
+      "target": "{pid} không tìm thấy phiên bản Release có thể cài đặt: {version}"
+    },
+    {
+      "source": "未在插件清单中找到 {pid} 的版本号，无法进行 Release 安装",
+      "target": "Không tìm thấy số phiên bản của {pid} trong danh sách plugin, không thể cài đặt Release"
+    },
+    {
+      "source": "未找到本地插件：{pid}",
+      "target": "Không tìm thấy plugin cục bộ: {pid}"
+    },
+    {
+      "source": "复制本地插件失败：{reason}",
+      "target": "Sao chép plugin cục bộ thất bại: {reason}"
+    },
+    {
+      "source": "连接仓库失败：{code} - {reason}",
+      "target": "Kết nối kho lưu trữ thất bại: {code} - {reason}"
+    },
+    {
+      "source": "文件 {path} 下载失败！",
+      "target": "Tải file {path} thất bại!"
+    },
+    {
+      "source": "下载文件 {path} 失败：{code}",
+      "target": "Tải file {path} thất bại: {code}"
+    },
+    {
+      "source": "下载 requirements.txt 文件失败：{code}",
+      "target": "Tải file requirements.txt thất bại: {code}"
+    },
+    {
+      "source": "插件依赖预检失败：{reason}",
+      "target": "Kiểm tra trước phụ thuộc plugin thất bại: {reason}"
+    },
+    {
+      "source": "获取 Release 信息失败：{reason}",
+      "target": "Lấy thông tin Release thất bại: {reason}"
+    },
+    {
+      "source": "未找到资产文件：{asset}",
+      "target": "Không tìm thấy file tài sản: {asset}"
+    },
+    {
+      "source": "解析 Release 信息失败：{reason}",
+      "target": "Phân tích thông tin Release thất bại: {reason}"
+    },
+    {
+      "source": "下载资产失败：{reason}",
+      "target": "Tải tài sản thất bại: {reason}"
+    },
+    {
+      "source": "解压 Release 压缩包失败：{reason}",
+      "target": "Giải nén gói Release thất bại: {reason}"
+    },
+    {
+      "source": "安装依赖项时发生错误：{reason}",
+      "target": "Xảy ra lỗi khi cài đặt phụ thuộc: {reason}"
+    },
+    {
+      "source": "创建运行环境约束文件失败：{reason}",
+      "target": "Tạo file ràng buộc môi trường chạy thất bại: {reason}"
+    },
+    {
+      "source": "策略 {strategy} 安装依赖失败：{reason}；{detail}",
+      "target": "Cài đặt phụ thuộc bằng chiến lược {strategy} thất bại: {reason}; {detail}"
+    },
+    {
+      "source": "依赖安装后运行环境自检失败，已自动恢复主程序依赖：{reason}",
+      "target": "Kiểm tra môi trường chạy sau cài đặt phụ thuộc thất bại, đã tự động khôi phục phụ thuộc chương trình chính: {reason}"
+    },
+    {
+      "source": "依赖安装后运行环境自检失败，恢复主程序依赖后仍异常：{reason}",
+      "target": "Kiểm tra môi trường chạy sau cài đặt phụ thuộc thất bại, khôi phục phụ thuộc chương trình chính xong vẫn bất thường: {reason}"
+    },
+    {
+      "source": "依赖安装后运行环境自检失败，且自动恢复主程序依赖失败：{reason}",
+      "target": "Kiểm tra môi trường chạy sau cài đặt phụ thuộc thất bại, và tự động khôi phục phụ thuộc chương trình chính cũng thất bại: {reason}"
+    },
+    {
+      "source": "响应解析失败: {detail}...",
+      "target": "Phân tích phản hồi thất bại: {detail}..."
+    },
+    {
+      "source": "写入一次性升级标记失败：{reason}",
+      "target": "Ghi dấu nâng cấp một lần thất bại: {reason}"
+    },
+    {
+      "source": "本地 CLI 重启失败：{reason}",
+      "target": "Khởi động lại CLI cục bộ thất bại: {reason}"
+    },
+    {
+      "source": "重启时发生错误：{reason}",
+      "target": "Xảy ra lỗi khi khởi động lại: {reason}"
+    },
+    {
+      "source": "已安排一次性 {mode} 升级并重启",
+      "target": "Đã lên lịch nâng cấp {mode} một lần và khởi động lại"
+    },
+    {
+      "source": "错误码：{code}",
+      "target": "Mã lỗi: {code}"
+    },
+    {
+      "source": "PostgreSQL连接失败：{reason}",
+      "target": "Kết nối PostgreSQL thất bại: {reason}"
+    },
+    {
+      "source": "整理完成，{count} 个文件转移失败！",
+      "target": "Sắp xếp hoàn tất, {count} file chuyển thất bại!"
+    },
+    {
+      "source": "下载任务添加成功，但获取rTorrent任务信息失败：{reason}",
+      "target": "Đã thêm tác vụ tải xuống thành công nhưng lấy thông tin tác vụ rTorrent thất bại: {reason}"
+    },
+    {
+      "source": "已将微信 ClawBot 登录缓存从 {old_name} 迁移到 {new_name}",
+      "target": "Đã di chuyển bộ nhớ đệm đăng nhập WeChat ClawBot từ {old_name} tới {new_name}"
+    },
+    {
+      "source": "数据表 {name} 跳过清理",
+      "target": "Bảng dữ liệu {name} bỏ qua dọn dẹp"
+    },
+    {
+      "source": "正在清理数据表 {name} ...",
+      "target": "Đang dọn dẹp bảng dữ liệu {name} ..."
+    },
+    {
+      "source": "数据表 {name} 清理处理完成",
+      "target": "Dọn dẹp bảng dữ liệu {name} hoàn tất"
+    },
+    {
+      "source": "同步媒体服务器 - {name} 开始执行 ...",
+      "target": "Bắt đầu đồng bộ máy chủ media - {name} ..."
+    },
+    {
+      "source": "{name} 开始执行 ...",
+      "target": "Bắt đầu chạy {name_i18n} ..."
+    },
+    {
+      "source": "开始刷新站点资源，共 {count} 个站点 ...",
+      "target": "Bắt đầu làm mới tài nguyên trang nguồn, tổng cộng {count} trang nguồn ..."
+    },
+    {
+      "source": "正在刷新站点资源（{index}/{total}）{name} ...",
+      "target": "Đang làm mới tài nguyên trang nguồn ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "开始同步媒体服务器，共 {count} 个 ...",
+      "target": "Bắt đầu đồng bộ máy chủ media, tổng cộng {count} máy chủ ..."
+    },
+    {
+      "source": "正在同步媒体服务器（{index}/{total}）{name} ...",
+      "target": "Đang đồng bộ máy chủ media ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "媒体服务器 {name} 未启用或不存在",
+      "target": "Máy chủ media {name} chưa bật hoặc không tồn tại"
+    },
+    {
+      "source": "媒体服务器 {name} 无可同步媒体库",
+      "target": "Máy chủ media {name} không có thư viện media nào để đồng bộ"
+    },
+    {
+      "source": "正在同步 {server} 媒体库 {library}（{finished}/{total}）",
+      "target": "Đang đồng bộ thư viện media {library} của {server} ({finished}/{total})"
+    },
+    {
+      "source": "正在同步 {server} 媒体库 {library}",
+      "target": "Đang đồng bộ thư viện media {library} của {server}"
+    },
+    {
+      "source": "{server} 媒体库（{index}/{total}）{library} 同步完成",
+      "target": "Thư viện media ({index}/{total}) {library} của {server} đồng bộ hoàn tất"
+    },
+    {
+      "source": "媒体服务器（{index}/{total}）{name} 同步完成",
+      "target": "Máy chủ media ({index}/{total}) {name} đồng bộ hoàn tất"
+    },
+    {
+      "source": "开始刷新站点数据，共 {count} 个站点 ...",
+      "target": "Bắt đầu làm mới dữ liệu trang nguồn, tổng cộng {count} trang nguồn ..."
+    },
+    {
+      "source": "正在刷新站点数据（{index}/{total}）{name} ...",
+      "target": "Đang làm mới dữ liệu trang nguồn ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "站点数据（{index}/{total}）刷新完成",
+      "target": "Dữ liệu trang nguồn ({index}/{total}) làm mới hoàn tất"
+    },
+    {
+      "source": "CookieCloud同步失败：{reason}",
+      "target": "Đồng bộ CookieCloud thất bại: {reason}"
+    },
+    {
+      "source": "正在同步 CookieCloud 站点（{index}/{total}）{domain} ...",
+      "target": "Đang đồng bộ trang nguồn CookieCloud ({index}/{total}) {domain} ..."
+    },
+    {
+      "source": "CookieCloud 站点（{index}/{total}）同步完成",
+      "target": "Trang nguồn CookieCloud ({index}/{total}) đồng bộ hoàn tất"
+    },
+    {
+      "source": "CookieCloud同步成功：{message}",
+      "target": "Đồng bộ CookieCloud thành công: {message}"
+    },
+    {
+      "source": "开始刷新推荐缓存，共 {count} 个数据分页 ...",
+      "target": "Bắt đầu làm mới bộ nhớ đệm gợi ý, tổng cộng {count} trang dữ liệu ..."
+    },
+    {
+      "source": "正在刷新推荐缓存（{finished}/{total}）...",
+      "target": "Đang làm mới bộ nhớ đệm gợi ý ({finished}/{total}) ..."
+    },
+    {
+      "source": "正在缓存推荐海报（{index}/{total}）...",
+      "target": "Đang lưu đệm poster gợi ý ({index}/{total}) ..."
+    },
+    {
+      "source": "获取到 {count} 个已完成下载任务",
+      "target": "Lấy được {count} tác vụ tải xuống đã hoàn thành"
+    },
+    {
+      "source": "正在整理下载任务（{index}/{total}）{name} ...",
+      "target": "Đang sắp xếp tác vụ tải xuống ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "下载任务（{index}/{total}）整理处理完成",
+      "target": "Tác vụ tải xuống ({index}/{total}) sắp xếp hoàn tất"
+    },
+    {
+      "source": "搜索完成，共 {count} 个资源",
+      "target": "Tìm kiếm hoàn tất, tổng cộng {count} tài nguyên"
+    },
+    {
+      "source": "搜索完成，共 {count} 个字幕",
+      "target": "Tìm kiếm hoàn tất, tổng cộng {count} phụ đề"
+    },
+    {
+      "source": "正在过滤匹配 {count} 个候选资源 ...",
+      "target": "Đang lọc khớp {count} tài nguyên ứng viên ..."
+    },
+    {
+      "source": "过滤匹配完成，共 {count} 个资源",
+      "target": "Lọc khớp hoàn tất, tổng cộng {count} tài nguyên"
+    },
+    {
+      "source": "正在识别匹配 {count} 个候选字幕 ...",
+      "target": "Đang nhận diện khớp {count} phụ đề ứng viên ..."
+    },
+    {
+      "source": "识别匹配完成，共 {count} 个字幕",
+      "target": "Nhận diện khớp hoàn tất, tổng cộng {count} phụ đề"
+    },
+    {
+      "source": "开始搜索字幕，共 {site_count} 个站点，{page_count} 页 ...",
+      "target": "Bắt đầu tìm phụ đề, tổng cộng {site_count} trang nguồn, {page_count} trang ..."
+    },
+    {
+      "source": "正在搜索字幕{keyword}，已完成 {finished} / {total} 个请求 ...",
+      "target": "Đang tìm phụ đề {keyword}, đã hoàn thành {finished} / {total} yêu cầu ..."
+    },
+    {
+      "source": "正在搜索字幕，已完成 {finished} / {total} 个请求 ...",
+      "target": "Đang tìm phụ đề, đã hoàn thành {finished} / {total} yêu cầu ..."
+    },
+    {
+      "source": "站点字幕搜索完成，有效字幕数：{count}，总耗时 {seconds} 秒",
+      "target": "Tìm phụ đề trên trang nguồn hoàn tất, số phụ đề hợp lệ: {count}, tổng thời gian {seconds} giây"
+    },
+    {
+      "source": "开始搜索，共 {site_count} 个站点，{page_count} 页 ...",
+      "target": "Bắt đầu tìm kiếm, tổng cộng {site_count} trang nguồn, {page_count} trang ..."
+    },
+    {
+      "source": "正在搜索{keyword}，已完成 {finished} / {total} 个请求 ...",
+      "target": "Đang tìm kiếm {keyword}, đã hoàn thành {finished} / {total} yêu cầu ..."
+    },
+    {
+      "source": "正在搜索，已完成 {finished} / {total} 个请求 ...",
+      "target": "Đang tìm kiếm, đã hoàn thành {finished} / {total} yêu cầu ..."
+    },
+    {
+      "source": "站点搜索完成，有效资源数：{count}，总耗时 {seconds} 秒",
+      "target": "Tìm kiếm trang nguồn hoàn tất, số tài nguyên hợp lệ: {count}, tổng thời gian {seconds} giây"
+    },
+    {
+      "source": "开始订阅搜索，共 {count} 个订阅 ...",
+      "target": "Bắt đầu tìm kiếm đăng ký theo dõi, tổng cộng {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "正在搜索订阅（{index}/{total}）{name} ...",
+      "target": "Đang tìm kiếm đăng ký theo dõi ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "订阅搜索随机休眠 {seconds} 秒后继续 ...",
+      "target": "Tìm kiếm đăng ký theo dõi nghỉ ngẫu nhiên {seconds} giây rồi tiếp tục ..."
+    },
+    {
+      "source": "订阅搜索（{index}/{total}）处理完成",
+      "target": "Tìm kiếm đăng ký theo dõi ({index}/{total}) xử lý hoàn tất"
+    },
+    {
+      "source": "为了避免连续访问站点，约 {seconds} 秒后继续搜索 ...",
+      "target": "Để tránh truy cập trang nguồn liên tục, khoảng {seconds} giây nữa tiếp tục tìm kiếm ..."
+    },
+    {
+      "source": "开始刷新订阅，共 {count} 个订阅 ...",
+      "target": "Bắt đầu làm mới đăng ký theo dõi, tổng cộng {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "资源预处理完成，开始匹配 {count} 个订阅 ...",
+      "target": "Tiền xử lý tài nguyên hoàn tất, bắt đầu khớp {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "正在匹配订阅（{index}/{total}）{name} ...",
+      "target": "Đang khớp đăng ký theo dõi ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "资源整理完成，开始检查 {count} 个订阅 ...",
+      "target": "Sắp xếp tài nguyên hoàn tất, bắt đầu kiểm tra {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "正在检查订阅（{index}/{total}）{name} ...",
+      "target": "Đang kiểm tra đăng ký theo dõi ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "已检查订阅（{index}/{total}）",
+      "target": "Đã kiểm tra đăng ký theo dõi ({index}/{total})"
+    },
+    {
+      "source": "开始更新订阅元数据，共 {count} 个订阅 ...",
+      "target": "Bắt đầu cập nhật metadata đăng ký theo dõi, tổng cộng {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "正在更新订阅元数据（{index}/{total}）{name} ...",
+      "target": "Đang cập nhật metadata đăng ký theo dõi ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "订阅元数据（{index}/{total}）更新完成",
+      "target": "Metadata đăng ký theo dõi ({index}/{total}) cập nhật hoàn tất"
+    },
+    {
+      "source": "开始刷新 Follow 订阅分享，共 {count} 条 ...",
+      "target": "Bắt đầu làm mới chia sẻ đăng ký theo dõi Follow, tổng cộng {count} mục ..."
+    },
+    {
+      "source": "正在处理 Follow 订阅分享（{index}/{total}）...",
+      "target": "Đang xử lý chia sẻ đăng ký theo dõi Follow ({index}/{total}) ..."
+    },
+    {
+      "source": "Follow 订阅分享刷新完成，新增 {count} 个订阅",
+      "target": "Làm mới chia sẻ đăng ký theo dõi Follow hoàn tất, thêm mới {count} đăng ký theo dõi"
+    },
+    {
+      "source": "开始预缓存订阅日历，共 {count} 个订阅 ...",
+      "target": "Bắt đầu lưu đệm trước lịch đăng ký theo dõi, tổng cộng {count} đăng ký theo dõi ..."
+    },
+    {
+      "source": "正在预缓存订阅日历（{index}/{total}）{name} ...",
+      "target": "Đang lưu đệm trước lịch đăng ký theo dõi ({index}/{total}) {name} ..."
+    },
+    {
+      "source": "订阅日历（{index}/{total}）预缓存完成",
+      "target": "Lịch đăng ký theo dõi ({index}/{total}) lưu đệm trước hoàn tất"
+    },
+    {
+      "source": "开始执行工作流 {name} ...",
+      "target": "Bắt đầu chạy quy trình {name} ..."
+    },
+    {
+      "source": "工作流动作（{finished}/{total}）{name} {status}",
+      "target": "Hành động quy trình ({finished}/{total}) {name} {status_i18n}"
+    },
+    {
+      "source": "工作流 {name} 执行完成",
+      "target": "Quy trình {name} chạy hoàn tất"
+    },
+    {
+      "source": "同步媒体服务器 - {name} 执行完成",
+      "target": "Đồng bộ máy chủ media - {name} chạy hoàn tất"
+    },
+    {
+      "source": "同步媒体服务器 - {name} 执行失败",
+      "target": "Đồng bộ máy chủ media - {name} chạy thất bại"
+    },
+    {
+      "source": "同步媒体服务器 - {name}",
+      "target": "Đồng bộ máy chủ media - {name}"
+    },
+    {
+      "source": "调用工具失败: {error}",
+      "target": "Gọi công cụ thất bại: {error}"
+    },
+    {
+      "source": "{name} 执行完成",
+      "target": "{name_i18n} đã hoàn thành"
+    },
+    {
+      "source": "{name} 执行失败",
+      "target": "{name_i18n} đã thất bại"
+    },
+    {
+      "source": "{path} 不存在",
+      "target": "{path} không tồn tại"
+    },
+    {
+      "source": "{days}天{hours}小时{minutes}分钟",
+      "target": "{days} ngày {hours} giờ {minutes} phút"
+    },
+    {
+      "source": "{days}天{hours}小时",
+      "target": "{days} ngày {hours} giờ"
+    },
+    {
+      "source": "{days}天{minutes}分钟",
+      "target": "{days} ngày {minutes} phút"
+    },
+    {
+      "source": "{hours}小时{minutes}分钟",
+      "target": "{hours} giờ {minutes} phút"
+    },
+    {
+      "source": "{days}天",
+      "target": "{days} ngày"
+    },
+    {
+      "source": "{hours}小时",
+      "target": "{hours} giờ"
+    },
+    {
+      "source": "{minutes}分钟",
+      "target": "{minutes} phút"
+    },
+    {
+      "source": "{seconds}秒",
+      "target": "{seconds} giây"
+    },
+    {
+      "source": "文件 {path} 的存储身份已变化，禁止清理",
+      "target": "Danh tính lưu trữ của file {path} đã thay đổi, cấm dọn dẹp"
+    },
+    {
+      "source": "文件 {path} 的存储身份已变化，禁止复制",
+      "target": "Danh tính lưu trữ của file {path} đã thay đổi, cấm sao chép"
+    },
+    {
+      "source": "文件 {path} 缺少跨存储复制所需的文件大小",
+      "target": "File {path} thiếu kích thước file cần cho sao chép giữa các lưu trữ"
+    },
+    {
+      "source": "文件 {path} 的下载结果不属于当前整理临时目录",
+      "target": "Kết quả tải xuống của file {path} không thuộc thư mục tạm sắp xếp hiện tại"
+    },
+    {
+      "source": "文件 {path} 下载后的大小不一致，禁止上传",
+      "target": "Kích thước file {path} sau tải xuống không khớp, cấm tải lên"
+    },
+    {
+      "source": "目标文件 {path} 上传后的身份无法确认，保留源文件",
+      "target": "Không xác nhận được danh tính file đích {path} sau tải lên, giữ lại file nguồn"
+    },
+    {
+      "source": "不支持 {source_storage} 到 {target_storage} 的 {transfer_type} 文件整理",
+      "target": "Sắp xếp file {transfer_type} từ {source_storage} tới {target_storage} không được hỗ trợ"
+    }
+  ]
+}
