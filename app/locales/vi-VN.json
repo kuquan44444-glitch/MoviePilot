@@ -791,7 +791,144 @@
     "整理存储身份快照必须包含字符串映射": "Ảnh chụp danh tính lưu trữ sắp xếp phải chứa ánh xạ chuỗi",
     "整理存储身份快照的身份与类型不完整": "Danh tính và loại của ảnh chụp danh tính lưu trữ sắp xếp chưa đầy đủ",
     "整理存储身份快照的首项或提供方关系无效": "Quan hệ mục đầu hoặc nhà cung cấp của ảnh chụp danh tính lưu trữ sắp xếp không hợp lệ",
-    "获取 Release 列表失败，请稍后重试": "Lấy danh sách Release thất bại, vui lòng thử lại sau"
+    "获取 Release 列表失败，请稍后重试": "Lấy danh sách Release thất bại, vui lòng thử lại sau",
+    "上游未返回媒体文件流": "Dịch vụ nguồn không trả về luồng tệp media",
+    "认证服务尚未初始化": "Dịch vụ xác thực chưa được khởi tạo",
+    "渠道凭据只能用于指定的业务操作": "Thông tin xác thực của kênh chỉ dùng được cho thao tác đã chỉ định",
+    "该提案内容已被拒绝，不会再次提交。": "Đề xuất này đã bị từ chối và sẽ không được gửi lại.",
+    "相同内容的提案已在待处理列表中。": "Đã có đề xuất cùng nội dung trong danh sách chờ xử lý.",
+    "file_path 必须指向当前可见记忆域内的 Markdown 文件": "file_path phải trỏ tới tệp Markdown trong phạm vi bộ nhớ đang hiển thị",
+    "子代理只允许已声明的安全只读操作；请由主代理核验并执行写入。": "Agent phụ chỉ được chạy các thao tác chỉ đọc an toàn đã khai báo; agent chính phải kiểm tra và thực hiện việc ghi.",
+    "没有需要筛选的工具": "Không có công cụ nào cần lọc",
+    "当前已加载 Skill 未授权该 MoviePilot API 操作，请先加载声明了该 operation 的领域 Skill。": "Skill đang tải chưa cấp quyền cho thao tác MoviePilot API này. Hãy tải Skill chuyên ngành có khai báo operation này trước.",
+    "工作流运行时或提供方返回的可读结果说明。": "Mô tả kết quả dễ đọc do môi trường chạy quy trình hoặc nhà cung cấp trả về.",
+    "只有系统管理员才能切换或更新全局人格设置。": "Chỉ quản trị viên hệ thống mới được chuyển hoặc cập nhật cài đặt tính cách toàn cục.",
+    "allow_private_network 仅允许管理员使用": "allow_private_network chỉ dành cho quản trị viên",
+    "验证码识别成功": "Đã nhận diện mã xác thực thành công",
+    "渠道授权不可用": "Ủy quyền kênh không khả dụng",
+    "GitHub 授权服务尚未初始化": "Dịch vụ ủy quyền GitHub chưa được khởi tạo",
+    "社区勋章服务尚未初始化": "Dịch vụ huy hiệu cộng đồng chưa được khởi tạo",
+    "未找到该电影！": "Không tìm thấy phim này!",
+    "电影标题和年份不能为空": "Tiêu đề phim và năm không được để trống",
+    "未找到该电视剧！": "Không tìm thấy chương trình truyền hình này!",
+    "本地CookieCloud服务器未启用": "Máy chủ CookieCloud cục bộ chưa được bật",
+    "CookieCloud认证失败": "Xác thực CookieCloud thất bại",
+    "分类策略不可用，已降级为兼容路径快照": "Chính sách phân loại không khả dụng, đã chuyển sang ảnh chụp đường dẫn tương thích",
+    "目录配置不是数组，无法验证稳定分类引用": "Cấu hình thư mục không phải mảng, không thể kiểm tra tham chiếu phân loại ổn định",
+    "上游返回内容不是有效的弹弹play JSON 响应": "Nội dung dịch vụ nguồn trả về không phải phản hồi JSON Dandanplay hợp lệ",
+    "已调整自定义过滤规则顺序": "Đã điều chỉnh thứ tự quy tắc lọc tùy chỉnh",
+    "已调整过滤规则组顺序": "Đã điều chỉnh thứ tự nhóm quy tắc lọc",
+    "已根据预定义规则生成集数定位模板": "Đã tạo mẫu định vị tập theo quy tắc định sẵn",
+    "等待 GitHub 返回授权结果。": "Đang chờ GitHub trả về kết quả ủy quyền.",
+    "GitHub Token 已设置。": "Đã đặt token GitHub.",
+    "等待用户在 GitHub 页面完成授权。": "Đang chờ người dùng hoàn tất ủy quyền trên trang GitHub.",
+    "GitHub 要求降低轮询频率，稍后继续。": "GitHub yêu cầu giảm tần suất kiểm tra, sẽ tiếp tục sau.",
+    "GitHub 授权已被拒绝。": "Ủy quyền GitHub đã bị từ chối.",
+    "GitHub 设备码已过期，请重新开始授权。": "Mã thiết bị GitHub đã hết hạn, vui lòng bắt đầu ủy quyền lại.",
+    "GitHub 授权失败，请重新开始。": "Ủy quyền GitHub thất bại, vui lòng bắt đầu lại.",
+    "整理失败，未生成目标文件": "Sắp xếp thất bại, chưa tạo được tệp đích",
+    "持久整理失败记录缺少结算版本，请刷新后重试": "Bản ghi lỗi sắp xếp lưu trữ thiếu phiên bản kết toán, vui lòng làm mới rồi thử lại",
+    "当前客户端不支持安全交付敏感设置，未执行操作。": "Ứng dụng khách hiện tại không hỗ trợ gửi cài đặt nhạy cảm an toàn, chưa thực hiện thao tác.",
+    "智能助手服务尚未就绪，请稍后重试。": "Dịch vụ trợ lý AI chưa sẵn sàng, vui lòng thử lại sau.",
+    "该选择已处理或不属于当前会话": "Lựa chọn này đã được xử lý hoặc không thuộc cuộc trò chuyện hiện tại",
+    "该选择已失效": "Lựa chọn này đã hết hiệu lực",
+    "已保存的通用插件通知模板无效，请先修正": "Mẫu thông báo plugin chung đã lưu không hợp lệ, vui lòng sửa trước",
+    "模板没有可发送的文字内容": "Mẫu không có nội dung văn bản gửi được",
+    "普通渠道需要可发送的标题或正文": "Kênh thường cần tiêu đề hoặc nội dung gửi được",
+    "插件安装事务创建结果暂时无法确认，已保留恢复材料，重启后将自动核对": "Chưa xác nhận được kết quả giao dịch cài plugin, đã giữ dữ liệu khôi phục và sẽ tự kiểm tra sau khi khởi động lại",
+    "插件数据库提交结果暂时无法确认，已保留安装事务，重启后将自动恢复": "Chưa xác nhận được kết quả ghi cơ sở dữ liệu plugin, đã giữ giao dịch cài đặt và sẽ tự khôi phục sau khi khởi động lại",
+    "站点已停用或无需生成私有RSS": "Trang nguồn đã tắt hoặc không cần tạo RSS riêng",
+    "RSS地址无效，请修正或清空后自动获取": "Địa chỉ RSS không hợp lệ, vui lòng sửa hoặc xóa để tự động lấy",
+    "站点缺少地址或Cookie，无法自动获取RSS": "Trang nguồn thiếu địa chỉ hoặc Cookie, không thể tự động lấy RSS",
+    "站点仍返回已过期的RSS地址，请更新Cookie或手工填写": "Trang nguồn vẫn trả địa chỉ RSS đã hết hạn, vui lòng cập nhật Cookie hoặc nhập thủ công",
+    "新RSS地址验证失败，保留原配置并稍后重试": "Địa chỉ RSS mới kiểm tra thất bại, giữ cấu hình cũ và sẽ thử lại sau",
+    "RSS自动获取正在进行或等待重试": "Việc tự động lấy RSS đang diễn ra hoặc đang chờ thử lại",
+    "站点配置已变化或已删除，稍后重试": "Cấu hình trang nguồn đã thay đổi hoặc bị xóa, vui lòng thử lại sau",
+    "暂时无法读取插件小组件，请稍后刷新": "Tạm thời không đọc được widget plugin, vui lòng làm mới sau",
+    "当前暂无可展示的小组件数据": "Hiện chưa có dữ liệu widget để hiển thị",
+    "暂时无法读取，请稍后刷新": "Tạm thời không đọc được, vui lòng làm mới sau",
+    "通知没有可用的操作用户，已按策略跳过个人通知": "Thông báo không có người dùng vận hành khả dụng, đã bỏ qua thông báo cá nhân theo chính sách",
+    "候选专辑不能完整对位当前文件": "Album ứng viên không khớp hoàn toàn với các tệp hiện tại",
+    "专辑及当前曲目已匹配": "Album và các bài hiện tại đã khớp",
+    "候选专辑无法覆盖当前全部音频，请核对文件范围或发行版本": "Album ứng viên không bao phủ hết âm thanh hiện tại, vui lòng kiểm tra phạm vi tệp hoặc phiên bản phát hành",
+    "音乐元数据服务暂时不可用，请稍后重试": "Dịch vụ metadata nhạc tạm thời không khả dụng, vui lòng thử lại sau",
+    "指纹对应多个合理的录音，请手动选择歌曲或专辑": "Dấu vân tay khớp nhiều bản ghi hợp lý, vui lòng tự chọn bài hát hoặc album",
+    "音乐识别需要重试或确认": "Nhận diện nhạc cần thử lại hoặc xác nhận",
+    "该通知渠道未启用或不支持此管理动作": "Kênh thông báo này chưa bật hoặc không hỗ trợ thao tác quản lý này",
+    "该存储类型未启用或不支持此管理动作": "Loại lưu trữ này chưa bật hoặc không hỗ trợ thao tác quản lý này",
+    "订阅刚刚创建，保存好设置后会自动开始搜索": "Đăng ký theo dõi vừa được tạo, sau khi lưu cài đặt sẽ tự động bắt đầu tìm kiếm",
+    "这个订阅正在处理，结束后会自动继续搜索": "Đăng ký theo dõi này đang được xử lý, khi xong sẽ tự động tiếp tục tìm kiếm",
+    "站点配置不完整，无法自动续期": "Cấu hình trang nguồn chưa đầy đủ, không thể tự động gia hạn",
+    "整理失败，请稍后重试": "Sắp xếp thất bại, vui lòng thử lại sau",
+    "已重新生成音乐识别任务，后台将重新识别后整理": "Đã tạo lại tác vụ nhận diện nhạc, hệ thống sẽ nhận diện lại rồi sắp xếp ở nền",
+    "整理任务当前状态不能准备外部步骤": "Tác vụ sắp xếp ở trạng thái hiện tại không thể chuẩn bị bước bên ngoài",
+    "整理步骤不是可开始的 PREPARED 状态": "Bước sắp xếp không ở trạng thái PREPARED có thể bắt đầu",
+    "遗留步骤状态或旧 attempt token 已变化": "Trạng thái bước cũ hoặc attempt token cũ đã thay đổi",
+    "重试任务未到期或当前状态不能恢复": "Tác vụ thử lại chưa đến hạn hoặc không thể khôi phục ở trạng thái hiện tại",
+    "整理步骤不是可恢复的 FAILED 状态": "Bước sắp xếp không ở trạng thái FAILED có thể khôi phục",
+    "整理步骤 attempt token 已变化或状态不是 STARTED": "Attempt token của bước sắp xếp đã thay đổi hoặc trạng thái không phải STARTED",
+    "整理步骤已知失败证据与当前 attempt 冲突": "Bằng chứng lỗi đã biết của bước sắp xếp xung đột với attempt hiện tại",
+    "整理任务不能进入重试等待": "Tác vụ sắp xếp không thể vào trạng thái chờ thử lại",
+    "预算耗尽失败证据与当前 attempt 冲突": "Bằng chứng lỗi hết ngân sách xung đột với attempt hiện tại",
+    "整理任务不能进入失败结算状态": "Tác vụ sắp xếp không thể vào trạng thái kết toán thất bại",
+    "整理任务正在处理中或状态已变化，请刷新后重试": "Tác vụ sắp xếp đang được xử lý hoặc trạng thái đã thay đổi, vui lòng làm mới rồi thử lại",
+    "整理任务正在处理中或状态已变化，暂时无法放弃，请稍后重试": "Tác vụ sắp xếp đang được xử lý hoặc trạng thái đã thay đổi, tạm thời không thể hủy bỏ, vui lòng thử lại sau",
+    "人工复核证据与当前步骤状态冲突": "Bằng chứng rà soát thủ công xung đột với trạng thái bước hiện tại",
+    "整理任务不能进入人工复核": "Tác vụ sắp xếp không thể vào rà soát thủ công",
+    "整理任务当前状态不能建立执行检查点": "Tác vụ sắp xếp ở trạng thái hiện tại không thể tạo điểm kiểm tra thực thi",
+    "整理任务当前状态不能提交执行检查点": "Tác vụ sắp xếp ở trạng thái hiện tại không thể ghi điểm kiểm tra thực thi",
+    "订阅已存在": "Đăng ký theo dõi đã tồn tại",
+    "API_WORKERS=1，插件和后台任务只会启动一份。": "API_WORKERS=1, plugin và tác vụ nền chỉ khởi động một bản.",
+    "已启用的宿主模块均处于运行态且无实例初始化错误。": "Mọi module máy chủ đã bật đều đang chạy và không có lỗi khởi tạo thể hiện.",
+    "安全模式不会启动插件、调度器、监控器和工作流，因此当前不会复制完整控制面。": "Chế độ an toàn không khởi động plugin, bộ lập lịch, trình giám sát và quy trình, nên hiện không sao chép toàn bộ mặt điều khiển.",
+    "API_TOKEN 长度满足本地工具和后端鉴权要求，报告不会输出 token 原文。": "Độ dài API_TOKEN đáp ứng yêu cầu xác thực của công cụ cục bộ và backend, báo cáo không in token gốc.",
+    "默认离线模式不主动连接 PostgreSQL；可使用 `moviepilot doctor --deep` 做 TCP 连通性探测。": "Chế độ ngoại tuyến mặc định không chủ động kết nối PostgreSQL; có thể dùng `moviepilot doctor --deep` để kiểm tra kết nối TCP.",
+    "当前使用 Unix Socket 或未配置 TCP 端口，doctor 不直接打开数据库连接。": "Hiện dùng Unix Socket hoặc chưa cấu hình cổng TCP, doctor không mở kết nối cơ sở dữ liệu trực tiếp.",
+    "本次启动会跳过插件、调度器、监控、命令和工作流等后台扩展能力。": "Lần khởi động này sẽ bỏ qua các mở rộng nền như plugin, bộ lập lịch, giám sát, lệnh và quy trình.",
+    "本次运行会按正常流程加载插件和后台任务。": "Lần chạy này sẽ tải plugin và tác vụ nền theo quy trình bình thường.",
+    "服务当前繁忙，请稍后重试": "Dịch vụ hiện đang bận, vui lòng thử lại sau",
+    "请先配置并启用 AppPush 私有通知渠道": "Vui lòng cấu hình và bật kênh thông báo riêng AppPush trước",
+    "手工凭据请由中心运营者轮换": "Thông tin xác thực thủ công phải do người vận hành trung tâm xoay vòng",
+    "尚未取得系统推送令牌": "Chưa lấy được mã thông báo đẩy của hệ thống",
+    "请求飞书开放平台失败": "Yêu cầu tới nền tảng mở Feishu thất bại",
+    "单文件整理计划必须且只能包含一个操作": "Kế hoạch sắp xếp một tệp phải chứa đúng một thao tác",
+    "单文件整理计划与冻结目标不一致": "Kế hoạch sắp xếp một tệp không khớp đích đã đóng băng",
+    "媒体库存在同名文件，当前覆盖模式为不覆盖": "Thư viện media có tệp trùng tên, chế độ ghi đè hiện tại là không ghi đè",
+    "旧目录覆盖裁决未校验不覆盖策略，保留源文件和目标，需人工复核": "Quyết định ghi đè thư mục cũ chưa kiểm tra chính sách không ghi đè, giữ tệp nguồn và đích, cần rà soát thủ công",
+    "整理计划包含不支持的操作或目标存储": "Kế hoạch sắp xếp chứa thao tác hoặc lưu trữ đích không được hỗ trợ",
+    "媒体库存在同名音乐文件，且目标音质更好": "Thư viện media có tệp nhạc trùng tên và đích có chất lượng âm thanh tốt hơn",
+    "站点适配器未提供连接检测能力": "Bộ chuyển đổi trang nguồn không cung cấp kiểm tra kết nối",
+    "响应格式错误": "Định dạng phản hồi không đúng",
+    "未登录": "Chưa đăng nhập",
+    "接口请求失败": "Yêu cầu giao diện lập trình thất bại",
+    "已退出微信 ClawBot 登录": "Đã đăng xuất WeChat ClawBot",
+    "通知渠道缓存已同步": "Đã đồng bộ bộ nhớ đệm kênh thông báo",
+    "获取二维码失败": "Lấy mã QR thất bại",
+    "二维码状态接口返回空响应": "Giao diện trạng thái mã QR trả về phản hồi trống",
+    "bot token 未配置": "Chưa cấu hình bot token",
+    "轮询返回空响应": "Kiểm tra định kỳ trả về phản hồi trống",
+    "轮询响应结构非官方，缺少顶层 msgs 字段": "Cấu trúc phản hồi kiểm tra định kỳ không chính thức, thiếu trường msgs ở cấp trên cùng",
+    "扫码账号无法核验或与已绑定账号不同，切换账号请新建连接": "Tài khoản quét mã không kiểm chứng được hoặc khác tài khoản đã liên kết, muốn đổi tài khoản hãy tạo kết nối mới",
+    "MoviePilot 后台任务执行失败": "Tác vụ nền MoviePilot thực thi thất bại",
+    "MoviePilot 后台任务未在关停预算内结束": "Tác vụ nền MoviePilot chưa kết thúc trong ngân sách tắt máy",
+    "MoviePilot 跨线程后台任务提交失败": "Gửi tác vụ nền xuyên luồng MoviePilot thất bại",
+    "用户认证失败次数过多，将不再尝试认证！": "Xác thực người dùng thất bại quá nhiều lần, sẽ không thử xác thực nữa!",
+    "MediaClassificationPolicy 配置结构无效，已停止自动分类并保留数据库原值": "Cấu trúc cấu hình MediaClassificationPolicy không hợp lệ, đã dừng phân loại tự động và giữ giá trị gốc trong cơ sở dữ liệu",
+    "未找到动作": "Không tìm thấy hành động",
+    "工作流已取消": "Quy trình đã bị hủy",
+    "媒体分类目录路径无效": "Đường dẫn thư mục phân loại media không hợp lệ",
+    "已删除整理记录": "Đã xóa bản ghi sắp xếp",
+    "富文本转换失败": "Chuyển đổi văn bản giàu định dạng thất bại",
+    "模板语法错误": "Lỗi cú pháp mẫu",
+    "模板渲染失败或输出超过限制": "Kết xuất mẫu thất bại hoặc đầu ra vượt giới hạn",
+    "插件已存在，已刷新加载": "Plugin đã tồn tại, đã tải lại",
+    "插件已存在，已刷新加载；安装上报失败，不影响本地刷新": "Plugin đã tồn tại, đã tải lại; báo cáo cài đặt thất bại, không ảnh hưởng việc tải lại cục bộ",
+    "未获取到有效RSS地址": "Chưa lấy được địa chỉ RSS hợp lệ",
+    "保存新RSS地址失败": "Lưu địa chỉ RSS mới thất bại",
+    "插件决定不覆盖已有文件": "Plugin quyết định không ghi đè tệp hiện có",
+    "媒体库存在同名文件，且质量更好": "Thư viện media có tệp trùng tên và chất lượng tốt hơn",
+    "无法确认源文件或目标文件大小，已跳过覆盖": "Không xác nhận được kích thước tệp nguồn hoặc đích, đã bỏ qua ghi đè",
+    "轮询响应未明确成功": "Phản hồi kiểm tra định kỳ chưa cho thấy thành công rõ ràng"
   },
   "message_patterns": [
     {
@@ -1913,6 +2050,250 @@
     {
       "source": "不支持 {source_storage} 到 {target_storage} 的 {transfer_type} 文件整理",
       "target": "Sắp xếp file {transfer_type} từ {source_storage} tới {target_storage} không được hỗ trợ"
+    },
+    {
+      "source": "{key_type} 校验不通过",
+      "target": "Kiểm tra {key_type} không đạt"
+    },
+    {
+      "source": "后台不会自动删除已有记忆。用 /memory pending 查看，/memory approve {identifier} 应用，或 /memory discard {identifier2} 丢弃；也可批量 discard。",
+      "target": "Bộ nhớ hiện có sẽ không tự động bị xóa ở nền. Dùng /memory pending để xem, /memory approve {identifier} để áp dụng, hoặc /memory discard {identifier2} để loại bỏ; cũng có thể loại bỏ hàng loạt."
+    },
+    {
+      "source": "连接成功，发现 {count} 个工具",
+      "target": "Kết nối thành công, tìm thấy {count} công cụ"
+    },
+    {
+      "source": "分类 {category_id} 已删除或不存在，已降级为兼容路径快照",
+      "target": "Phân loại {category_id} đã bị xóa hoặc không tồn tại, đã chuyển sang ảnh chụp đường dẫn tương thích"
+    },
+    {
+      "source": "分类 {category_id} 已禁用，已降级为兼容路径快照",
+      "target": "Phân loại {category_id} đã bị tắt, đã chuyển sang ảnh chụp đường dẫn tương thích"
+    },
+    {
+      "source": "分类 {category_id} 属于 {category_media_type}，与 {media_type} 不一致，已降级为兼容路径快照",
+      "target": "Phân loại {category_id} thuộc {category_media_type}, không khớp {media_type}, đã chuyển sang ảnh chụp đường dẫn tương thích"
+    },
+    {
+      "source": "{message}；路径快照无效：{snapshot_error}",
+      "target": "{message}; ảnh chụp đường dẫn không hợp lệ: {snapshot_error}"
+    },
+    {
+      "source": "分类 {category_id} 的当前路径无效：{error}",
+      "target": "Đường dẫn hiện tại của phân loại {category_id} không hợp lệ: {error}"
+    },
+    {
+      "source": "目录 {owner} 引用的分类 {reference_category_id} 不存在，请先解除目录引用",
+      "target": "Thư mục {owner} tham chiếu phân loại {reference_category_id} không tồn tại, hãy gỡ tham chiếu thư mục trước"
+    },
+    {
+      "source": "目录 {owner} 引用的分类 {reference_category_id} 已被禁用，请先解除目录引用",
+      "target": "Thư mục {owner} tham chiếu phân loại {reference_category_id} đã bị tắt, hãy gỡ tham chiếu thư mục trước"
+    },
+    {
+      "source": "目录 {owner} 的媒体类型为 {reference_media_type}，但分类 {reference_category_id} 已变为 {category_media_type}",
+      "target": "Thư mục {owner} có loại media {reference_media_type}, nhưng phân loại {reference_category_id} đã đổi thành {category_media_type}"
+    },
+    {
+      "source": "第 {index} 项目录配置不是对象",
+      "target": "Mục cấu hình thư mục thứ {index} không phải đối tượng"
+    },
+    {
+      "source": "第 {index} 项目录引用分类 {category_id}，但媒体类型 {raw_media_type} 无效",
+      "target": "Mục thư mục thứ {index} tham chiếu phân loại {category_id}, nhưng loại media {raw_media_type} không hợp lệ"
+    },
+    {
+      "source": "上游服务异常响应（HTTP {resp_status_code}）",
+      "target": "Dịch vụ nguồn trả về phản hồi bất thường (HTTP {resp_status_code})"
+    },
+    {
+      "source": "连接成功，响应耗时 {elapsed_ms} ms",
+      "target": "Kết nối thành công, thời gian phản hồi {elapsed_ms} ms"
+    },
+    {
+      "source": "上游鉴权失败（HTTP {resp_status_code}），请检查密钥或路径令牌",
+      "target": "Xác thực với dịch vụ nguồn thất bại (HTTP {resp_status_code}), vui lòng kiểm tra khóa hoặc mã thông báo đường dẫn"
+    },
+    {
+      "source": "上游鉴权或参数未通过：{error}",
+      "target": "Xác thực hoặc tham số gửi tới dịch vụ nguồn không đạt: {error}"
+    },
+    {
+      "source": "{label}历史数据无效",
+      "target": "Dữ liệu lịch sử {label_i18n} không hợp lệ"
+    },
+    {
+      "source": "{label}删除失败",
+      "target": "Xóa {label_i18n} thất bại"
+    },
+    {
+      "source": "通知模板 {label_or_scene} 需要可发送的标题或普通正文来源",
+      "target": "Mẫu thông báo {label_or_scene} cần tiêu đề gửi được hoặc nguồn nội dung văn bản thường"
+    },
+    {
+      "source": "通知模板 {label}.{field} 第 {error_lineno} 行语法错误",
+      "target": "Mẫu thông báo {label}.{field} lỗi cú pháp ở dòng {error_lineno}"
+    },
+    {
+      "source": "通知模板 {label}.{field}{location}：{error}",
+      "target": "Mẫu thông báo {label}.{field}{location}: {error}"
+    },
+    {
+      "source": "通知模板 {label}.{field} 超过安全限制",
+      "target": "Mẫu thông báo {label}.{field} vượt giới hạn an toàn"
+    },
+    {
+      "source": "用户 {username} 未绑定通知渠道，消息不会发送",
+      "target": "Người dùng {username} chưa liên kết kênh thông báo, tin nhắn sẽ không được gửi"
+    },
+    {
+      "source": "未知通知路由 {route_action}，消息将按管理员范围发送",
+      "target": "Tuyến thông báo {route_action} không xác định, tin nhắn sẽ gửi theo phạm vi quản trị viên"
+    },
+    {
+      "source": "音乐识别命中{tier_name}层：{result_title}",
+      "target": "Nhận diện nhạc khớp ở tầng {tier_name}: {result_title}"
+    },
+    {
+      "source": "音乐识别命中{tier_name}层 MusicBrainz ID 直查",
+      "target": "Nhận diện nhạc khớp ở tầng {tier_name} qua tra trực tiếp MusicBrainz ID"
+    },
+    {
+      "source": "程序目录：{root_path}；配置目录：{config_path}；日志目录：{log_path}；Python：{python}",
+      "target": "Thư mục chương trình: {root_path}; thư mục cấu hình: {config_path}; thư mục nhật ký: {log_path}; Python: {python}"
+    },
+    {
+      "source": "端口 {port} 当前监听进程：{descriptions}",
+      "target": "Tiến trình đang lắng nghe cổng {port}: {descriptions}"
+    },
+    {
+      "source": "已检查：{dependencies}。",
+      "target": "Đã kiểm tra: {dependencies}."
+    },
+    {
+      "source": "{db_file} 可打开且 integrity_check 返回 ok。",
+      "target": "{db_file} mở được và integrity_check trả về ok."
+    },
+    {
+      "source": "已检查 {count} 个 {db_type} 备份，没有可直接还原的文件。校验结果：{failures}",
+      "target": "Đã kiểm tra {count} bản sao lưu {db_type}, không có tệp khôi phục trực tiếp được. Kết quả kiểm tra: {failures}"
+    },
+    {
+      "source": "前端目录：{frontend_dir}；版本：{version}。",
+      "target": "Thư mục giao diện: {frontend_dir}; phiên bản: {version}."
+    },
+    {
+      "source": "CONFIG_DIR={config_path}；VENV_PATH={venv_path}；supervisor 托管 Nginx 和后端进程",
+      "target": "CONFIG_DIR={config_path}; VENV_PATH={venv_path}; supervisor quản lý Nginx và tiến trình backend"
+    },
+    {
+      "source": "PORT 与 NGINX_PORT 都设置为 {port}。",
+      "target": "Cả PORT và NGINX_PORT đều đặt là {port}."
+    },
+    {
+      "source": "后端端口 PORT={port}；前端端口 NGINX_PORT={nginx_port}。",
+      "target": "Cổng backend PORT={port}; cổng giao diện NGINX_PORT={nginx_port}."
+    },
+    {
+      "source": "PROXY_HOST={proxy_host} 未包含 http:// 或 https:// 或 socks5:// 或 socks5h:// 前缀。",
+      "target": "PROXY_HOST={proxy_host} chưa có tiền tố http:// hoặc https:// hoặc socks5:// hoặc socks5h://."
+    },
+    {
+      "source": "{path} 指向的进程不存在或已不是原进程。",
+      "target": "Tiến trình mà {path} trỏ tới không tồn tại hoặc không còn là tiến trình gốc."
+    },
+    {
+      "source": "本机未检测到进程监听端口 {port}。",
+      "target": "Không phát hiện tiến trình nào lắng nghe cổng {port} trên máy này."
+    },
+    {
+      "source": "端口 {port} 由 MoviePilot 管理进程监听：{descriptions}",
+      "target": "Cổng {port} do tiến trình MoviePilot quản lý lắng nghe: {descriptions}"
+    },
+    {
+      "source": "端口 {port} 监听进程：{process}",
+      "target": "Tiến trình lắng nghe cổng {port}: {process}"
+    },
+    {
+      "source": "无法导入：{missing}。",
+      "target": "Không thể nhập: {missing}."
+    },
+    {
+      "source": "未找到 {db_file}。",
+      "target": "Không tìm thấy {db_file}."
+    },
+    {
+      "source": "缺少配置：{missing}。",
+      "target": "Thiếu cấu hình: {missing}."
+    },
+    {
+      "source": "当前数据库类型为 {db_type}，备份目录中没有正式备份文件。",
+      "target": "Loại cơ sở dữ liệu hiện tại là {db_type}, thư mục sao lưu không có tệp sao lưu chính thức."
+    },
+    {
+      "source": "当前数据库类型为 {db_type}，仅找到其他类型备份：{mismatched}。",
+      "target": "Loại cơ sở dữ liệu hiện tại là {db_type}, chỉ tìm thấy sao lưu loại khác: {mismatched}."
+    },
+    {
+      "source": "已校验 {count} 个 {db_type} 备份，其中 {valid_count} 个可用。",
+      "target": "Đã kiểm tra {count} bản sao lưu {db_type}, trong đó {valid_count} bản dùng được."
+    },
+    {
+      "source": "缺少文件：{missing}。",
+      "target": "Thiếu tệp: {missing}."
+    },
+    {
+      "source": "{log_path} 下没有可读取的 MoviePilot 日志。",
+      "target": "Không có nhật ký MoviePilot đọc được trong {log_path}."
+    },
+    {
+      "source": "已扫描 {log_path} 下最近 {hours} 小时的主日志、启动日志和插件日志；插件扩展告警不参与核心健康状态。",
+      "target": "Đã quét nhật ký chính, nhật ký khởi động và nhật ký plugin trong {log_path} của {hours} giờ gần nhất; cảnh báo mở rộng plugin không tính vào trạng thái sức khỏe lõi."
+    },
+    {
+      "source": "平台：{system} {release}。",
+      "target": "Nền tảng: {system} {release}."
+    },
+    {
+      "source": "端口 {port} 健康接口响应正常；监听进程：{descriptions}",
+      "target": "Điểm kiểm tra sức khỏe ở cổng {port} phản hồi bình thường; tiến trình lắng nghe: {descriptions}"
+    },
+    {
+      "source": "字段 {field_id} 缺失，相关条件按不匹配处理",
+      "target": "Thiếu trường {field_id}, các điều kiện liên quan được coi là không khớp"
+    },
+    {
+      "source": "无法连接{name}下载器",
+      "target": "Không kết nối được trình tải {name}"
+    },
+    {
+      "source": "读取{name}待确认任务状态失败",
+      "target": "Đọc trạng thái tác vụ chờ xác nhận của {name} thất bại"
+    },
+    {
+      "source": "不支持的存储类型：{storage}",
+      "target": "Loại lưu trữ không được hỗ trợ: {storage}"
+    },
+    {
+      "source": "目标目录 {target_dir} 获取失败",
+      "target": "Lấy thư mục đích {target_dir} thất bại"
+    },
+    {
+      "source": "媒体库存在同名不同内容变体文件（当前：{variant_label}），请在重命名格式中加入 {{variant}} 后再整理，已跳过以避免误覆盖",
+      "target": "Thư viện media có tệp biến thể trùng tên nhưng khác nội dung (hiện tại: {variant_label}), vui lòng thêm {{variant}} vào định dạng đổi tên rồi sắp xếp lại, đã bỏ qua để tránh ghi đè nhầm"
+    },
+    {
+      "source": "动作执行超时（{timeout}秒）",
+      "target": "Thực thi hành động hết thời gian ({timeout} giây)"
+    },
+    {
+      "source": "实例 {instance_id} 不存在或已处于启用状态",
+      "target": "Thể hiện {instance_id} không tồn tại hoặc đã ở trạng thái bật"
+    },
+    {
+      "source": "实例 {instance_id} 不存在或已处于停用状态",
+      "target": "Thể hiện {instance_id} không tồn tại hoặc đã ở trạng thái tắt"
     }
   ]
 }

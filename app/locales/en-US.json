@@ -791,7 +791,144 @@
     "整理存储身份快照必须包含字符串映射": "The storage identity snapshot must contain string mappings",
     "整理存储身份快照的身份与类型不完整": "The storage identity snapshot has incomplete identity and type mappings",
     "整理存储身份快照的首项或提供方关系无效": "The storage identity snapshot has an invalid primary instance or provider mapping",
-    "获取 Release 列表失败，请稍后重试": "Failed to get the Release list. Try again later"
+    "获取 Release 列表失败，请稍后重试": "Failed to get the Release list. Try again later",
+    "上游未返回媒体文件流": "The upstream service did not return a media file stream",
+    "认证服务尚未初始化": "The authentication service has not been initialized yet",
+    "渠道凭据只能用于指定的业务操作": "Channel credentials can only be used for the specified operation",
+    "该提案内容已被拒绝，不会再次提交。": "This proposal was already rejected and will not be submitted again.",
+    "相同内容的提案已在待处理列表中。": "A proposal with the same content is already pending.",
+    "file_path 必须指向当前可见记忆域内的 Markdown 文件": "file_path must point to a Markdown file inside the currently visible memory scope",
+    "子代理只允许已声明的安全只读操作；请由主代理核验并执行写入。": "Sub-agents may only run declared safe read-only operations; the main agent must verify and perform writes.",
+    "没有需要筛选的工具": "No tools need filtering",
+    "当前已加载 Skill 未授权该 MoviePilot API 操作，请先加载声明了该 operation 的领域 Skill。": "The currently loaded Skill does not authorize this MoviePilot API operation. Load the domain Skill that declares this operation first.",
+    "工作流运行时或提供方返回的可读结果说明。": "Readable result description returned by the workflow runtime or provider.",
+    "只有系统管理员才能切换或更新全局人格设置。": "Only a system administrator can switch or update the global persona settings.",
+    "allow_private_network 仅允许管理员使用": "allow_private_network is available to administrators only",
+    "验证码识别成功": "Captcha recognized successfully",
+    "渠道授权不可用": "Channel authorization is unavailable",
+    "GitHub 授权服务尚未初始化": "The GitHub authorization service has not been initialized yet",
+    "社区勋章服务尚未初始化": "The community badge service has not been initialized yet",
+    "未找到该电影！": "Movie not found!",
+    "电影标题和年份不能为空": "Movie title and year must not be empty",
+    "未找到该电视剧！": "TV series not found!",
+    "本地CookieCloud服务器未启用": "The local CookieCloud server is not enabled",
+    "CookieCloud认证失败": "CookieCloud authentication failed",
+    "分类策略不可用，已降级为兼容路径快照": "The classification policy is unavailable; fell back to the compatible path snapshot",
+    "目录配置不是数组，无法验证稳定分类引用": "The directory configuration is not an array, so stable category references cannot be validated",
+    "上游返回内容不是有效的弹弹play JSON 响应": "The upstream response is not a valid Dandanplay JSON response",
+    "已调整自定义过滤规则顺序": "Custom filter rule order updated",
+    "已调整过滤规则组顺序": "Filter rule group order updated",
+    "已根据预定义规则生成集数定位模板": "Episode locator template generated from the predefined rules",
+    "等待 GitHub 返回授权结果。": "Waiting for GitHub to return the authorization result.",
+    "GitHub Token 已设置。": "GitHub token has been set.",
+    "等待用户在 GitHub 页面完成授权。": "Waiting for the user to complete authorization on the GitHub page.",
+    "GitHub 要求降低轮询频率，稍后继续。": "GitHub asked to slow down polling; will continue later.",
+    "GitHub 授权已被拒绝。": "GitHub authorization was denied.",
+    "GitHub 设备码已过期，请重新开始授权。": "The GitHub device code has expired. Start authorization again.",
+    "GitHub 授权失败，请重新开始。": "GitHub authorization failed. Start again.",
+    "整理失败，未生成目标文件": "Organization failed; no target file was generated",
+    "持久整理失败记录缺少结算版本，请刷新后重试": "The persistent organization failure record is missing its settlement version. Refresh and try again",
+    "当前客户端不支持安全交付敏感设置，未执行操作。": "The current client does not support secure delivery of sensitive settings; the operation was not performed.",
+    "智能助手服务尚未就绪，请稍后重试。": "The AI assistant service is not ready yet. Try again later.",
+    "该选择已处理或不属于当前会话": "This selection has already been handled or does not belong to the current conversation",
+    "该选择已失效": "This selection has expired",
+    "已保存的通用插件通知模板无效，请先修正": "The saved general plugin notification template is invalid. Fix it first",
+    "模板没有可发送的文字内容": "The template has no sendable text content",
+    "普通渠道需要可发送的标题或正文": "Plain channels need a sendable title or body",
+    "插件安装事务创建结果暂时无法确认，已保留恢复材料，重启后将自动核对": "The plugin installation transaction result cannot be confirmed yet. Recovery data is kept and will be checked automatically after restart",
+    "插件数据库提交结果暂时无法确认，已保留安装事务，重启后将自动恢复": "The plugin database commit result cannot be confirmed yet. The installation transaction is kept and will recover automatically after restart",
+    "站点已停用或无需生成私有RSS": "The site is disabled or does not need a private RSS feed",
+    "RSS地址无效，请修正或清空后自动获取": "The RSS address is invalid. Fix it, or clear it to fetch automatically",
+    "站点缺少地址或Cookie，无法自动获取RSS": "The site is missing its address or Cookie, so RSS cannot be fetched automatically",
+    "站点仍返回已过期的RSS地址，请更新Cookie或手工填写": "The site still returns an expired RSS address. Update the Cookie or enter it manually",
+    "新RSS地址验证失败，保留原配置并稍后重试": "The new RSS address failed validation; the original configuration is kept and will be retried later",
+    "RSS自动获取正在进行或等待重试": "Automatic RSS fetching is in progress or waiting to retry",
+    "站点配置已变化或已删除，稍后重试": "The site configuration has changed or was deleted; try again later",
+    "暂时无法读取插件小组件，请稍后刷新": "Plugin widgets cannot be loaded right now. Refresh later",
+    "当前暂无可展示的小组件数据": "No widget data to display right now",
+    "暂时无法读取，请稍后刷新": "Cannot load right now. Refresh later",
+    "通知没有可用的操作用户，已按策略跳过个人通知": "The notification has no available operator user; the personal notification was skipped by policy",
+    "候选专辑不能完整对位当前文件": "The candidate album does not fully match the current files",
+    "专辑及当前曲目已匹配": "Album and current tracks matched",
+    "候选专辑无法覆盖当前全部音频，请核对文件范围或发行版本": "The candidate album cannot cover all current audio. Check the file range or release edition",
+    "音乐元数据服务暂时不可用，请稍后重试": "The music metadata service is temporarily unavailable. Try again later",
+    "指纹对应多个合理的录音，请手动选择歌曲或专辑": "The fingerprint matches multiple plausible recordings. Select the song or album manually",
+    "音乐识别需要重试或确认": "Music recognition needs a retry or confirmation",
+    "该通知渠道未启用或不支持此管理动作": "This notification channel is not enabled or does not support this management action",
+    "该存储类型未启用或不支持此管理动作": "This storage type is not enabled or does not support this management action",
+    "订阅刚刚创建，保存好设置后会自动开始搜索": "The subscription was just created; searching will start automatically after settings are saved",
+    "这个订阅正在处理，结束后会自动继续搜索": "This subscription is being processed; searching will continue automatically when it finishes",
+    "站点配置不完整，无法自动续期": "The site configuration is incomplete, so automatic renewal is not possible",
+    "整理失败，请稍后重试": "Organization failed. Try again later",
+    "已重新生成音乐识别任务，后台将重新识别后整理": "A new music recognition task was generated; it will be recognized again and organized in the background",
+    "整理任务当前状态不能准备外部步骤": "The organization task cannot prepare an external step in its current state",
+    "整理步骤不是可开始的 PREPARED 状态": "The organization step is not in a startable PREPARED state",
+    "遗留步骤状态或旧 attempt token 已变化": "The legacy step state or old attempt token has changed",
+    "重试任务未到期或当前状态不能恢复": "The retry task is not due yet or cannot be resumed in its current state",
+    "整理步骤不是可恢复的 FAILED 状态": "The organization step is not in a recoverable FAILED state",
+    "整理步骤 attempt token 已变化或状态不是 STARTED": "The organization step attempt token has changed or its state is not STARTED",
+    "整理步骤已知失败证据与当前 attempt 冲突": "Known failure evidence for the organization step conflicts with the current attempt",
+    "整理任务不能进入重试等待": "The organization task cannot enter retry waiting",
+    "预算耗尽失败证据与当前 attempt 冲突": "Budget-exhaustion failure evidence conflicts with the current attempt",
+    "整理任务不能进入失败结算状态": "The organization task cannot enter the failure settlement state",
+    "整理任务正在处理中或状态已变化，请刷新后重试": "The organization task is being processed or its state has changed. Refresh and try again",
+    "整理任务正在处理中或状态已变化，暂时无法放弃，请稍后重试": "The organization task is being processed or its state has changed and cannot be abandoned right now. Try again later",
+    "人工复核证据与当前步骤状态冲突": "Manual review evidence conflicts with the current step state",
+    "整理任务不能进入人工复核": "The organization task cannot enter manual review",
+    "整理任务当前状态不能建立执行检查点": "The organization task cannot create an execution checkpoint in its current state",
+    "整理任务当前状态不能提交执行检查点": "The organization task cannot commit an execution checkpoint in its current state",
+    "订阅已存在": "The subscription already exists",
+    "API_WORKERS=1，插件和后台任务只会启动一份。": "API_WORKERS=1; only one copy of plugins and background tasks will start.",
+    "已启用的宿主模块均处于运行态且无实例初始化错误。": "All enabled host modules are running with no instance initialization errors.",
+    "安全模式不会启动插件、调度器、监控器和工作流，因此当前不会复制完整控制面。": "Safe mode does not start plugins, the scheduler, monitors, or workflows, so the full control plane is not replicated right now.",
+    "API_TOKEN 长度满足本地工具和后端鉴权要求，报告不会输出 token 原文。": "The API_TOKEN length meets local tool and backend authentication requirements; the report does not print the token.",
+    "默认离线模式不主动连接 PostgreSQL；可使用 `moviepilot doctor --deep` 做 TCP 连通性探测。": "The default offline mode does not actively connect to PostgreSQL; use `moviepilot doctor --deep` for a TCP connectivity probe.",
+    "当前使用 Unix Socket 或未配置 TCP 端口，doctor 不直接打开数据库连接。": "A Unix socket is in use or no TCP port is configured, so doctor does not open a database connection directly.",
+    "本次启动会跳过插件、调度器、监控、命令和工作流等后台扩展能力。": "This startup will skip background extensions such as plugins, the scheduler, monitoring, commands, and workflows.",
+    "本次运行会按正常流程加载插件和后台任务。": "This run will load plugins and background tasks through the normal flow.",
+    "服务当前繁忙，请稍后重试": "The service is busy right now. Try again later",
+    "请先配置并启用 AppPush 私有通知渠道": "Configure and enable the AppPush private notification channel first",
+    "手工凭据请由中心运营者轮换": "Manual credentials must be rotated by the central operator",
+    "尚未取得系统推送令牌": "The system push token has not been obtained yet",
+    "请求飞书开放平台失败": "Request to the Feishu open platform failed",
+    "单文件整理计划必须且只能包含一个操作": "A single-file organization plan must contain exactly one operation",
+    "单文件整理计划与冻结目标不一致": "The single-file organization plan does not match the frozen target",
+    "媒体库存在同名文件，当前覆盖模式为不覆盖": "A file with the same name exists in the media library, and the current overwrite mode is do-not-overwrite",
+    "旧目录覆盖裁决未校验不覆盖策略，保留源文件和目标，需人工复核": "The old directory overwrite decision did not verify the do-not-overwrite policy; the source and target are kept and need manual review",
+    "整理计划包含不支持的操作或目标存储": "The organization plan contains an unsupported operation or target storage",
+    "媒体库存在同名音乐文件，且目标音质更好": "A music file with the same name exists in the media library, and the target has better audio quality",
+    "站点适配器未提供连接检测能力": "The site adapter does not provide connection testing",
+    "响应格式错误": "Invalid response format",
+    "未登录": "Not logged in",
+    "接口请求失败": "API request failed",
+    "已退出微信 ClawBot 登录": "Logged out of WeChat ClawBot",
+    "通知渠道缓存已同步": "Notification channel cache synchronized",
+    "获取二维码失败": "Failed to get the QR code",
+    "二维码状态接口返回空响应": "The QR code status API returned an empty response",
+    "bot token 未配置": "Bot token is not configured",
+    "轮询返回空响应": "Polling returned an empty response",
+    "轮询响应结构非官方，缺少顶层 msgs 字段": "The polling response structure is unofficial and lacks the top-level msgs field",
+    "扫码账号无法核验或与已绑定账号不同，切换账号请新建连接": "The scanned account cannot be verified or differs from the bound account. Create a new connection to switch accounts",
+    "MoviePilot 后台任务执行失败": "MoviePilot background task failed",
+    "MoviePilot 后台任务未在关停预算内结束": "The MoviePilot background task did not finish within the shutdown budget",
+    "MoviePilot 跨线程后台任务提交失败": "Failed to submit the MoviePilot cross-thread background task",
+    "用户认证失败次数过多，将不再尝试认证！": "Too many user authentication failures; authentication will no longer be attempted!",
+    "MediaClassificationPolicy 配置结构无效，已停止自动分类并保留数据库原值": "The MediaClassificationPolicy configuration structure is invalid; automatic classification is stopped and the original database values are kept",
+    "未找到动作": "Action not found",
+    "工作流已取消": "Workflow cancelled",
+    "媒体分类目录路径无效": "The media category directory path is invalid",
+    "已删除整理记录": "Organization record deleted",
+    "富文本转换失败": "Rich-text conversion failed",
+    "模板语法错误": "Template syntax error",
+    "模板渲染失败或输出超过限制": "Template rendering failed or the output exceeds the limit",
+    "插件已存在，已刷新加载": "The plugin already exists and was reloaded",
+    "插件已存在，已刷新加载；安装上报失败，不影响本地刷新": "The plugin already exists and was reloaded; installation reporting failed and does not affect the local reload",
+    "未获取到有效RSS地址": "No valid RSS address was obtained",
+    "保存新RSS地址失败": "Failed to save the new RSS address",
+    "插件决定不覆盖已有文件": "The plugin decided not to overwrite the existing file",
+    "媒体库存在同名文件，且质量更好": "A file with the same name and better quality exists in the media library",
+    "无法确认源文件或目标文件大小，已跳过覆盖": "The source or target file size cannot be confirmed; overwriting was skipped",
+    "轮询响应未明确成功": "The polling response does not clearly indicate success"
   },
   "message_patterns": [
     {
@@ -1913,6 +2050,250 @@
     {
       "source": "不支持 {source_storage} 到 {target_storage} 的 {transfer_type} 文件整理",
       "target": "File organization using {transfer_type} from {source_storage} to {target_storage} is not supported"
+    },
+    {
+      "source": "{key_type} 校验不通过",
+      "target": "{key_type} verification failed"
+    },
+    {
+      "source": "后台不会自动删除已有记忆。用 /memory pending 查看，/memory approve {identifier} 应用，或 /memory discard {identifier2} 丢弃；也可批量 discard。",
+      "target": "Existing memories are not deleted automatically in the background. Use /memory pending to review, /memory approve {identifier} to apply, or /memory discard {identifier2} to discard; batch discard is also supported."
+    },
+    {
+      "source": "连接成功，发现 {count} 个工具",
+      "target": "Connected successfully; found {count} tools"
+    },
+    {
+      "source": "分类 {category_id} 已删除或不存在，已降级为兼容路径快照",
+      "target": "Category {category_id} was deleted or does not exist; fell back to the compatible path snapshot"
+    },
+    {
+      "source": "分类 {category_id} 已禁用，已降级为兼容路径快照",
+      "target": "Category {category_id} is disabled; fell back to the compatible path snapshot"
+    },
+    {
+      "source": "分类 {category_id} 属于 {category_media_type}，与 {media_type} 不一致，已降级为兼容路径快照",
+      "target": "Category {category_id} belongs to {category_media_type}, which does not match {media_type}; fell back to the compatible path snapshot"
+    },
+    {
+      "source": "{message}；路径快照无效：{snapshot_error}",
+      "target": "{message}; the path snapshot is invalid: {snapshot_error}"
+    },
+    {
+      "source": "分类 {category_id} 的当前路径无效：{error}",
+      "target": "The current path of category {category_id} is invalid: {error}"
+    },
+    {
+      "source": "目录 {owner} 引用的分类 {reference_category_id} 不存在，请先解除目录引用",
+      "target": "Directory {owner} references category {reference_category_id}, which does not exist. Remove the directory reference first"
+    },
+    {
+      "source": "目录 {owner} 引用的分类 {reference_category_id} 已被禁用，请先解除目录引用",
+      "target": "Directory {owner} references category {reference_category_id}, which is disabled. Remove the directory reference first"
+    },
+    {
+      "source": "目录 {owner} 的媒体类型为 {reference_media_type}，但分类 {reference_category_id} 已变为 {category_media_type}",
+      "target": "Directory {owner} has media type {reference_media_type}, but category {reference_category_id} has changed to {category_media_type}"
+    },
+    {
+      "source": "第 {index} 项目录配置不是对象",
+      "target": "Directory configuration item {index} is not an object"
+    },
+    {
+      "source": "第 {index} 项目录引用分类 {category_id}，但媒体类型 {raw_media_type} 无效",
+      "target": "Directory item {index} references category {category_id}, but media type {raw_media_type} is invalid"
+    },
+    {
+      "source": "上游服务异常响应（HTTP {resp_status_code}）",
+      "target": "The upstream service returned an abnormal response (HTTP {resp_status_code})"
+    },
+    {
+      "source": "连接成功，响应耗时 {elapsed_ms} ms",
+      "target": "Connected successfully; response time {elapsed_ms} ms"
+    },
+    {
+      "source": "上游鉴权失败（HTTP {resp_status_code}），请检查密钥或路径令牌",
+      "target": "Upstream authentication failed (HTTP {resp_status_code}). Check the key or path token"
+    },
+    {
+      "source": "上游鉴权或参数未通过：{error}",
+      "target": "Upstream authentication or parameters were rejected: {error}"
+    },
+    {
+      "source": "{label}历史数据无效",
+      "target": "{label_i18n} history data is invalid"
+    },
+    {
+      "source": "{label}删除失败",
+      "target": "Failed to delete {label_i18n}"
+    },
+    {
+      "source": "通知模板 {label_or_scene} 需要可发送的标题或普通正文来源",
+      "target": "Notification template {label_or_scene} needs a sendable title or plain-text body source"
+    },
+    {
+      "source": "通知模板 {label}.{field} 第 {error_lineno} 行语法错误",
+      "target": "Notification template {label}.{field} has a syntax error on line {error_lineno}"
+    },
+    {
+      "source": "通知模板 {label}.{field}{location}：{error}",
+      "target": "Notification template {label}.{field}{location}: {error}"
+    },
+    {
+      "source": "通知模板 {label}.{field} 超过安全限制",
+      "target": "Notification template {label}.{field} exceeds the safety limit"
+    },
+    {
+      "source": "用户 {username} 未绑定通知渠道，消息不会发送",
+      "target": "User {username} has no bound notification channel; the message will not be sent"
+    },
+    {
+      "source": "未知通知路由 {route_action}，消息将按管理员范围发送",
+      "target": "Unknown notification route {route_action}; the message will be sent with administrator scope"
+    },
+    {
+      "source": "音乐识别命中{tier_name}层：{result_title}",
+      "target": "Music recognition matched at the {tier_name} tier: {result_title}"
+    },
+    {
+      "source": "音乐识别命中{tier_name}层 MusicBrainz ID 直查",
+      "target": "Music recognition matched at the {tier_name} tier by direct MusicBrainz ID lookup"
+    },
+    {
+      "source": "程序目录：{root_path}；配置目录：{config_path}；日志目录：{log_path}；Python：{python}",
+      "target": "Program directory: {root_path}; config directory: {config_path}; log directory: {log_path}; Python: {python}"
+    },
+    {
+      "source": "端口 {port} 当前监听进程：{descriptions}",
+      "target": "Process currently listening on port {port}: {descriptions}"
+    },
+    {
+      "source": "已检查：{dependencies}。",
+      "target": "Checked: {dependencies}."
+    },
+    {
+      "source": "{db_file} 可打开且 integrity_check 返回 ok。",
+      "target": "{db_file} can be opened and integrity_check returned ok."
+    },
+    {
+      "source": "已检查 {count} 个 {db_type} 备份，没有可直接还原的文件。校验结果：{failures}",
+      "target": "Checked {count} {db_type} backups; none can be restored directly. Validation results: {failures}"
+    },
+    {
+      "source": "前端目录：{frontend_dir}；版本：{version}。",
+      "target": "Frontend directory: {frontend_dir}; version: {version}."
+    },
+    {
+      "source": "CONFIG_DIR={config_path}；VENV_PATH={venv_path}；supervisor 托管 Nginx 和后端进程",
+      "target": "CONFIG_DIR={config_path}; VENV_PATH={venv_path}; supervisor manages Nginx and the backend process"
+    },
+    {
+      "source": "PORT 与 NGINX_PORT 都设置为 {port}。",
+      "target": "Both PORT and NGINX_PORT are set to {port}."
+    },
+    {
+      "source": "后端端口 PORT={port}；前端端口 NGINX_PORT={nginx_port}。",
+      "target": "Backend port PORT={port}; frontend port NGINX_PORT={nginx_port}."
+    },
+    {
+      "source": "PROXY_HOST={proxy_host} 未包含 http:// 或 https:// 或 socks5:// 或 socks5h:// 前缀。",
+      "target": "PROXY_HOST={proxy_host} does not include an http://, https://, socks5://, or socks5h:// prefix."
+    },
+    {
+      "source": "{path} 指向的进程不存在或已不是原进程。",
+      "target": "The process pointed to by {path} does not exist or is no longer the original process."
+    },
+    {
+      "source": "本机未检测到进程监听端口 {port}。",
+      "target": "No process listening on port {port} was detected on this machine."
+    },
+    {
+      "source": "端口 {port} 由 MoviePilot 管理进程监听：{descriptions}",
+      "target": "Port {port} is listened on by a MoviePilot-managed process: {descriptions}"
+    },
+    {
+      "source": "端口 {port} 监听进程：{process}",
+      "target": "Process listening on port {port}: {process}"
+    },
+    {
+      "source": "无法导入：{missing}。",
+      "target": "Cannot import: {missing}."
+    },
+    {
+      "source": "未找到 {db_file}。",
+      "target": "{db_file} was not found."
+    },
+    {
+      "source": "缺少配置：{missing}。",
+      "target": "Missing configuration: {missing}."
+    },
+    {
+      "source": "当前数据库类型为 {db_type}，备份目录中没有正式备份文件。",
+      "target": "The current database type is {db_type}, and the backup directory has no formal backup files."
+    },
+    {
+      "source": "当前数据库类型为 {db_type}，仅找到其他类型备份：{mismatched}。",
+      "target": "The current database type is {db_type}; only backups of other types were found: {mismatched}."
+    },
+    {
+      "source": "已校验 {count} 个 {db_type} 备份，其中 {valid_count} 个可用。",
+      "target": "Validated {count} {db_type} backups, {valid_count} of which are usable."
+    },
+    {
+      "source": "缺少文件：{missing}。",
+      "target": "Missing files: {missing}."
+    },
+    {
+      "source": "{log_path} 下没有可读取的 MoviePilot 日志。",
+      "target": "No readable MoviePilot logs under {log_path}."
+    },
+    {
+      "source": "已扫描 {log_path} 下最近 {hours} 小时的主日志、启动日志和插件日志；插件扩展告警不参与核心健康状态。",
+      "target": "Scanned the main, startup, and plugin logs under {log_path} from the last {hours} hours; plugin extension warnings do not affect core health status."
+    },
+    {
+      "source": "平台：{system} {release}。",
+      "target": "Platform: {system} {release}."
+    },
+    {
+      "source": "端口 {port} 健康接口响应正常；监听进程：{descriptions}",
+      "target": "The health endpoint on port {port} responded normally; listening process: {descriptions}"
+    },
+    {
+      "source": "字段 {field_id} 缺失，相关条件按不匹配处理",
+      "target": "Field {field_id} is missing; related conditions are treated as not matching"
+    },
+    {
+      "source": "无法连接{name}下载器",
+      "target": "Unable to connect to the {name} downloader"
+    },
+    {
+      "source": "读取{name}待确认任务状态失败",
+      "target": "Failed to read the pending task status from {name}"
+    },
+    {
+      "source": "不支持的存储类型：{storage}",
+      "target": "Unsupported storage type: {storage}"
+    },
+    {
+      "source": "目标目录 {target_dir} 获取失败",
+      "target": "Failed to get target directory {target_dir}"
+    },
+    {
+      "source": "媒体库存在同名不同内容变体文件（当前：{variant_label}），请在重命名格式中加入 {{variant}} 后再整理，已跳过以避免误覆盖",
+      "target": "The media library has a same-name variant file with different content (current: {variant_label}). Add {{variant}} to the rename format before organizing; skipped to avoid overwriting"
+    },
+    {
+      "source": "动作执行超时（{timeout}秒）",
+      "target": "Action execution timed out ({timeout} seconds)"
+    },
+    {
+      "source": "实例 {instance_id} 不存在或已处于启用状态",
+      "target": "Instance {instance_id} does not exist or is already enabled"
+    },
+    {
+      "source": "实例 {instance_id} 不存在或已处于停用状态",
+      "target": "Instance {instance_id} does not exist or is already disabled"
     }
   ]
 }

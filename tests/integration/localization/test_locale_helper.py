@@ -733,3 +733,82 @@ def test_vietnamese_catalog_matches_english_keys_without_chinese_text():
         assert placeholders(vietnamese_item["target"]) == placeholders(
             english_item["target"]
         )
+
+
+def test_all_backend_message_kwargs_have_english_and_vietnamese_translations():
+    """
+    全后端 message/msg/detail 中文文案在英文与越南语下均不得回退中文原文。
+    """
+
+    def samples(value: ast.AST) -> list[str]:
+        """
+        从消息表达式生成样本文本，动态部分以 X 代替。
+        """
+        if isinstance(value, ast.Constant) and isinstance(value.value, str):
+            return [value.value]
+        if isinstance(value, ast.JoinedStr):
+            parts = []
+            has_chinese = False
+            for item in value.values:
+                if isinstance(item, ast.Constant) and isinstance(item.value, str):
+                    parts.append(item.value)
+                    has_chinese = has_chinese or _has_chinese(item.value)
+                else:
+                    parts.append("X")
+            return ["".join(parts)] if has_chinese else []
+        if isinstance(value, ast.IfExp):
+            return samples(value.body) + samples(value.orelse)
+        if isinstance(value, ast.BoolOp):
+            result = []
+            for item in value.values:
+                result.extend(samples(item))
+            return result
+        return []
+
+    untranslated = []
+    for path in sorted(Path("app").rglob("*.py")):
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, ast.Call):
+                continue
+            for keyword in node.keywords:
+                if keyword.arg not in {"message", "msg", "detail"}:
+                    continue
+                for message in samples(keyword.value):
+                    if not _has_chinese(message):
+                        continue
+                    for locale in ("en-US", "vi-VN"):
+                        if LocaleHelper.translate_text(message, locale=locale) == message:
+                            untranslated.append(
+                                f"{locale}:{path}:{keyword.value.lineno}:{message}"
+                            )
+
+    assert untranslated == []
+
+
+def test_checkpoint2_messages_translate_in_english_and_vietnamese():
+    """
+    第二批接口与结果消息应保留变量并按统一术语翻译。
+    """
+    samples = {
+        "订阅已存在": (
+            "The subscription already exists",
+            "Đăng ký theo dõi đã tồn tại",
+        ),
+        "站点配置已变化或已删除，稍后重试": (
+            "The site configuration has changed or was deleted; try again later",
+            "Cấu hình trang nguồn đã thay đổi hoặc bị xóa, vui lòng thử lại sau",
+        ),
+        "动作执行超时（30秒）": (
+            "Action execution timed out (30 seconds)",
+            "Thực thi hành động hết thời gian (30 giây)",
+        ),
+        "无法连接qBittorrent下载器": (
+            "Unable to connect to the qBittorrent downloader",
+            "Không kết nối được trình tải qBittorrent",
+        ),
+        "工作流已取消": ("Workflow cancelled", "Quy trình đã bị hủy"),
+    }
+    for message, (english, vietnamese) in samples.items():
+        assert LocaleHelper.translate_text(message, locale="en-US") == english
+        assert LocaleHelper.translate_text(message, locale="vi-VN") == vietnamese
